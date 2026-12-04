@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nicol. Yoga in Hagen · Yoga-Safari für Kinder und Yoga für Erwachsene</title>
+<meta name="description" content="Yoga mit Nicol Gawol in Hagen: die Yoga-Safari für Kinder von 6 bis 10 Jahren und Yoga für Erwachsene. Tritt durch das Tor und entdecke beide Welten.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="nicol. Yoga in Hagen">
+<meta property="og:description" content="Yoga-Safari für Kinder und Yoga für Erwachsene mit Nicol Gawol. Tritt durch das Tor.">
+<meta property="og:image" content="assets/og.jpg">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1d1712">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/jost-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-garamond-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* VOICE: ruhig und präzise, ein Werkzeug, das die Kamerafahrt in den Vordergrund stellt
+   IDEA: ein Sucherbild, durch das man einen Durchgang zwischen zwei Welten betritt
+   PICTURE: die fotografische Szene selbst, randlos, alles andere tritt zurück
+   COLOUR and TYPE: warmes Dunkel als Grund, Leinenweiß als Schrift, eine Systemschrift
+   LAYOUT: Vollbild, schmale Leiste oben, Wahl unten, Entwicklungsfenster rechts, Draufsicht links */
+:root{color-scheme:dark;--ink:#f3ece2;--dim:rgba(243,236,226,.76);--bg:#1a1714;--ivory:#f3e9d6;--gold:#e6be76}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px clamp(16px,3vw,40px);z-index:5;pointer-events:none;
+  --navInk:#2f2114;
+  /* Glas statt Banner: wenig Weiß, dafür Unschärfe, etwas Aufhellung und ein feiner Lichtschein oben */
+  background:linear-gradient(180deg,rgba(255,252,246,.34),rgba(255,248,238,.16));
+  -webkit-backdrop-filter:blur(14px) saturate(1.35) brightness(1.12);backdrop-filter:blur(14px) saturate(1.35) brightness(1.12);
+  border-bottom:1px solid rgba(255,250,240,.38);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 28px rgba(45,28,12,.10)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.bar{background:rgba(248,241,229,.9)}}
+.bar>*{pointer-events:auto}
+.brand{display:flex;align-items:center;gap:10px;font:600 28px/1 'Cormorant Garamond',Georgia,serif;letter-spacing:.01em;color:var(--navInk);text-decoration:none}
+.brand img{height:52px;width:auto;display:block}
+.menu{display:flex;flex-wrap:wrap;gap:clamp(14px,2.6vw,34px)}
+.menu a{position:relative;font:400 14px/1.2 'Jost',system-ui,sans-serif;letter-spacing:.08em;color:var(--navInk);text-decoration:none;padding:12px 0;transition:color .4s}
+/* goldener Haarstrich: wächst aus der Mitte nach links und rechts */
+.menu a::after{content:'';position:absolute;left:0;right:0;bottom:5px;height:1px;background:linear-gradient(90deg,rgba(184,134,59,0),#b8863b 18%,#e6be76 50%,#b8863b 82%,rgba(184,134,59,0));transform:scaleX(0);transform-origin:50% 50%;transition:transform .55s cubic-bezier(.22,.7,.2,1)}
+.menu a:hover::after,.menu a:focus-visible::after{transform:scaleX(1)}
+@media (prefers-reduced-motion:reduce){.menu a::after{transition:none}}
+.menu a:hover,.menu a:focus-visible{color:#9a6a26}
+.menu .entry[hidden]{display:none}
+.menu .entry::before{content:'← ';}
+.brand:focus-visible{outline:1px solid #9a6a26;outline-offset:6px;border-radius:2px}
+.menu a:focus-visible{outline:none}
+#devBtn{position:fixed;right:12px;bottom:12px;z-index:8;min-height:32px;padding:0 12px;font-size:12px;opacity:.4}
+#devBtn:hover,#devBtn:focus-visible,body.dev #devBtn{opacity:1}
+/* Portal-Beschriftung: an der Wand verankert, Lage kommt aus der Kameraprojektion */
+#portals{--ivory:#f3e9d6;--gold:#e6be76;--glowc:rgba(230,190,118,.55);--soft:18px;--dur:650ms;--fade:450ms}
+#portals>*{position:fixed;left:0;top:0;z-index:4;will-change:transform;transition:opacity var(--fade) ease}
+#portals.gone>*,#portals.gone .pl,#portals.gone .pl text{opacity:0;pointer-events:none}
+.arcs{position:fixed;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:4;transition:opacity var(--fade) ease}
+#portals>.arcs{transform:none}
+/* Die sichtbare Schrift ist ein Relief in der Wand (WebGL). Hier liegen nur unsichtbare Klick- und Fokusflächen darüber. */
+.arcs text{font-family:'Cinzel','Trajan Pro',Georgia,serif;font-weight:600}
+.pl{pointer-events:auto;cursor:pointer;outline:none}
+.pl text{pointer-events:bounding-box;fill:#000;fill-opacity:0}
+@media (prefers-reduced-motion:reduce){#portals{--dur:1ms;--fade:1ms}}
+button{font:inherit;color:var(--ink);background:rgba(20,17,14,.55);border:1px solid rgba(243,236,226,.38);border-radius:999px;padding:0 18px;min-height:44px;cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+button:hover{border-color:var(--ink)}button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.row{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+#toast{position:fixed;z-index:7;pointer-events:none;padding:7px 14px;border-radius:999px;background:rgba(20,17,14,.8);font-size:14px;opacity:0;transition:opacity .2s;white-space:nowrap}
+#toast{left:50%;top:68px;transform:translateX(-50%);white-space:normal;text-align:center;max-width:calc(100% - 24px)}
+#arrive{position:fixed;left:0;right:0;bottom:0;padding:28px max(5vw,16px);z-index:4;opacity:0;pointer-events:none;transition:opacity .9s;background:linear-gradient(rgba(20,17,14,0),rgba(20,17,14,.55))}
+#arrive.on{opacity:1;pointer-events:auto}
+#arrive small{color:var(--dim)}
+#arrive h1{margin:2px 0 6px;font-size:clamp(32px,5vw,52px);line-height:1.05;font-weight:500;text-wrap:balance}
+#arrive p{margin:0 0 16px;color:var(--dim);max-width:60ch}
+#map{position:fixed;left:12px;bottom:12px;width:280px;height:170px;z-index:6;border-radius:10px;background:rgba(20,17,14,.84);display:none}
+body.dev #map.show{display:block}
+#ref{position:fixed;z-index:2;pointer-events:none;display:none;transform-origin:0 0}
+body.dev #ref.show{display:block}
+#dlg{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(0,0,0,.55)}
+#dlg.on{display:grid}
+#dlg .box{width:min(680px,calc(100% - 24px));background:#24201c;border-radius:12px;padding:18px}
+#dlg textarea{width:100%;height:52vh;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#16130f;color:var(--ink);border:1px solid #3a342d;border-radius:8px;padding:10px}
+#dlg .row{justify-content:flex-end;margin-top:12px}
+#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3;transition:opacity .3s}
+.lil-gui.root{top:80px!important;right:12px!important;max-height:calc(100vh - 92px);overflow-y:auto}
+@media(max-width:600px){#map{width:200px;height:122px}.menu{gap:14px}.menu a{font-size:13px}.brand img{height:40px}.brand span{display:none}.lil-gui.root{left:12px!important;width:auto!important}}
+
+/* ---------- Schriften: liegen auf dem eigenen Server, nichts wird von Google geladen ---------- */
+@font-face{font-family:'Cormorant Garamond';font-style:normal;font-weight:300 700;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Cormorant Garamond';font-style:italic;font-weight:300 700;font-display:swap;src:url(assets/fonts/cormorant-garamond-latin-wght-italic.woff2) format('woff2')}
+@font-face{font-family:'Jost';font-style:normal;font-weight:100 900;font-display:swap;src:url(assets/fonts/jost-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-style:normal;font-weight:400 900;font-display:swap;src:url(assets/fonts/cinzel-latin-wght-normal.woff2) format('woff2')}
+@font-face{font-family:'Kalam';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/kalam-latin-700-normal.woff2) format('woff2')}
+
+/* ---------- Ladeanzeige ---------- */
+#msg{position:fixed;inset:0;z-index:9;display:grid;place-items:center;align-content:center;gap:14px;background:#1d1712;color:#efe3cf;font:400 14px/1.4 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:opacity .9s,visibility 0s .9s;pointer-events:none}
+#msg::before{content:'';width:84px;height:77px;background:url(assets/logo.png) center/contain no-repeat;animation:breathe 4.5s ease-in-out infinite}
+#msg.done{opacity:0;visibility:hidden}
+@keyframes breathe{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.04);opacity:1}}
+
+/* ---------- Gemeinsame Bausteine ---------- */
+:where(.ui,.foot,.bar,#stillGates) button{min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;-webkit-backdrop-filter:none;backdrop-filter:none}
+.ui{font-family:'Jost',system-ui,sans-serif;color:#3a2714;color-scheme:light}
+.ui *{scrollbar-width:thin;scrollbar-color:rgba(90,59,31,.35) transparent}
+.tbd{text-decoration:underline dashed rgba(190,95,30,.75);text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
+.draft{font:400 12px/1.4 'Jost',sans-serif;color:#a2611e;letter-spacing:.04em;margin:0 0 12px}
+.kicker{font:500 12px/1.3 'Jost',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7a5a2e;margin:0 0 4px}
+.lead{font:600 22px/1.2 'Cormorant Garamond',Georgia,serif;margin:0 0 12px}
+.facts{margin:0 0 12px;display:grid}
+.facts div{display:grid;grid-template-columns:82px 1fr;gap:10px;font-size:15px;line-height:1.35;border-top:1px solid rgba(90,59,31,.14);padding:6px 0}
+.facts dt{color:#8a6a3e;font-size:11px;letter-spacing:.14em;text-transform:uppercase;padding-top:3px}
+.facts dd{margin:0}
+.cta{display:block;width:100%;font:500 16px/1 'Jost',sans-serif;letter-spacing:.03em;color:#fff;background:#2f6b2a;border:0;border-radius:999px;padding:15px 18px;cursor:pointer;box-shadow:0 6px 16px rgba(47,107,42,.32);transition:transform .2s,background .3s;text-align:center;text-decoration:none}
+.cta:hover,.cta:focus-visible{background:#3b7f34;transform:translateY(-1px);outline:none}
+.cta:focus-visible{box-shadow:0 0 0 3px #f9f1e2,0 0 0 5px #2f6b2a}
+.cta.calm{background:#6b4a2a;box-shadow:0 6px 16px rgba(80,50,20,.28)}
+.cta.calm:hover,.cta.calm:focus-visible{background:#80592f}
+.lnk{position:relative;font:400 14px/1.2 'Jost',sans-serif;color:#5a3b1f;background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.x{font:300 32px/1 'Jost',sans-serif;background:none;border:0;color:#5a3b1f;cursor:pointer;width:44px;height:44px;border-radius:50%;flex:none}
+.x:hover,.x:focus-visible{background:rgba(90,59,31,.08);outline:none}
+.paper{background:linear-gradient(#f9f1e2,#f1e3c9);box-shadow:0 18px 50px rgba(20,12,4,.45),inset 0 1px 0 rgba(255,255,255,.7)}
+.glass{background:linear-gradient(180deg,rgba(255,251,244,.84),rgba(250,242,228,.74));-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);border:1px solid rgba(255,255,255,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 30px 80px rgba(20,14,6,.38)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:#f6eee1}}
+@media (prefers-reduced-motion:reduce){.world,.notice,.card,.about,.aboutBox,#still img,.flat{transition-duration:1ms!important}}
+
+/* ---------- Welt-Oberflächen (Safari, Yoga) ---------- */
+.world{position:fixed;inset:0;z-index:4;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+.world.on{opacity:1;visibility:visible;transition:opacity .9s}
+.world.on .notice{pointer-events:auto;transition:opacity .4s}
+#sf.carded .notice{opacity:0;pointer-events:none}
+.notice{position:absolute;z-index:1;top:calc(50% + 34px);transform:translateY(-50%);width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 190px);overflow:auto;border-radius:10px;padding:20px 24px 16px}
+#sf .notice{right:clamp(16px,4vw,64px)}
+#yo .notice{left:clamp(16px,4vw,64px);border-radius:20px;padding:26px 28px 20px}
+.sfLogo{width:100%;height:auto;display:block;margin:-4px 0 8px}
+.price{margin:2px 0 14px;font-size:14px;line-height:1.35}
+.price strong{font:600 32px/1 'Cormorant Garamond',Georgia,serif;color:#2f6b2a;margin-right:6px;vertical-align:-3px}
+.price span{display:block;color:#8a6a3e;font-size:13px;margin-top:4px}
+.navlist{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 18px;margin:12px 0 2px}
+.navlist button{position:relative;font:400 14px/1.2 'Jost',sans-serif;color:#5a3b1f;background:none;border:0;padding:8px 0;cursor:pointer}
+.navlist button::after{content:'';position:absolute;left:0;right:0;bottom:3px;height:1px;background:linear-gradient(90deg,rgba(184,134,59,0),#b8863b 18%,#e6be76 50%,#b8863b 82%,rgba(184,134,59,0));transform:scaleX(0);transition:transform .55s cubic-bezier(.22,.7,.2,1)}
+.navlist button:hover::after,.navlist button:focus-visible::after{transform:scaleX(1)}
+.navlist button:focus-visible{outline:none}
+@media(min-width:701px){body:not(.flatmode) #sf .navlist:not(:focus-within){position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.sfHint{margin:14px 0 2px;text-align:center;font:700 19px/1.2 Kalam,'Comic Sans MS',sans-serif;color:#6b4423}
+.sfHint span{display:inline-block;animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+body.flatmode .sfHint{display:none}
+.back{display:block;margin:6px auto 0;font:400 13px 'Jost',sans-serif;color:#8a6a3e;background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px}
+/* Yoga: Kursliste */
+#yo h2{font:500 40px/1 'Cormorant Garamond',Georgia,serif;margin:2px 0 8px;color:#2f2114}
+#yo .lead{font-weight:500;font-size:21px;color:#4a3520}
+.courses{list-style:none;margin:8px 0 14px;padding:0;display:grid;gap:7px}
+.courses button{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;text-align:left;background:rgba(255,255,255,.45);border:1px solid rgba(154,106,38,.22);border-radius:12px;padding:9px 14px;cursor:pointer;font:inherit;color:inherit;transition:background .3s,border-color .3s}
+.courses button:hover,.courses button:focus-visible{background:rgba(255,255,255,.8);border-color:rgba(154,106,38,.6);outline:none}
+.courses b{display:block;font:600 21px/1.1 'Cormorant Garamond',Georgia,serif;color:#2f2114}
+.courses small{display:block;font-size:13px;color:#7a5a2e;margin-top:2px}
+.courses i{font-style:normal;color:#9a6a26;font-size:18px}
+.row-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px;margin-top:8px}
+
+/* ---------- Glaskarte (für alle Inhalte) ---------- */
+#scrim{position:fixed;inset:0;z-index:4;background:rgba(25,16,8,.22);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
+#scrim.on{opacity:1;visibility:visible;transition:opacity .4s}
+.card{position:fixed;z-index:4;top:calc(50% + 34px);left:var(--cl,50%);width:var(--cw,560px);max-height:calc(100vh - 116px);display:flex;flex-direction:column;border-radius:20px;
+  opacity:0;transform:translateY(calc(-50% + 16px)) scale(.985);visibility:hidden;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
+.card.open{opacity:1;transform:translateY(-50%);visibility:visible;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
+.card header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px 6px 28px}
+.card h2{font:600 32px/1.1 'Cormorant Garamond',Georgia,serif;margin:0;color:#2f2114}
+.cardBody{overflow:auto;padding:4px 28px 34px;font:400 16px/1.6 'Jost',sans-serif}
+.cardBody h3{font:600 22px/1.2 'Cormorant Garamond',Georgia,serif;margin:22px 0 6px;color:#2f2114}
+.cardBody p{margin:0 0 10px}
+.cardBody a{color:#2f6b2a}
+.cardBody ul{margin:0 0 12px;padding-left:20px}
+.cardBody details{border-top:1px solid rgba(90,59,31,.15);padding:10px 0}
+.cardBody summary{cursor:pointer;font-weight:500}
+.route{list-style:none;padding:0;margin:6px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.route li{background:rgba(255,255,255,.55);border-radius:12px;padding:10px 12px;display:grid;grid-template-columns:74px 1fr;gap:12px;align-items:center}
+.route img{width:74px;height:74px;object-fit:contain}
+.route small{display:block;color:#8a6a3e;font-size:11px;letter-spacing:.16em}
+.route b{display:block;font:600 20px/1.1 'Cormorant Garamond',Georgia,serif}
+.route p{margin:3px 0 0;font-size:13.5px;line-height:1.4}
+.pic{width:100%;height:320px;object-fit:cover;object-position:50% 18%;border-radius:12px;margin:6px 0 14px;display:block}
+.plan{display:grid;gap:10px;margin:8px 0 16px}
+.plan div{background:rgba(255,255,255,.5);border-radius:12px;padding:12px 14px}
+.plan b{font:600 20px/1.2 'Cormorant Garamond',Georgia,serif;display:block}
+.plan span{display:block;font-size:14px;color:#5a3b1f}
+.contact{display:grid;gap:8px;margin:10px 0 18px;padding:0;list-style:none}
+.contact li{display:grid;grid-template-columns:92px 1fr;gap:10px}
+.contact span{color:#8a6a3e;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding-top:3px}
+.form{display:grid;gap:12px;margin-top:8px}
+.form label{display:grid;gap:4px;font-size:14px;color:#5a3b1f}
+.form input,.form select,.form textarea{font:400 16px 'Jost',sans-serif;color:#2f2114;background:rgba(255,255,255,.78);border:1px solid rgba(90,59,31,.28);border-radius:8px;padding:11px 12px;width:100%}
+.form input:focus,.form select:focus,.form textarea:focus{outline:2px solid #2f6b2a;outline-offset:1px}
+.form textarea{min-height:90px;resize:vertical}
+.form .row2{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+.form .check{grid-template-columns:22px 1fr;align-items:start;font-size:14px}
+.form .check input{width:18px;height:18px;margin-top:2px}
+.form .hp{position:absolute;left:-9999px}
+.form .note{font-size:14px;color:#8a6a3e;margin:0}
+.thanks{background:rgba(47,107,42,.1);border-radius:12px;padding:18px 20px}
+.legal h3{font-size:19px}
+.legal p,.legal li{font-size:14.5px}
+
+/* ---------- Über mich ---------- */
+.about{position:fixed;inset:0;z-index:4;display:grid;place-items:center;padding:86px 16px 18px;background:rgba(30,20,10,.26);opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s .5s}
+.about.open{opacity:1;visibility:visible;transition:opacity .5s}
+.aboutBox{position:relative;width:min(1040px,100%);max-height:100%;overflow:auto;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);border-radius:20px;color:#2f2114;transform:translateY(16px);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.about.open .aboutBox{transform:none}
+.aboutBox figure{margin:0;position:relative;min-height:420px}
+.aboutBox figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 22%;border-radius:20px 0 0 20px}
+.aboutText{padding:42px 46px 36px;font:400 16px/1.7 'Jost',sans-serif}
+.aboutText h2{font:500 52px/1 'Cormorant Garamond',Georgia,serif;margin:2px 0 14px}
+.aboutText .intro{font:500 21px/1.45 'Cormorant Garamond',Georgia,serif;margin:0 0 14px}
+.aboutText p{margin:0 0 12px}
+.aboutText blockquote{margin:20px 0;padding:2px 0 2px 18px;border-left:1px solid #b8863b;font:italic 500 23px/1.4 'Cormorant Garamond',Georgia,serif;color:#5a3b1f}
+.pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.pills button{font:400 14px/1 'Jost',sans-serif;letter-spacing:.06em;color:#2f2114;background:rgba(255,255,255,.35);border:1px solid rgba(154,106,38,.55);border-radius:999px;padding:13px 20px;cursor:pointer;transition:background .3s,border-color .3s}
+.pills button:hover,.pills button:focus-visible{background:rgba(255,255,255,.7);border-color:#9a6a26;outline:none}
+.about .x{position:absolute;top:10px;right:10px;z-index:2;color:#2f2114}
+
+/* ---------- Fußzeile: Impressum und Datenschutz, überall erreichbar ---------- */
+.foot{position:fixed;left:12px;bottom:10px;z-index:5;display:flex;gap:2px;font:400 12px/1 'Jost',sans-serif;border-radius:999px;padding:2px 6px;background:rgba(255,250,242,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.foot button{font:inherit;color:#3a2714;background:none;border:0;padding:7px 8px;cursor:pointer;letter-spacing:.04em}
+.foot button:hover,.foot button:focus-visible{text-decoration:underline;outline:none}
+
+/* ---------- Menü auf dem Handy ---------- */
+.menuBtn{display:none;font:400 14px/1 'Jost',sans-serif;letter-spacing:.08em;color:var(--navInk);background:none;border:1px solid rgba(47,33,20,.25);border-radius:999px;padding:10px 16px;cursor:pointer}
+
+/* ---------- Wegweiser in Nahaufnahme: Handy hochkant und Geräte ohne 3D ---------- */
+.flat{position:fixed;inset:0;z-index:0;overflow:hidden;background:rgba(22,15,8,.3);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .9s,visibility 0s .9s}
+body.flatmode #sf.on .flat{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .9s}
+.flatWrap{position:absolute;top:0;height:100%;aspect-ratio:1024/1536;left:50%;transform:translateX(-50%)}
+.flatWrap img{width:100%;height:100%;display:block}
+.board{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%) rotate(var(--r));background:none;border:0;padding:0;cursor:pointer;
+  font:700 clamp(22px,6.2vh,64px)/1 Kalam,'Comic Sans MS',sans-serif;color:#2b1608;mix-blend-mode:multiply;opacity:.88;text-shadow:0 0 1px rgba(43,22,8,.6);transition:color .5s,text-shadow .5s,opacity .5s}
+.board:hover,.board:focus-visible,.board.lit{color:#ff9b3f;mix-blend-mode:normal;opacity:1;text-shadow:0 0 10px rgba(255,150,60,.9),0 0 24px rgba(255,120,40,.6);outline:none}
+@media (min-width:701px){body.flatmode .flatWrap{left:clamp(16px,6vw,120px);transform:none}}
+
+/* ---------- Ohne 3D: Standbilder statt Kamerafahrt ---------- */
+#still{position:fixed;inset:0;z-index:0;display:none;background:#1d1712}
+#still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
+#still img.on{opacity:1}
+#stillGates{position:fixed;inset:0;z-index:3;display:none;pointer-events:none}
+#stillGates button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;font:500 15px/1.2 'Jost',sans-serif;letter-spacing:.06em;color:#2f2114;border-radius:999px;padding:14px 22px;cursor:pointer;border:1px solid rgba(255,255,255,.6);background:rgba(255,250,242,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 30px rgba(30,18,6,.3)}
+#stillGates button:hover,#stillGates button:focus-visible{background:rgba(255,250,242,.92);outline:none}
+#stillGates.stack{display:none;flex-direction:column;justify-content:flex-end;align-items:stretch;gap:10px;padding:0 24px 40px}
+body.nogl.entrance #stillGates.stack{display:flex}
+#stillGates.stack button{position:static;transform:none}
+body.nogl #still{display:block}
+body.nogl.entrance #stillGates{display:block}
+#devBtn{display:none!important}body.devbtn #devBtn,body.dev #devBtn{display:block!important}
+body.nogl #gl,body.nogl #portals,body.nogl #devBtn,body.nogl #map,body.nogl #ref{display:none!important}
+
+/* ---------- Handy ---------- */
+@media(max-width:700px){
+  .bar{padding:6px 12px}.brand img{height:40px}.brand span{display:none}
+  .menuBtn{display:block}
+  .menu{display:none;position:absolute;top:calc(100% + 8px);right:12px;flex-direction:column;gap:0;padding:8px 18px;border-radius:16px;background:rgba(255,251,244,.92);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);box-shadow:0 18px 40px rgba(20,12,4,.3)}
+  .menu.open{display:flex}
+  .menu a{font-size:16px;padding:12px 0}
+  .notice{top:auto!important;bottom:12px;transform:none;left:12px!important;right:12px!important;width:auto;max-height:55vh;padding:16px 18px 12px}
+  #sf .notice .facts,#sf .notice .lead,#sf .notice .kicker{display:none}
+  #sf .notice .sfLogo{width:56%;margin:0 auto 2px}
+  #sf .notice .price{text-align:center;margin-bottom:10px}#sf .notice .price strong{font-size:28px}
+  body.flatmode #sf .navlist{display:none}
+  #sf .notice .back{margin-top:2px;padding:6px}
+  #yo .notice{max-height:62vh}
+  #yo h2{font-size:34px}
+  .card{left:12px!important;width:calc(100vw - 24px)!important;top:62px;max-height:calc(100vh - 74px);transform:translateY(16px)}.card.open{transform:none}
+  .card header{padding:14px 12px 4px 18px}.cardBody{padding:4px 18px 30px}.card h2{font-size:28px}
+  .route{grid-template-columns:1fr}
+  .form .row2{grid-template-columns:1fr}
+  .aboutBox{grid-template-columns:1fr}.aboutBox figure{min-height:0;height:44vh}.aboutBox figure img{border-radius:20px 20px 0 0}.aboutText{padding:24px 22px 28px}.aboutText h2{font-size:40px}
+  .foot{display:none}
+  .bar .menu .mOnly{display:block;font-size:13px;padding:8px 0;color:#7a5a2e}
+}
+.menu .mOnly{display:none}
+
+</style>
+</head>
+<body>
+<canvas id="gl"></canvas>
+<img id="ref" alt="" src="assets/referenz-eingangsraum.jpg">
+<div id="msg">Bilder werden geladen</div>
+<div id="fade"></div>
+<header class="bar"><a class="brand" href="#" id="navHome" aria-label="nicol. Yoga, zum Eingang"><img src="assets/logo.png" alt=""><span>nicol.</span></a><button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button><nav class="menu" id="menu" aria-label="Hauptnavigation"><a href="#" id="navEntry" class="entry" hidden>Eingang</a><a href="#ueber-mich" data-about>Über mich</a><a href="#termine" data-card="termine">Termine &amp; Preise</a><a href="#kontakt" data-card="kontakt">Kontakt</a><a href="#impressum" class="mOnly" data-card="impressum">Impressum</a><a href="#datenschutz" class="mOnly" data-card="datenschutz">Datenschutz</a></nav></header>
+<nav id="portals" aria-label="Welten"></nav>
+<button id="devBtn" aria-pressed="false">Entwicklung (D)</button>
+<div id="toast" role="status"></div>
+<section id="arrive" aria-live="polite"><small>Angekommen</small><h1 id="aTitle"></h1><p id="aText"></p><button id="backBtn">Zurück zum Eingang</button></section>
+<div id="still" aria-hidden="true"><img data-w="eingang" class="on" src="assets/referenz-eingangsraum.jpg" alt=""><img data-w="safari" src="assets/safari-welt.jpg" alt="" loading="lazy"><img data-w="yoga" src="assets/yoga-welt.jpg" alt="" loading="lazy"></div>
+<div id="stillGates"></div>
+<section id="sf" class="world ui" aria-label="Yoga-Safari" aria-hidden="true">
+  <div class="flat"><div class="flatWrap" id="flatWrap"><img src="assets/wegweiser-nah.jpg" alt="Wegweiser im Dschungel" loading="lazy"><button class="board" data-card="route" data-board="0" style="left:54.5%;top:17.7%;width:47%;height:10%;--r:-3.6deg"></button><button class="board" data-card="eltern" data-board="1" style="left:41.6%;top:31.2%;width:49%;height:12%;--r:2.0deg"></button><button class="board" data-card="nicol" data-board="2" style="left:54.2%;top:44.6%;width:48%;height:11%;--r:-1.8deg"></button><button class="board" data-card="anmelden" data-board="3" style="left:41.3%;top:58.4%;width:43%;height:11%;--r:-3.9deg"></button></div></div>
+  <article class="notice paper" id="sfNotice"></article>
+</section>
+<section id="yo" class="world ui" aria-label="Yoga für Erwachsene" aria-hidden="true"><article class="notice glass" id="yoNotice"></article></section>
+<div id="scrim"></div>
+<aside class="card glass ui" id="card" role="dialog" aria-labelledby="cardTitle" aria-hidden="true"><header><h2 id="cardTitle"></h2><button class="x" id="cardX" aria-label="Schließen">×</button></header><div class="cardBody" id="cardBody"></div></aside>
+<div id="about" class="about ui" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true"><div class="aboutBox glass"><button class="x" id="aboutX" aria-label="Schließen">×</button><figure><img src="assets/nicol-portrait.jpg" alt="Nicol Gawol im Yogaraum" loading="lazy"></figure><div class="aboutText" id="aboutText"></div></div></div>
+<nav class="foot" aria-label="Rechtliches"><button data-card="impressum">Impressum</button><button data-card="datenschutz">Datenschutz</button></nav>
+<!-- Formulare für Netlify: werden beim Hochladen erkannt und bleiben unsichtbar -->
+<form name="safari-anmeldung" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="kind"><input name="alter"><input name="name"><input name="email"><input name="telefon"><textarea name="hinweise"></textarea><input name="datenschutz"><input name="bot-field"></form>
+<form name="yoga-anfrage" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><input name="telefon"><input name="kurs"><textarea name="nachricht"></textarea><input name="datenschutz"><input name="bot-field"></form>
+<form name="kontakt" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><textarea name="nachricht"></textarea><input name="datenschutz"><input name="bot-field"></form>
+
+
+<canvas id="map" class="show" width="560" height="340"></canvas>
+<div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="box"><strong id="dlgTitle"></strong><p id="dlgText" style="margin:6px 0 10px;color:var(--dim)"></p><textarea id="dlgArea" spellcheck="false" aria-label="Konfiguration"></textarea><div class="row"><button id="dlgCancel">Schließen</button><button id="dlgOk">Übernehmen</button></div></div></div>
+<input type="file" id="file" accept="image/*" hidden>
+
+<script type="module">
+/* =====================================================================
+   INHALT: alle Texte der Seite an einer Stelle.
+   [[ ... ]] markiert, was noch offen ist: wird gestrichelt unterstrichen angezeigt.
+   Zum Fertigstellen nur Texte ersetzen und die [[ ]] entfernen.
+   ===================================================================== */
+const CONTENT = {
+  site: {
+    marke: 'nicol.',
+    inhaberin: 'Nicol Gawol',
+    adresse: 'Körnerstraße 40, 58095 Hagen',
+    email: '[[hallo@deine-domain.de]]',
+    telefon: '[[0000 0000000]]',
+    instagram: '[[@nicol.yoga]]',
+    instagramUrl: '',                 // z. B. 'https://www.instagram.com/...'
+    formulareAktiv: false             // auf true stellen, sobald die Seite bei Netlify liegt
+  },
+
+  ueber: {
+    titel: 'Nicol Gawol',
+    entwurf: 'Platzhaltertext: Diesen Teil schreibt Nicol selbst.',
+    intro: 'Ich glaube, dass Schönheit uns gut tut. Nicht als Dekoration, sondern als Gefühl, angekommen zu sein.',
+    absaetze: [
+      'Lange habe ich mit Farben, Formen und Stil gearbeitet und dabei gelernt, genau hinzusehen: was zusammenpasst, was Ruhe schenkt, was Menschen aufblühen lässt. Im Yoga habe ich gefunden, was darunter liegt.',
+      'Heute begleite ich Kinder auf ihrer Yoga-Safari und Erwachsene in ruhigen Stunden auf der Matte. In beiden Welten geht es mir um dasselbe: dass du dich in deinem Körper zu Hause fühlst.'
+    ],
+    ausbildung: '[[Ausbildung und Qualifikationen folgen.]]',
+    zitat: 'Yoga ist kein Ziel. Es ist ein Ort, an den du immer zurückkehren kannst.'
+  },
+
+  safari: {
+    kicker: 'Kinderyoga mit Nicol',
+    lead: 'Kleine Abenteuer für große innere Stärke.',
+    fakten: [
+      ['Alter', '6 bis 10 Jahre'],
+      ['Start', 'Donnerstag, 28. Januar 2027'],
+      ['Umfang', '[[8 Termine, je 45 Minuten]]'],
+      ['Gruppe', 'höchstens 10 Kinder'],
+      ['Ort', 'Körnerstraße 40, 58095 Hagen']
+    ],
+    preis: '140 €',
+    preisText: 'Frühbucherpreis bis 31.12.2026',
+    preisDanach: 'danach 180 € für die ganze Safari',
+    plaetzeFrei: '[[10]]',
+    plaetzeGesamt: '10',
+    wegweiser: ['Die Route', 'Für Eltern', 'Nicol', 'Anmelden'],      // Schrift auf den vier Brettern, von oben nach unten
+    routeEntwurf: 'Entwurf: Die Texte zu den Stationen stimmen wir mit Nicol ab.',
+    routeIntro: 'Acht Wochen, acht Stationen. In jeder Stunde begegnet dein Kind einem Tier, lernt seine Haltung kennen und nimmt eine kleine Stärke mit nach Hause.',
+    stationen: [
+      ['01', 'Ankommen', '01-tor', 'Durch das Dschungeltor treten wir ein. Wir kommen an, spüren den Boden und unseren Atem.'],
+      ['02', 'Mut', '02-loewe', 'Wie der Löwe richten wir uns auf und brüllen. So fühlt sich Mut im Körper an.'],
+      ['03', 'Stärke', '03-elefant', 'Fest stehen wie ein Elefant. Wir spüren, wie stark und sicher wir sind.'],
+      ['04', 'Freude', '04-affe', 'Klettern, schaukeln, lachen: Mit dem Affen kommt Schwung in den Körper.'],
+      ['05', 'Ruhe', '05-schmetterling', 'Leicht wie ein Schmetterling. Wir atmen langsam und werden ganz still.'],
+      ['06', 'Neugier', '06-giraffe', 'Die Giraffe schaut weit über die Bäume. Wir strecken uns und entdecken Neues.'],
+      ['07', 'Freundschaft', '07-bruecke', 'Über die Brücke gehen wir gemeinsam, mit Übungen, bei denen wir einander halten.'],
+      ['08', 'Finale', '08-sonne', 'Zum Abschluss begrüßen wir die Sonne und feiern, was wir erlebt haben.']
+    ],
+    eltern: {
+      fakten: [
+        ['Alter', '6 bis 10 Jahre'],
+        ['Start', 'Donnerstag, 28. Januar 2027'],
+        ['Termine', '[[8 Termine, einmal pro Woche, je 45 Minuten]]'],
+        ['Uhrzeit', '[[folgt]]'],
+        ['Gruppe', 'höchstens 10 Kinder'],
+        ['Preis', '140 € bis 31.12.2026, danach 180 € für die ganze Safari']
+      ],
+      ablauf: 'Jede Stunde ist eine kleine Reise: ankommen, einer neuen Station und ihrem Tier begegnen, spielerisch Yogahaltungen ausprobieren und zum Schluss gemeinsam zur Ruhe kommen.',
+      mitbringen: 'Bequeme Kleidung, Socken und eine Trinkflasche. [[Matten sind vor Ort.]]',
+      raum: 'Unser Safari-Raum in der Körnerstraße wird gerade liebevoll eingerichtet. Sobald er fertig ist, zeigen wir ihn dir hier.',
+      faq: [
+        ['Mein Kind hat noch nie Yoga gemacht. Ist das ein Problem?', 'Überhaupt nicht. Die Safari ist für Einsteiger gedacht, und jedes Kind macht so mit, wie es kann.'],
+        ['Was ist, wenn mein Kind einmal fehlt?', '[[Die Antwort klärt Nicol noch.]]'],
+        ['Bleiben Eltern während der Stunde dabei?', '[[Die Antwort klärt Nicol noch.]]']
+      ]
+    },
+    nicol: {
+      entwurf: 'Platzhaltertext: Diesen Teil schreibt Nicol selbst.',
+      text: 'Ich bin Nicol und leite die Yoga-Safari. Mir ist wichtig, dass sich jedes Kind gesehen fühlt: die Mutigen genauso wie die Stillen.',
+      ausbildung: '[[Ausbildung und Erfahrung mit Kindern folgen.]]'
+    },
+    anmeldungWeiter: 'So geht es weiter: Nicol meldet sich per E-Mail bei dir, bestätigt den Platz und schickt die Rechnung. Mit der Zahlung ist der Platz fest.'
+  },
+
+  yoga: {
+    kicker: 'Yoga für Erwachsene',
+    titel: 'Yoga mit Nicol',
+    lead: 'Bewegung, Entspannung und ein bewusster Moment für dich selbst.',
+    hinweis: 'Beispielangebot: Nicol legt ihre Kurse noch fest.',
+    ort: 'Körnerstraße 40, 58095 Hagen',
+    kurse: [
+      { id: 'vinyasa', name: 'Vinyasa Yoga', kurz: 'fließend und kraftvoll',
+        text: 'Atem und Bewegung werden eins. In fließenden Abfolgen baust du Kraft und Beweglichkeit auf und kommst dabei ganz im Moment an.',
+        fuer: 'Für alle, die sich gern bewegen und ein wenig ins Schwitzen kommen möchten.',
+        zeit: '[[Dienstag, 19:00 Uhr]]', dauer: '[[75 Minuten]]', preis: '[[15 € Einzelstunde, 130 € Zehnerkarte]]' },
+      { id: 'yin', name: 'Yin Yoga', kurz: 'still und tief',
+        text: 'Du bleibst mehrere Minuten in ruhigen Haltungen, meist im Sitzen oder Liegen. Das löst tiefe Spannungen und schenkt dem Geist Ruhe.',
+        fuer: 'Für alle, die zur Ruhe kommen und loslassen möchten.',
+        zeit: '[[Donnerstag, 19:30 Uhr]]', dauer: '[[75 Minuten]]', preis: '[[15 € Einzelstunde, 130 € Zehnerkarte]]' },
+      { id: 'hatha', name: 'Hatha Yoga', kurz: 'klar und ausgeglichen',
+        text: 'Die klassische Form des Yoga: bewusste Haltungen, Atemübungen und Entspannung in einem ruhigen, klaren Ablauf.',
+        fuer: 'Für Einsteiger und alle, die eine ausgewogene Praxis suchen.',
+        zeit: '[[Montag, 18:30 Uhr]]', dauer: '[[60 Minuten]]', preis: '[[15 € Einzelstunde, 130 € Zehnerkarte]]' }
+    ],
+    probestunde: '[[Deine erste Stunde ist ein Kennenlernen: Komm vorbei und probiere aus, was zu dir passt.]]',
+    mitbringen: 'Bequeme Kleidung und etwas zu trinken. [[Matten und Hilfsmittel sind vor Ort.]]'
+  },
+
+  kontakt: {
+    intro: 'Schreib mir, ruf an oder komm vorbei. Ich freue mich, von dir zu hören.'
+  },
+
+  impressum: `<p class="draft">Entwurf: Bitte mit Nicols Angaben vervollständigen und prüfen lassen.</p>
+    <h3>Angaben gemäß § 5 DDG</h3>
+    <p>Nicol Gawol<br>[[Name des Angebots, falls abweichend]]<br>Körnerstraße 40<br>58095 Hagen</p>
+    <h3>Kontakt</h3>
+    <p>Telefon: [[0000 0000000]]<br>E-Mail: [[hallo@deine-domain.de]]</p>
+    <h3>Umsatzsteuer</h3>
+    <p>[[Kleinunternehmerin gemäß § 19 UStG oder Umsatzsteuer-Identifikationsnummer]]</p>
+    <h3>Verantwortlich für den Inhalt</h3>
+    <p>Nicol Gawol, Anschrift wie oben</p>`,
+
+  datenschutz: `<p class="draft">Entwurf: Gliederung für die Datenschutzerklärung. Die Texte bitte mit einem Generator oder einer Fachperson erstellen und hier einsetzen.</p>
+    <h3>1. Verantwortliche</h3><p>Nicol Gawol, Körnerstraße 40, 58095 Hagen, [[E-Mail]]</p>
+    <h3>2. Hosting</h3><p>[[Anbieter des Hostings, zum Beispiel Netlify, mit Angaben zur Datenübermittlung]]</p>
+    <h3>3. Anmeldung und Kontaktformular</h3><p>[[Welche Angaben erhoben werden, wofür, wie lange sie gespeichert werden; Hinweis auf die Daten von Kindern]]</p>
+    <h3>4. Schriften</h3><p>Alle Schriften liegen auf unserem eigenen Server. Es werden keine Daten an Google oder andere Schriftanbieter übertragen.</p>
+    <h3>5. Cookies und Analyse</h3><p>Diese Seite setzt keine Cookies zur Analyse und nutzt keine Tracking-Dienste. [[Bitte bestätigen.]]</p>
+    <h3>6. Deine Rechte</h3><p>[[Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch, Beschwerde bei der Aufsichtsbehörde]]</p>`
+};
+
+/* =====================================================================
+   OBERFLÄCHE: Welten, Glaskarte, Über mich, Menü, Formulare, Standbilder.
+   Die 3D-Szene meldet sich über SITE.setEngine an. Ohne WebGL übernimmt
+   ein Standbild-Modus dieselben Aufgaben.
+   ===================================================================== */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const md = s => String(s).replace(/\[\[([\s\S]*?)\]\]/g, '<span class="tbd" title="noch offen">$1</span>');
+const facts = list => `<dl class="facts">${list.map(([k, v]) => `<div><dt>${k}</dt><dd>${md(v)}</dd></div>`).join('')}</dl>`;
+const S = CONTENT.site, SF = CONTENT.safari, YO = CONTENT.yoga;
+const IMG = { station: f => `assets/safari/${f}.webp` };
+const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- WebGL vorhanden? ---------- */
+const nogl = (() => { try { const c = document.createElement('canvas'); return !(c.getContext('webgl2') || c.getContext('webgl')); } catch (e) { return true; } })() || /[?&]flach\b/.test(location.search);
+if (nogl) document.body.classList.add('nogl');
+if (/[?&]dev\b/.test(location.search)) document.body.classList.add('devbtn');
+
+let engine = null, world = null, cardKey = null, cardCtx = null, lastFocus = null, aboutFocus = null, pending = null;
+const isFlat = () => nogl || (innerWidth <= 700 && innerHeight > innerWidth);
+
+/* ---------- Welten: Aushänge rendern ---------- */
+function renderSafari() {
+  $('sfNotice').innerHTML = `
+    <img class="sfLogo" src="assets/yoga-safari-logo.webp" alt="Yoga-Safari">
+    <p class="kicker">${SF.kicker}</p>
+    <p class="lead">${md(SF.lead)}</p>
+    ${facts(SF.fakten)}
+    <p class="price"><strong>${SF.preis}</strong> ${md(SF.preisText)}<span>${md(SF.preisDanach)}</span></p>
+    <button class="cta" data-card="anmelden">Safari-Platz sichern</button>
+    <p class="sfHint" aria-hidden="true"><span>←</span> Folge dem Wegweiser</p>
+    <nav class="navlist" aria-label="Wegweiser">${SF.wegweiser.map((t, i) => `<button data-card="${['route', 'eltern', 'nicol', 'anmelden'][i]}" data-board="${i}">${t}</button>`).join('')}</nav>
+    <button class="back" data-back>Zurück zum Eingang</button>`;
+  $('flatWrap').querySelectorAll('.board').forEach((b, i) => { b.textContent = SF.wegweiser[i]; });
+}
+function renderYoga() {
+  $('yoNotice').innerHTML = `
+    <p class="kicker">${YO.kicker}</p>
+    <h2>${YO.titel}</h2>
+    <p class="lead">${md(YO.lead)}</p>
+    <p class="draft">${YO.hinweis}</p>
+    <ul class="courses">${YO.kurse.map(k => `<li><button data-card="kurs-${k.id}"><span><b>${k.name}</b><small>${md(k.kurz)}</small></span><i aria-hidden="true">→</i></button></li>`).join('')}</ul>
+    <button class="cta calm" data-card="yoga-anfrage">Probestunde anfragen</button>
+    <div class="row-links"><button class="lnk" data-card="termine">Termine &amp; Preise</button><button class="lnk" data-back>Zurück zum Eingang</button></div>`;
+}
+
+/* ---------- Glaskarten: alle Inhalte ---------- */
+const formHtml = (name, fields, submit, after = '') => `<form class="form" data-form="${name}" novalidate>
+    <p class="hp" aria-hidden="true"><label>Bitte leer lassen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    ${fields}
+    <label class="check"><input type="checkbox" name="datenschutz" required><span>Ich habe die <button type="button" class="lnk" data-card="datenschutz" style="padding:0;font-size:inherit">Datenschutzerklärung</button> gelesen und bin einverstanden, dass meine Angaben für die Anfrage verwendet werden.</span></label>
+    <button class="cta" type="submit">${submit}</button>${after}</form>`;
+const CARDS = {
+  route: { title: 'Die Safari-Route', html: () => `<p class="draft">${SF.routeEntwurf}</p><p>${md(SF.routeIntro)}</p>
+    <ol class="route">${SF.stationen.map(([n, t, f, d]) => `<li><img src="${IMG.station(f)}" alt="" loading="lazy"><div><small>STATION ${n}</small><b>${t}</b><p>${md(d)}</p></div></li>`).join('')}</ol>` },
+  eltern: { title: 'Für Eltern', html: () => `<h3 style="margin-top:6px">Das Wichtigste auf einen Blick</h3>${facts(SF.eltern.fakten)}
+    <h3>So läuft eine Stunde ab</h3><p>${md(SF.eltern.ablauf)}</p>
+    <h3>Was dein Kind mitbringt</h3><p>${md(SF.eltern.mitbringen)}</p>
+    <h3>Der Ort</h3><p>${S.adresse} · <a href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(S.adresse)}" target="_blank" rel="noopener">Anfahrt in Google Maps</a></p><p>${md(SF.eltern.raum)}</p>
+    <h3>Häufige Fragen</h3>${SF.eltern.faq.map(([q, a]) => `<details><summary>${q}</summary><p>${md(a)}</p></details>`).join('')}
+    <p style="margin-top:20px"><button class="cta" data-card="anmelden">Safari-Platz sichern</button></p>` },
+  nicol: { title: 'Deine Expeditionsleiterin', html: () => `<img class="pic" src="assets/nicol-portrait.jpg" alt="Nicol Gawol" loading="lazy">
+    <p class="draft">${SF.nicol.entwurf}</p><p>${md(SF.nicol.text)}</p><p>${md(SF.nicol.ausbildung)}</p>
+    <p style="margin-top:18px"><button class="lnk" data-about>Mehr über Nicol</button></p>` },
+  anmelden: { title: 'Safari-Platz sichern', html: () => `<p>Noch ${md(SF.plaetzeFrei)} von ${SF.plaetzeGesamt} Plätzen frei. ${md(SF.preisText)}: ${SF.preis}, ${md(SF.preisDanach)}.</p>` +
+    formHtml('safari-anmeldung', `
+      <div class="row2"><label>Vorname deines Kindes<input name="kind" required autocomplete="off"></label>
+      <label>Alter<select name="alter" required><option value="">bitte wählen</option>${[6, 7, 8, 9, 10].map(a => `<option>${a}</option>`).join('')}</select></label></div>
+      <label>Dein Name<input name="name" required autocomplete="name"></label>
+      <div class="row2"><label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel" placeholder="optional"></label></div>
+      <label>Was sollte Nicol über dein Kind wissen?<textarea name="hinweise" placeholder="optional"></textarea></label>`,
+      'Anmeldung absenden', `<p class="note">${md(SF.anmeldungWeiter)}</p>`) },
+  'yoga-anfrage': { title: 'Probestunde anfragen', html: () => `<p>${md(YO.probestunde)}</p>` +
+    formHtml('yoga-anfrage', `
+      <label>Dein Name<input name="name" required autocomplete="name"></label>
+      <div class="row2"><label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>Telefon<input name="telefon" type="tel" autocomplete="tel" placeholder="optional"></label></div>
+      <label>Welcher Kurs interessiert dich?<select name="kurs" required><option value="">bitte wählen</option>${YO.kurse.map(k => `<option>${k.name}</option>`).join('')}<option>Ich weiß es noch nicht</option></select></label>
+      <label>Nachricht<textarea name="nachricht" placeholder="optional"></textarea></label>`, 'Anfrage senden') },
+  termine: { title: 'Termine & Preise', html: () => `<h3 style="margin-top:6px">Yoga-Safari für Kinder</h3>
+    <div class="plan"><div><b>Start am ${SF.fakten[1][1].replace(/^\w+, /, '')}</b><span>${md(SF.fakten[0][1])} · ${md(SF.fakten[2][1])} · ${md(SF.fakten[3][1])}</span><span>${SF.preis} ${md(SF.preisText)}, ${md(SF.preisDanach)}</span></div></div>
+    <p><button class="cta" data-card="anmelden">Safari-Platz sichern</button></p>
+    <h3>Yoga für Erwachsene</h3><p class="draft">${YO.hinweis}</p>
+    <div class="plan">${YO.kurse.map(k => `<div><b>${k.name}</b><span>${md(k.zeit)} · ${md(k.dauer)}</span><span>${md(k.preis)}</span></div>`).join('')}</div>
+    <p><button class="cta calm" data-card="yoga-anfrage">Probestunde anfragen</button></p>
+    <p style="font-size:14px;color:#7a5a2e">Ort für alle Kurse: ${S.adresse}</p>` },
+  kontakt: { title: 'Kontakt', html: () => `<p>${md(CONTENT.kontakt.intro)}</p>
+    <ul class="contact"><li><span>Name</span>${S.inhaberin}</li><li><span>Adresse</span>${S.adresse}</li><li><span>E-Mail</span>${md(S.email)}</li><li><span>Telefon</span>${md(S.telefon)}</li><li><span>Instagram</span>${S.instagramUrl ? `<a href="${S.instagramUrl}" target="_blank" rel="noopener">${md(S.instagram)}</a>` : md(S.instagram)}</li></ul>` +
+    formHtml('kontakt', `
+      <label>Dein Name<input name="name" required autocomplete="name"></label>
+      <label>E-Mail<input name="email" type="email" required autocomplete="email"></label>
+      <label>Nachricht<textarea name="nachricht" required></textarea></label>`, 'Nachricht senden') +
+    `<p style="margin-top:18px;font-size:14px"><button class="lnk" data-card="impressum">Impressum</button> · <button class="lnk" data-card="datenschutz">Datenschutz</button></p>` },
+  impressum: { title: 'Impressum', html: () => `<div class="legal">${md(CONTENT.impressum)}</div>` },
+  datenschutz: { title: 'Datenschutz', html: () => `<div class="legal">${md(CONTENT.datenschutz)}</div>` }
+};
+for (const k of YO.kurse) CARDS['kurs-' + k.id] = { title: k.name, html: () => `<p class="draft">${YO.hinweis}</p>
+  <p style="font:500 21px/1.45 'Cormorant Garamond',Georgia,serif">${md(k.text)}</p><p>${md(k.fuer)}</p>
+  ${facts([['Wann', k.zeit], ['Dauer', k.dauer], ['Preis', k.preis], ['Ort', YO.ort]])}
+  <h3>Was du mitbringst</h3><p>${md(YO.mitbringen)}</p>
+  <p style="margin-top:18px"><button class="cta calm" data-card="yoga-anfrage">Probestunde anfragen</button></p>` };
+
+const cardEl = $('card'), scrim = $('scrim');
+const SAFARI_KEYS = ['route', 'eltern', 'nicol', 'anmelden'];
+function placeCard() {
+  const gap = 28;
+  let w = Math.min(600, innerWidth - 24), l = (innerWidth - w) / 2;
+  if (world === 'safari' && isFlat() && innerWidth > 700) {
+    const fr = $('flatWrap').getBoundingClientRect(), lf = Math.min(fr.right, innerWidth * 0.5) + gap;
+    w = Math.min(600, innerWidth - lf - gap); l = lf;
+  } else if (world === 'safari' && !isFlat() && engine && engine.signRight) {        // zwischen Wegweiser und Aushang
+    const nr = $('sfNotice').getBoundingClientRect(), right = nr.width ? nr.left : innerWidth, signR = engine.signRight() || 0;
+    const free = right - signR - 2 * gap;
+    if (free >= 440) { w = Math.min(600, free); l = signR + gap + (free - w) / 2; }
+  }
+  cardEl.style.setProperty('--cw', Math.round(w) + 'px'); cardEl.style.setProperty('--cl', Math.round(l) + 'px');
+}
+function openCard(key) {
+  const C = CARDS[key]; if (!C) return;
+  if (!cardKey) lastFocus = document.activeElement;
+  cardKey = key; $('cardTitle').textContent = C.title; $('cardBody').innerHTML = C.html(); $('cardBody').scrollTop = 0;
+  placeCard(); cardEl.classList.add('open'); cardEl.setAttribute('aria-hidden', 'false');
+  const keepNav = world === 'safari' && SAFARI_KEYS.includes(key);        // in der Safari bleibt der Wegweiser bedienbar
+  scrim.classList.toggle('on', !keepNav); $('sf').classList.toggle('carded', keepNav && isFlat() && innerWidth > 700);
+  highlightBoard();
+  setTimeout(() => $('cardX').focus({ preventScroll: true }), 60);
+}
+function closeCard() {
+  if (!cardKey) return;
+  cardKey = null; cardEl.classList.remove('open'); cardEl.setAttribute('aria-hidden', 'true'); scrim.classList.remove('on'); $('sf').classList.remove('carded');
+  highlightBoard();
+  if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+}
+function highlightBoard() {
+  const i = SAFARI_KEYS.indexOf(cardKey);
+  $('flatWrap').querySelectorAll('.board').forEach((b, j) => b.classList.toggle('lit', j === i));
+}
+addEventListener('resize', () => { if (cardKey) setTimeout(placeCard, 160); syncFlat(); placeGates(); });
+scrim.addEventListener('click', closeCard);
+$('cardX').addEventListener('click', closeCard);
+
+/* ---------- Formulare: Netlify-fertig, bis zur Freischaltung nur Vorschau ---------- */
+document.addEventListener('submit', async e => {
+  const f = e.target.closest('form[data-form]'); if (!f) return;
+  e.preventDefault();
+  if (!f.checkValidity()) { f.reportValidity(); return; }
+  const name = f.dataset.form, data = new URLSearchParams(new FormData(f)); data.set('form-name', name);
+  const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Wird gesendet …';
+  let ok = false;
+  if (S.formulareAktiv) {
+    try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() }); ok = r.ok; } catch (err) { ok = false; }
+  }
+  const who = name === 'safari-anmeldung' ? `Danke, die Safari wartet auf ${esc(f.elements.kind.value.trim())}!` : 'Danke für deine Nachricht!';
+  f.outerHTML = S.formulareAktiv && !ok
+    ? `<div class="thanks"><h3 style="margin-top:0">Das hat leider nicht geklappt.</h3><p>Bitte schreib direkt an ${md(S.email)} oder versuche es später noch einmal.</p></div>`
+    : `<div class="thanks"><h3 style="margin-top:0">${who}</h3><p>Nicol meldet sich in den nächsten Tagen bei dir.</p>${S.formulareAktiv ? '' : '<p class="draft" style="margin:0">Vorschau: Der Versand ist noch nicht freigeschaltet, es wurde nichts übertragen.</p>'}</div>`;
+});
+
+/* ---------- Über mich ---------- */
+const aboutEl = $('about'), U = CONTENT.ueber;
+function renderAbout() {
+  $('aboutText').innerHTML = `<p class="kicker">Über mich</p><h2 id="aboutTitle">${U.titel}</h2><p class="draft">${U.entwurf}</p>
+    <p class="intro">${md(U.intro)}</p>${U.absaetze.map(p => `<p>${md(p)}</p>`).join('')}<p>${md(U.ausbildung)}</p>
+    <blockquote>${md(U.zitat)}</blockquote><div class="pills"><button data-go="safari">Zur Yoga-Safari</button><button data-go="yoga">Zu Yoga für Erwachsene</button></div>`;
+}
+const aboutOpen = () => aboutEl.classList.contains('open');
+function openAbout() {
+  if (aboutOpen()) return;
+  closeCard(); aboutFocus = document.activeElement; aboutEl.classList.add('open'); aboutEl.setAttribute('aria-hidden', 'false');
+  setTimeout(() => $('aboutX').focus({ preventScroll: true }), 60);
+}
+function closeAbout() {
+  if (!aboutOpen()) return;
+  aboutEl.classList.remove('open'); aboutEl.setAttribute('aria-hidden', 'true');
+  if (aboutFocus && aboutFocus.focus) aboutFocus.focus({ preventScroll: true });
+}
+$('aboutX').addEventListener('click', closeAbout);
+aboutEl.addEventListener('click', e => { if (e.target === aboutEl) closeAbout(); });
+
+/* ---------- Wege: Welten betreten, zum Eingang ---------- */
+function goWorld(id) {
+  closeAbout(); closeCard(); closeMenu();
+  if (!engine) return;
+  const m = engine.mode();
+  if (m === 'arrived' && engine.portal() === id) return;
+  if (m === 'idle') return engine.enter(id);
+  pending = id; engine.back();
+}
+function goEntry(e) {
+  if (e) e.preventDefault();
+  closeAbout(); closeCard(); closeMenu(); pending = null;
+  if (engine && (engine.mode() === 'arrived' || engine.mode() === 'fly')) engine.back();
+}
+function arrived(id) {
+  world = id;
+  $('sf').classList.toggle('on', id === 'safari'); $('yo').classList.toggle('on', id === 'yoga');
+  $('sf').setAttribute('aria-hidden', id === 'safari' ? 'false' : 'true'); $('yo').setAttribute('aria-hidden', id === 'yoga' ? 'false' : 'true');
+  document.body.classList.remove('entrance'); syncFlat(); syncEntry();
+}
+function left() {
+  world = null; closeCard();
+  $('sf').classList.remove('on'); $('yo').classList.remove('on');
+  syncEntry();
+}
+function idle() {
+  document.body.classList.add('entrance'); syncEntry();
+  if (pending) { const id = pending; pending = null; setTimeout(() => engine && engine.enter(id), 120); }
+}
+function syncEntry() {
+  const away = (engine && engine.mode() !== 'idle') || aboutOpen();
+  if ($('navEntry').hidden === away) $('navEntry').hidden = !away;
+}
+function syncFlat() { document.body.classList.toggle('flatmode', isFlat()); }
+
+/* ---------- Klicks in der ganzen Oberfläche ---------- */
+document.addEventListener('click', e => {
+  const t = e.target;
+  const c = t.closest('[data-card]'); if (c) { e.preventDefault(); closeMenu(); if (aboutOpen()) closeAbout(); openCard(c.dataset.card); return; }
+  if (t.closest('[data-about]')) { e.preventDefault(); closeMenu(); openAbout(); return; }
+  const g = t.closest('[data-go]'); if (g) { e.preventDefault(); goWorld(g.dataset.go); return; }
+  if (t.closest('[data-back]')) { e.preventDefault(); goEntry(); return; }
+});
+$('navHome').addEventListener('click', goEntry); $('navEntry').addEventListener('click', goEntry);
+// Fährt man über einen Wegweiser-Link, glüht das passende Brett
+document.addEventListener('pointerover', e => { const b = e.target.closest && e.target.closest('[data-board]'); if (b && engine && engine.boardFocus) engine.boardFocus(+b.dataset.board); });
+document.addEventListener('pointerout', e => { const b = e.target.closest && e.target.closest('[data-board]'); if (b && engine && engine.boardFocus) engine.boardFocus(-1); });
+document.addEventListener('focusin', e => { const b = e.target.closest && e.target.closest('[data-board]'); if (engine && engine.boardFocus) engine.boardFocus(b ? +b.dataset.board : -1); });
+
+/* ---------- Menü auf dem Handy ---------- */
+const menu = $('menu');
+function closeMenu() { menu.classList.remove('open'); $('menuBtn').setAttribute('aria-expanded', 'false'); }
+$('menuBtn').addEventListener('click', () => { const o = !menu.classList.contains('open'); menu.classList.toggle('open', o); $('menuBtn').setAttribute('aria-expanded', String(o)); });
+document.addEventListener('click', e => { if (!e.target.closest('.bar')) closeMenu(); });
+
+/* ---------- Escape ---------- */
+function escape() {
+  if (menu.classList.contains('open')) { closeMenu(); return true; }
+  if (aboutOpen()) { closeAbout(); return true; }
+  if (cardKey) { closeCard(); return true; }
+  return false;
+}
+
+/* ---------- Ohne WebGL: Standbilder ---------- */
+const GATES = [['safari', 'Yoga-Safari für Kinder', 0.292, 0.47], ['yoga', 'Yoga für Erwachsene', 0.70, 0.47]];   // Torbögen im Eingangsbild
+function placeGates() {
+  if (!nogl) return;
+  const iw = 1672, ih = 941, k = Math.max(innerWidth / iw, innerHeight / ih), ox = (innerWidth - iw * k) / 2, oy = (innerHeight - ih * k) / 2;
+  const xs = GATES.map(g => ox + g[2] * iw * k), stack = xs.some(x => x < 90 || x > innerWidth - 90);   // Tore nicht im Bild (Handy hochkant): Knöpfe unten untereinander
+  $('stillGates').classList.toggle('stack', stack);
+  $('stillGates').querySelectorAll('button').forEach((b, i) => { b.style.left = stack ? '' : xs[i] + 'px'; b.style.top = stack ? '' : (oy + GATES[i][3] * ih * k) + 'px'; });
+}
+function stillEngine() {
+  let mode = 'idle', portal = null;
+  const show = id => document.querySelectorAll('#still img').forEach(im => im.classList.toggle('on', im.dataset.w === (id || 'eingang')));
+  $('stillGates').innerHTML = GATES.map(([id, name]) => `<button data-go="${id}">${name}</button>`).join('');
+  placeGates();
+  return {
+    enter(id) { mode = 'arrived'; portal = id; show(id); arrived(id); try { history.replaceState(null, '', '#' + id); } catch (e) {} },
+    back() { mode = 'idle'; portal = null; show(null); left(); try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {} idle(); },
+    mode: () => mode, portal: () => portal
+  };
+}
+
+/* ---------- Start ---------- */
+renderSafari(); renderYoga(); renderAbout(); syncFlat();
+{ const h0 = location.hash.slice(1); if (['termine', 'kontakt', 'impressum', 'datenschutz'].includes(h0)) setTimeout(() => openCard(h0), 300); }
+document.body.classList.add('entrance');
+window.SITE = {
+  CONTENT, nogl, isFlat, openCard, closeCard, cardKey: () => cardKey, openAbout, closeAbout, aboutOpen, arrived, left, idle, escape, goWorld,
+  setEngine(api) { engine = api; syncEntry(); },
+  frame() { syncEntry(); }
+};
+if (nogl) {
+  engine = stillEngine();
+  $('msg').classList.add('done');
+  addEventListener('keydown', e => { if (e.key === 'Escape') { if (!escape() && engine.mode() !== 'idle') engine.back(); } });
+  const h = location.hash.slice(1);
+  if (h === 'safari' || h === 'yoga') engine.enter(h); else if (h === 'ueber-mich') openAbout();
+}
+</script>
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import GUI from './vendor/lil-gui.esm.min.js';
+{
+const $ = id => document.getElementById(id);
+const SITE = window.SITE;
+if (SITE.nogl) await new Promise(() => {});      // ohne WebGL: Standbild-Modus der Oberfläche übernimmt
+
+/* ---------- Konfiguration ---------- */
+const slot = (id, name, key, val, src) => ({ id, name, [key]: val, x: 0, y: 0, scale: 1, opacity: 1, visible: !!src, src: src || null });
+const master = (id, src) => ({ ...slot(id, 'Hintergrund', 'dist', 0, src), master: true });
+const DEFAULT = {
+  version: 12,
+  camera: { fov: 40, overscan: 1.06, duration: 3.4, backFactor: 0.8, recenter: 0.3, lead: 0.3, pan: 0.85, idle: 0.03, yaw: 0, auto: true,
+            p1x: 0.45, p1y: 0, p2x: 0.2, p2y: 1 },
+  // Portal-Navigation: Maße relativ zum Bogen (Höhe bzw. Breite der Öffnung), Zeiten in Millisekunden.
+  // Die Schrift läuft auf einem Kreisbogen, konzentrisch zum Rundbogen der Öffnung.
+  // Lotusblume atmet: Lichtmaske aus dem Wandbild, Bereich in Wand-Normkoordinaten
+  lotus: { on: true, strength: 0.75, halo: 0.35, rest: 0.15, period: 9, rect: [0.45117, 0.33310, 0.55664, 0.45455] },
+  nav: { arcGap: 0, titleSize: 0.07, track: 0.1, weight: 800, bronze: '#5a3b1f', shine: 1.4, relief: 1.2, lift: 0.7, shadow: 0.7, glyphGlow: 0.9, rimWidth: 0.07, rimStrength: 0.75, rimRest: 0, intro: true,
+         gold: '#e6be76', glow: 0.55, soft: 18, brighten: 0.08, dur: 650, fade: 450 },
+  room: [ slot('raum-vorne', 'Vordergrund', 'depth', 2.2), slot('raum-element', 'Element im Raum', 'depth', 4.5),
+          slot('raum-wand', 'Wand mit Bögen', 'depth', 7, 'assets/raum-wand.webp') ],
+  portals: [
+    { id: 'safari', name: 'Yoga-Safari für Kinder', text: 'Hier beginnt später die Welt der Kinderyoga-Kurse.',
+      u: 0.2973, v: 0.4781, w: 0.1688, h: 0.3720, pass: 0.15, depth: 0, ref: { x: -0.0940, y: 0.1032, w: 0.7510 },
+      arc: { dx: 0.0183, dy: -0.0007, r: 0.5987 },   // Mittellinie des Bogenbands, aus dem Wandbild ausgemessen (Einheit: Breite der Öffnung)
+      layers: [ slot('safari-vorne', 'Vordergrund', 'dist', 1.6), slot('safari-mitte', 'Mittelgrund', 'dist', 4),
+                master('safari-hinten', 'assets/safari-welt.jpg') ] },
+    { id: 'yoga', name: 'Yoga für Erwachsene', text: 'Hier beginnt später die Welt der Kurse für Erwachsene.',
+      u: 0.6948, v: 0.4776, w: 0.1721, h: 0.3751, pass: 0.15, depth: 0, ref: { x: 0.2837, y: 0.0994, w: 0.7579 },
+      arc: { dx: 0.0389, dy: -0.0240, r: 0.5718 },
+      layers: [ slot('yoga-vorne', 'Vordergrund', 'dist', 1.4), slot('yoga-mitte', 'Mittelgrund', 'dist', 3.5),
+                master('yoga-hinten', 'assets/yoga-welt.jpg') ] }
+  ]
+};
+const KEY = 'ichbin-portal-v12';
+const clone = o => JSON.parse(JSON.stringify(o));
+let cfg = clone(DEFAULT);
+try { const s = JSON.parse(localStorage.getItem(KEY) || 'null'); if (valid(s)) cfg = s; } catch (e) {}
+function valid(c) {
+  if (!c || c.version !== 12 || !c.nav || !c.lotus || !Array.isArray(c.room) || !Array.isArray(c.portals)) return false;
+  const ids = o => o.map(l => l.id).join();
+  return ids(c.room) === ids(DEFAULT.room) && c.portals.length === 2 &&
+    c.portals.every((p, i) => p.id === DEFAULT.portals[i].id && ids(p.layers) === ids(DEFAULT.portals[i].layers));
+}
+let saveT = 0;
+const save = () => { clearTimeout(saveT); saveT = setTimeout(() => { try { localStorage.setItem(KEY, JSON.stringify(cfg)); } catch (e) {} }, 300); };
+
+/* ---------- Szene ---------- */
+const canvas = $('gl');
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, stencil: true }); }
+catch (e) { $('msg').textContent = 'WebGL ist auf diesem Gerät nicht verfügbar.'; throw e; }
+renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+renderer.setClearColor(0x1a1714, 1);
+const scene = new THREE.Scene();
+const cam = new THREE.PerspectiveCamera(40, 1, 0.01, 1000);
+const geo = new THREE.PlaneGeometry(1, 1);
+const aniso = renderer.capabilities.getMaxAnisotropy();
+const EMPTY = (() => { const c = document.createElement('canvas'); c.width = c.height = 2; return c; })();
+const layers = new Map(), worlds = new Map();
+let wallImage = null;
+
+function texFrom(src) {
+  const t = src instanceof HTMLCanvasElement ? new THREE.CanvasTexture(src) : new THREE.Texture(src);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = aniso; t.needsUpdate = true; return t;
+}
+function makeLayer(L, parent, group) {
+  const tex = texFrom(EMPTY);
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false });
+  const mesh = new THREE.Mesh(geo, mat); parent.add(mesh);
+  const rec = { L, mesh, tex, aspect: 16 / 9, group, empty: true };
+  layers.set(L.id, rec); return rec;
+}
+const room = new THREE.Group(); scene.add(room);
+for (const L of cfg.room) makeLayer(L, room, 'room');
+const wallRec = layers.get('raum-wand');
+
+const MASK_V = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
+const MASK_F = 'uniform sampler2D tWall; uniform vec4 rect; varying vec2 vUv; void main(){ if (vUv.x < rect.x || vUv.x > rect.z || vUv.y < rect.y || vUv.y > rect.w) discard; if (texture2D(tWall, vUv).a > 0.99) discard; gl_FragColor = vec4(0.0); }';
+const RECT_COL = { safari: 0x9fcf74, yoga: 0xf2c99a };
+cfg.portals.forEach((P, i) => {
+  const group = new THREE.Group(); scene.add(group);
+  let mrec = null;
+  for (const L of P.layers) {
+    const r = makeLayer(L, group, P.id), m = r.mesh.material;
+    m.stencilWrite = true; m.stencilRef = i + 1; m.stencilFunc = THREE.EqualStencilFunc;
+    m.stencilFail = m.stencilZFail = m.stencilZPass = THREE.KeepStencilOp;
+    if (L.master) mrec = r;
+  }
+  const mask = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+    uniforms: { tWall: { value: wallRec.tex }, rect: { value: new THREE.Vector4() } }, vertexShader: MASK_V, fragmentShader: MASK_F,
+    depthWrite: false, depthTest: false, colorWrite: false, stencilWrite: true, stencilRef: i + 1,
+    stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }));
+  mask.renderOrder = -1e6; wallRec.mesh.add(mask);
+  const line = new THREE.LineLoop(new THREE.BufferGeometry(), new THREE.LineBasicMaterial({ color: RECT_COL[P.id], depthTest: false, transparent: true }));
+  line.renderOrder = 1e6; wallRec.mesh.add(line);
+  worlds.set(P.id, { P, group, mask, line, master: mrec, A: new THREE.Vector3(), end: new THREE.Vector3(), shift: new THREE.Vector2(), box: { x0: 0, x1: 0, y0: 0, y1: 0 }, D: 14, e: 1, vis: 1, bright: 1, rim: 0 });
+});
+
+/* ---------- Geometrie ---------- */
+const tanHalf = () => Math.tan(THREE.MathUtils.degToRad(cfg.camera.fov) / 2);
+// Raum-Ebenen: aus der Startkamera exakt bildfüllend und deckungsgleich (wie die Ausgangskomposition)
+function frameAt(d, aspect) {
+  const h = 2 * d * tanHalf(), va = cam.aspect, w = h * va, k = eff.os;
+  return w / h > aspect ? [w * k, w / aspect * k] : [h * aspect * k, h * k];
+}
+function placeRoom(rec) {
+  const L = rec.L, d = L.depth, [pw, ph] = frameAt(d, rec.aspect);
+  rec.mesh.scale.set(pw * L.scale, ph * L.scale, 1);
+  rec.mesh.position.set(L.x * pw, L.y * ph, -d);
+  rec.mesh.renderOrder = Math.round(-d * 100);
+  rec.mesh.visible = L.visible && !rec.empty; rec.mesh.material.opacity = L.opacity;
+}
+function panMax() { const w = wallRec.mesh; return Math.max(0, w.scale.x / 2 - (-w.position.z) * tanHalf() * cam.aspect); }
+// Automatische Sicherung: Umschauen begrenzen und Wandüberstand erhöhen, bis in diesem Fenster nirgends ein Bildrand sichtbar wird
+const eff = { os: 1.06, pan: 0.85 };
+const worstAll = n => Math.max(...cfg.portals.map(P => audit(P.id, n).worst));
+const LIM = 0.0012;
+function layout() {
+  const c = cfg.camera, Dw = cfg.room.find(l => l.id === 'raum-wand').depth;
+  eff.os = c.overscan; eff.pan = c.pan;
+  for (const P of cfg.portals) { const w = worlds.get(P.id); w.D = P.depth > 0 ? Math.max(P.depth, Dw + P.pass + 0.3) : Dw * 2; }
+  geometry();
+  if (ease) {
+    for (let k = 0; k < 30; k++) {
+      for (const P of cfg.portals) if (!(P.depth > 0)) autoDepth(P, Dw);
+      if (c.auto && worstAll(100) > LIM) {
+        let lo = 0, hi = c.pan;
+        for (let i = 0; i < 10; i++) { eff.pan = (lo + hi) / 2; if (worstAll(100) <= LIM) lo = eff.pan; else hi = eff.pan; }
+        eff.pan = lo;
+      }
+      if (!c.auto || worstAll(100) <= LIM || eff.os >= 1.3) break;
+      eff.os = Math.round((eff.os + 0.01) * 1000) / 1000; eff.pan = c.pan; geometry();
+    }
+  }
+  dev.safety = c.auto ? `Umschauen ${Math.round(eff.pan * 100)} %, Wandüberstand ${eff.os.toFixed(2)}` : 'aus';
+  refreshAudit();
+}
+// Tiefe der Welt automatisch: so weit hinten wie möglich (mehr Parallaxe, weniger Vergrößerung am Ende), ohne dass ein Rand sichtbar wird
+function autoDepth(P, Dw) {
+  const w = worlds.get(P.id), lo0 = Dw + P.pass + 0.3, hi0 = Dw * 6, pan = eff.pan, n = 48;
+  eff.pan = 0;
+  const test = D => { w.D = D; geometry(); return audit(P.id, 100).worst; };
+  let best = lo0, bestW = Infinity, okMax = -1;
+  for (let i = 0; i <= n; i++) {
+    const D = lo0 + (hi0 - lo0) * i / n, r = test(D);
+    if (r <= 0.0012) okMax = D;
+    if (r < bestW) { bestW = r; best = D; }
+  }
+  // die tiefste randfreie Lage, mit etwas Abstand zur Grenze; sonst die mit dem kleinsten Rand
+  w.D = okMax > 0 ? Math.max(lo0, okMax - (hi0 - lo0) / n) : best;
+  eff.pan = pan; geometry();
+}
+function geometry() {
+  cam.fov = cfg.camera.fov; cam.updateProjectionMatrix();
+  for (const L of cfg.room) placeRoom(layers.get(L.id));
+  const wall = wallRec.mesh, Dw = -wall.position.z, t = tanHalf(), va = cam.aspect;
+  for (const P of cfg.portals) {
+    const w = worlds.get(P.id), M = w.master;
+    // Durchgangspunkt in der Wand, Endpunkt knapp dahinter auf derselben Sichtlinie
+    w.A.set(wall.position.x + (P.u - 0.5) * wall.scale.x, wall.position.y + (0.5 - P.v) * wall.scale.y, -Dw);
+    const lam = (Dw + P.pass) / Dw;
+    w.end.set(w.A.x * lam, w.A.y * lam, -(Dw + P.pass));
+    // Hintergrund der Welt: in endlicher Tiefe, aus der Startkamera exakt so platziert wie im Referenzbild
+    const L0 = M.L, ref = P.ref, w0 = ref.w * wall.scale.x, h0 = w0 / M.aspect;
+    const rw = w0 * L0.scale, rh = h0 * L0.scale;
+    const rcx = wall.position.x + (ref.x - 0.5) * wall.scale.x + w0 / 2 + L0.x * rw;
+    const rcy = wall.position.y + (0.5 - ref.y) * wall.scale.y - h0 / 2 + L0.y * rh;
+    const D = w.D, k = D / Dw, cx = rcx * k, cy = rcy * k, pw = rw * k, ph = rh * k;
+    M.mesh.scale.set(pw, ph, 1); M.mesh.position.set(cx, cy, -D); M.mesh.renderOrder = Math.round(-D * 100);
+    M.mesh.visible = L0.visible && !M.empty; M.mesh.material.opacity = L0.opacity;
+    w.box.x0 = cx - pw / 2; w.box.x1 = cx + pw / 2; w.box.y0 = cy - ph / 2; w.box.y1 = cy + ph / 2;
+    // am Ende blickt die Kamera mittig auf die Welt (Objektivverschiebung), knapp hinter der Wand
+    w.e = Math.max(0.05, D + w.end.z);
+    w.shift.set((cx - w.end.x) / w.e, (cy - w.end.y) / w.e);
+    w.vis = Math.min(1, 2 * t * w.e / ph);
+    w.ah = ph / 2 / w.e;
+    // spätere freigestellte Ebenen der Welt: deckungsgleich mit dem Hintergrund, gesehen aus der Endkamera
+    for (const L of P.layers) {
+      if (L.master) continue;
+      const r = layers.get(L.id), d = L.dist, sph = 2 * w.ah * d * L.scale, spw = sph * r.aspect;
+      r.mesh.scale.set(spw, sph, 1);
+      r.mesh.position.set(w.end.x + d * w.shift.x + L.x * spw, w.end.y + d * w.shift.y + L.y * sph, w.end.z - d);
+      r.mesh.renderOrder = Math.round(r.mesh.position.z * 100);
+      r.mesh.visible = L.visible && !r.empty; r.mesh.material.opacity = L.opacity;
+    }
+    w.mask.material.uniforms.tWall.value = wallRec.tex;
+    w.mask.material.uniforms.rect.value.set(P.u - P.w / 2 - 0.005, 1 - (P.v + P.h / 2) - 0.005, P.u + P.w / 2 + 0.005, 1 - (P.v - P.h / 2) + 0.005);
+    const a = P.u - P.w / 2 - 0.5, b = P.u + P.w / 2 - 0.5, tp = 0.5 - (P.v - P.h / 2), bt = 0.5 - (P.v + P.h / 2);
+    w.line.geometry.setFromPoints([new THREE.Vector3(a, tp, 0), new THREE.Vector3(b, tp, 0), new THREE.Vector3(b, bt, 0), new THREE.Vector3(a, bt, 0)]);
+    w.line.visible = dev.on && dev.rects;
+  }
+}
+function applyProjection(sx, sy) {
+  const t = tanHalf(), n = cam.near, va = cam.aspect;
+  cam.projectionMatrix.makePerspective(n * (sx - t * va), n * (sx + t * va), n * (sy + t), n * (sy - t), n, cam.far);
+  cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+}
+
+/* ---------- Kamerafahrt ---------- */
+function bez(x1, y1, x2, y2) {
+  const cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx, cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+  return x => {
+    if (x <= 0) return 0; if (x >= 1) return 1;
+    let t = x;
+    for (let i = 0; i < 10; i++) { const e = ((ax * t + bx) * t + cx) * t - x, d = (3 * ax * t + 2 * bx) * t + cx; if (Math.abs(e) < 1e-6 || Math.abs(d) < 1e-6) break; t -= e / d; }
+    t = Math.min(1, Math.max(0, t)); return ((ay * t + by) * t + cy) * t;
+  };
+}
+let ease = null;
+const makeEase = () => { const c = cfg.camera; ease = bez(c.p1x, c.p1y, c.p2x, c.p2y); };
+// Position: vom Startpunkt auf die Sichtlinie durch den Bogen und hindurch. Ausrichtung: Objektivverschiebung statt Drehung,
+// damit Wand und Welt nie trapezförmig verzerrt werden.
+function poseAt(p, id, S, pos, sh) {
+  const w = worlds.get(id), c = cfg.camera;
+  const ef = ease(p), er = ease(Math.min(1, p / Math.max(0.05, c.recenter))), es = ease(Math.min(1, p / Math.max(0.05, 1 - c.lead)));
+  pos.set(S.x * (1 - er) + w.end.x * ef, S.y * (1 - er) + w.end.y * ef, S.z * (1 - er) + w.end.z * ef);
+  sh.set(w.shift.x * es, w.shift.y * es);
+  return Math.sign(-w.A.x || 1) * THREE.MathUtils.degToRad(c.yaw) * Math.sin(Math.PI * p);
+}
+const state = { mode: 'idle', p: 0, portal: null, flash: null, S: new THREE.Vector3() };
+const dev = { on: false, portal: 'safari', rects: false, map: true, ref: false, refOpacity: 0.5, auditSafari: '', auditYoga: '', zoomSafari: '', zoomYoga: '', safety: '', forceSafari: false, forceYoga: false };
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function enter(id) {
+  if (!worlds.has(id) || state.mode === 'fly' || state.mode === 'arrived' || state.mode === 'back') return;
+  if (state.mode === 'idle') { state.p = 0; state.S.copy(cam.position); }
+  state.portal = id; dev.portal = id; state.flash = id; hoverOff();
+  if (reduced) return jump(1);
+  state.mode = 'fly';
+}
+function back() {
+  if (!state.portal || state.mode === 'idle') return;
+  $('arrive').classList.remove('on'); SITE.left();
+  if (reduced) return jump(0);
+  state.mode = 'back';
+}
+function jump(target) {
+  $('fade').style.opacity = 1;
+  setTimeout(() => { state.p = target; target ? arrived() : toIdle(); $('fade').style.opacity = 0; }, 320);
+}
+function arrived() {
+  state.mode = 'arrived'; state.p = 1;
+  const P = worlds.get(state.portal).P;
+  SITE.arrived(P.id); if (P.id === 'safari') signIntro = performance.now();
+  try { if (location.hash !== '#' + P.id) location.hash = P.id; } catch (e) {}
+}
+function toIdle() {
+  state.mode = 'idle'; state.p = 0; state.portal = null; state.flash = null;
+  try { if (location.hash) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+  SITE.idle();
+}
+
+/* ---------- Technische Prüfung: wird irgendwo der Rand eines Bildes sichtbar? ---------- */
+const aPos = new THREE.Vector3(), aSh = new THREE.Vector2(), aS = new THREE.Vector3();
+function audit(id, steps = 160) {
+  const w = worlds.get(id), P = w.P, c = cfg.camera, t = tanHalf(), va = cam.aspect, wall = wallRec.mesh, Dw = -wall.position.z;
+  const hx0 = wall.position.x + (P.u - P.w / 2 - 0.5) * wall.scale.x, hx1 = wall.position.x + (P.u + P.w / 2 - 0.5) * wall.scale.x;
+  const hy0 = wall.position.y + (0.5 - P.v - P.h / 2) * wall.scale.y, hy1 = wall.position.y + (0.5 - P.v + P.h / 2) * wall.scale.y;
+  const Wx0 = wall.position.x - wall.scale.x / 2, Wx1 = Wx0 + wall.scale.x, Wy0 = wall.position.y - wall.scale.y / 2, Wy1 = Wy0 + wall.scale.y;
+  const pm = panMax() * eff.pan;
+  let worst = 0, at = 0, kind = '';
+  for (const sx of [-pm, 0, pm]) {
+    aS.set(sx, 0, 0);
+    for (let i = 0; i <= steps; i++) {
+      const p = i / steps; poseAt(p, id, aS, aPos, aSh);
+      const sX0 = aSh.x - t * va, sX1 = aSh.x + t * va, sY0 = aSh.y - t, sY1 = aSh.y + t, dist = Dw + aPos.z;
+      let vx0 = sX0, vx1 = sX1, vy0 = sY0, vy1 = sY1;
+      if (dist > 0.05) {
+        const g = Math.max(0, (Wx0 - aPos.x) / dist - sX0, sX1 - (Wx1 - aPos.x) / dist) / (2 * t * va) + Math.max(0, (Wy0 - aPos.y) / dist - sY0, sY1 - (Wy1 - aPos.y) / dist) / (2 * t);
+        if (g > worst) { worst = g; at = p; kind = 'Rand des Wandbildes'; }
+        vx0 = Math.max(sX0, (hx0 - aPos.x) / dist); vx1 = Math.min(sX1, (hx1 - aPos.x) / dist);
+        vy0 = Math.max(sY0, (hy0 - aPos.y) / dist); vy1 = Math.min(sY1, (hy1 - aPos.y) / dist);
+        if (vx0 >= vx1 || vy0 >= vy1) continue;
+      }
+      const dw = w.D + aPos.z, b = w.box;
+      const ex = Math.max(0, (b.x0 - aPos.x) / dw - vx0, vx1 - (b.x1 - aPos.x) / dw) / (2 * t * va);
+      const ey = Math.max(0, (b.y0 - aPos.y) / dw - vy0, vy1 - (b.y1 - aPos.y) / dw) / (2 * t);
+      const e = Math.max(ex, ey);
+      if (e > worst) { worst = e; at = p; kind = 'Rand der Zielwelt'; }
+    }
+  }
+  return { worst, at, kind };
+}
+const auditText = r => r.worst < 0.002 ? 'frei, kein Bildrand sichtbar' : `${r.kind} sichtbar bei ${r.at.toFixed(2)} (${(r.worst * 100).toFixed(1)} %)`;
+function zoomText(P) { const w = worlds.get(P.id); return `Tiefe ${w.D.toFixed(1)}, am Ende ${Math.round(w.vis * 100)} % der Bildhöhe`; }
+function refreshAudit() {
+  if (!ease) return;
+  for (const P of cfg.portals) { const k = P.id === 'safari' ? 'Safari' : 'Yoga'; dev['audit' + k] = auditText(audit(P.id)); dev['zoom' + k] = zoomText(P); }
+}
+
+/* ---------- Eingaben ---------- */
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), mouse = { x: 0, y: 0, sx: 0, sy: 0 };
+const look = { target: 0, value: 0, drag: false, lastX: 0, moved: 0 };
+let hover = null;
+function portalAt(x, y) {
+  const r = canvas.getBoundingClientRect();
+  ndc.set((x - r.left) / r.width * 2 - 1, -((y - r.top) / r.height * 2 - 1));
+  ray.setFromCamera(ndc, cam);
+  const hit = ray.intersectObject(wallRec.mesh, false)[0];
+  if (!hit || !hit.uv) return null;
+  const u = hit.uv.x, v = 1 - hit.uv.y;
+  return cfg.portals.find(P => Math.abs(u - P.u) <= P.w / 2 && Math.abs(v - P.v) <= P.h / 2) || null;
+}
+let hoverDom = null, focusId = null;
+function hoverOff() { hover = null; canvas.style.cursor = ''; }
+canvas.addEventListener('pointerdown', e => {
+  if (e.pointerType === 'mouse') return;
+  look.drag = true; look.lastX = e.clientX; look.moved = 0;
+});
+addEventListener('pointerup', () => { look.drag = false; });
+canvas.addEventListener('pointermove', e => {
+  mouse.x = e.clientX / innerWidth * 2 - 1; mouse.y = e.clientY / innerHeight * 2 - 1;
+  if (e.pointerType === 'mouse') look.target = Math.sign(mouse.x) * Math.pow(Math.abs(mouse.x), 1.4);
+  else if (look.drag) { const dx = e.clientX - look.lastX; look.lastX = e.clientX; look.moved += Math.abs(dx); look.target = Math.max(-1, Math.min(1, look.target - dx / (innerWidth * 0.5))); }
+  if (state.mode === 'arrived' && state.portal === 'safari') {
+    const b = e.pointerType === 'mouse' ? boardAt(e.clientX, e.clientY) : -1;
+    sign.hover = b; canvas.style.cursor = b >= 0 ? 'pointer' : ''; return;
+  }
+  if (state.mode !== 'idle' || e.pointerType !== 'mouse') return hoverOff();
+  const P = portalAt(e.clientX, e.clientY);
+  if (!P) return hoverOff();
+  hover = P.id; canvas.style.cursor = 'pointer';
+});
+canvas.addEventListener('pointerleave', e => { hoverOff(); sign.hover = -1; if (e.pointerType === 'mouse') look.target = 0; });
+canvas.addEventListener('click', e => {
+  if (look.moved > 10) { look.moved = 0; return; }
+  if (state.mode === 'arrived' && state.portal === 'safari') { const b = boardAt(e.clientX, e.clientY); if (b >= 0) SITE.openCard(BOARDS[b].key); else SITE.closeCard(); return; }
+  if (state.mode !== 'idle' && state.mode !== 'scrub') return;
+  const P = portalAt(e.clientX, e.clientY); if (P) enter(P.id);
+});
+document.querySelectorAll('[data-soon]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); toast(`${a.dataset.soon}: folgt in der nächsten Phase`); }));
+$('backBtn').addEventListener('click', back);
+addEventListener('hashchange', () => {
+  const h = location.hash.slice(1);
+  if (h === 'ueber-mich') return SITE.openAbout();
+  if (!h && state.mode === 'arrived') back();
+  else if (worlds.has(h) && state.mode === 'idle') enter(h);
+});
+
+
+/* ---------- Portal-Navigation: Relief im Bogenband, Licht fließt bei Aktivierung hinein ---------- */
+const portalsEl = $('portals'), navEls = {}, SVGNS = 'http://www.w3.org/2000/svg';
+const mk = (tag, attrs = {}) => { const e = document.createElementNS(SVGNS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); return e; };
+// Unsichtbare Ebene für Maus, Tastatur und Screenreader. Die sichtbare Schrift steckt als Relief in der Wand.
+const scr = mk('svg', { class: 'arcs' }), scrDefs = mk('defs'); scr.append(scrDefs); portalsEl.append(scr);
+for (const P of cfg.portals) {
+  const path = mk('path', { id: 'arc-' + P.id }); scrDefs.append(path);
+  const t = mk('text'), tp = mk('textPath', { href: '#arc-' + P.id, startOffset: '50%', 'text-anchor': 'middle' }); t.append(tp);
+  const label = mk('a', { class: 'pl', href: '#' + P.id, tabindex: '0', role: 'link' });
+  label.append(t); scr.append(label);
+  navEls[P.id] = { label, texts: [t], tps: [tp], paths: [path], sz: null };
+  label.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hoverDom = P.id; });
+  label.addEventListener('pointerleave', () => { if (hoverDom === P.id) hoverDom = null; });
+  label.addEventListener('click', e => { e.preventDefault(); if (state.mode === 'idle' || state.mode === 'scrub') enter(P.id); });
+  label.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (state.mode === 'idle' || state.mode === 'scrub') enter(P.id); } });
+  label.addEventListener('focus', () => { focusId = P.id; });
+  label.addEventListener('blur', () => { if (focusId === P.id) focusId = null; });
+}
+function navText() {
+  for (const P of cfg.portals) {
+    const el = navEls[P.id]; for (const tp of el.tps) tp.textContent = P.name.toUpperCase();
+    el.label.setAttribute('aria-label', `${P.name} betreten`);
+  }
+}
+const hexRgb = h => { const n = parseInt(h.replace('#', ''), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; };
+function navStyle() {
+  const n = cfg.nav, st = portalsEl.style, [r, g, b] = hexRgb(n.gold);
+  st.setProperty('--gold', n.gold); st.setProperty('--glowc', `rgba(${r},${g},${b},${n.glow})`);
+  st.setProperty('--soft', n.soft + 'px'); st.setProperty('--dur', n.dur + 'ms'); st.setProperty('--fade', n.fade + 'ms');
+  rim.material.uniforms.gold.value.setRGB(r / 255, g / 255, b / 255, THREE.LinearSRGBColorSpace);
+  relief.material.uniforms.gold.value.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace);
+}
+const pv = new THREE.Vector3(), qa = { x: 0, y: 0 }, qb = { x: 0, y: 0 }, ql = { x: 0, y: 0 }, qr = { x: 0, y: 0 }, qc = { x: 0, y: 0 };
+function wallToScreen(u, v, out) {
+  pv.set(u - 0.5, 0.5 - v, 0).applyMatrix4(wallRec.mesh.matrixWorld).project(cam);
+  out.x = (pv.x + 1) / 2 * innerWidth; out.y = (1 - pv.y) / 2 * innerHeight;
+}
+function isActive(id) {
+  if (dev.on && dev['force' + (id === 'safari' ? 'Safari' : 'Yoga')]) return true;
+  if (state.flash === id) return true;
+  return (state.mode === 'idle' || state.mode === 'scrub') && (hoverDom === id || hover === id || focusId === id);
+}
+function updateNav() {
+  const n = cfg.nav, resting = state.mode === 'idle' || (state.mode === 'scrub' && state.p === 0);
+  portalsEl.classList.toggle('gone', !resting);
+  wallRec.mesh.updateMatrixWorld();
+  for (const P of cfg.portals) {
+    const el = navEls[P.id];
+    wallToScreen(P.u, P.v - P.h / 2, qa); wallToScreen(P.u, P.v + P.h / 2, qb);
+    wallToScreen(P.u - P.w / 2, P.v, ql); wallToScreen(P.u + P.w / 2, P.v, qr);
+    const ah = qb.y - qa.y, aw = qr.x - ql.x;
+    if (resting || !el.sz) el.sz = { ah, aw };      // beim Hineinfliegen bleibt die Größe stehen, nichts wächst mit
+    // Klickfläche deckungsgleich mit dem Relief im Bogenband (Kreisbogen konzentrisch zum Rundbogen)
+    const ts = n.titleSize * aw, A = P.arc || { dx: 0, dy: 0, r: 0.6 }, asp = wallRec.aspect || 16 / 9;
+    wallToScreen(P.u + A.dx * P.w, P.v - P.h / 2 + (0.5 + A.dy) * P.w * asp, qc);
+    const R = (A.r + n.arcGap) * aw, cx = qc.x, cy = qc.y;
+    const d = `M ${(cx - R).toFixed(1)} ${cy.toFixed(1)} A ${R.toFixed(1)} ${R.toFixed(1)} 0 0 1 ${(cx + R).toFixed(1)} ${cy.toFixed(1)}`;
+    for (const pth of el.paths) pth.setAttribute('d', d);
+    for (const t of el.texts) { t.style.fontSize = ts.toFixed(2) + 'px'; t.style.letterSpacing = n.track + 'em'; }
+    const on = isActive(P.id);
+    el.label.classList.toggle('on', on);
+    el.label.setAttribute('tabindex', resting ? '0' : '-1');
+  }
+}
+
+
+/* ---------- Lichtkante: die Innenkante des Bogens leuchtet warm auf, wenn das Portal aktiviert wird ---------- */
+// Grundlage ist ein Abstandsfeld zur Öffnung im Wandbild. So folgt das Licht exakt der Form des Bogens, auch bei neuen Bildern.
+const RIM_F = 'uniform sampler2D tWall; uniform sampler2D tDist; uniform vec4 rA; uniform vec4 rB; uniform float iA; uniform float iB; uniform vec3 gold; uniform float wPx; uniform float strength; varying vec2 vUv;' +
+  'float inR(vec4 r){ return step(r.x, vUv.x) * step(vUv.x, r.z) * step(r.y, vUv.y) * step(vUv.y, r.w); }' +
+  'void main(){ float d = texture2D(tDist, vUv).r * 255.0; float a = texture2D(tWall, vUv).a; float g = exp(-d / max(0.5, wPx)) * a;' +
+  ' float k = inR(rA) * iA + inR(rB) * iB; gl_FragColor = vec4(gold * g * k * strength, 1.0); }';
+const rim = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+  uniforms: { tWall: { value: wallRec.tex }, tDist: { value: null }, rA: { value: new THREE.Vector4() }, rB: { value: new THREE.Vector4() },
+              iA: { value: 0 }, iB: { value: 0 }, gold: { value: new THREE.Color() }, wPx: { value: 10 }, strength: { value: 0.85 } },
+  vertexShader: MASK_V, fragmentShader: RIM_F, transparent: true, depthTest: false, depthWrite: false,
+  // Negativ multiplizieren statt addieren: helle Stellen brennen nicht aus, das Licht bleibt weich
+  blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcColorFactor }));
+wallRec.mesh.add(rim);
+let distW = 1, introT0 = -1;
+function buildRim() {
+  if (!wallImage) return;
+  const W = Math.min(1536, wallImage.naturalWidth || wallImage.width), H = Math.max(1, Math.round(W * (wallImage.naturalHeight || wallImage.height) / (wallImage.naturalWidth || wallImage.width)));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.drawImage(wallImage, 0, 0, W, H);
+  const a = g.getImageData(0, 0, W, H).data, N = W * H, d = new Float32Array(N);
+  for (let i = 0; i < N; i++) d[i] = a[i * 4 + 3] < 128 ? 0 : 1e9;
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+    const i = y * W + x; let v = d[i]; if (!v) continue;
+    if (x > 0) v = Math.min(v, d[i - 1] + 1);
+    if (y > 0) { v = Math.min(v, d[i - W] + 1); if (x > 0) v = Math.min(v, d[i - W - 1] + 1.414); if (x < W - 1) v = Math.min(v, d[i - W + 1] + 1.414); }
+    d[i] = v;
+  }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {
+    const i = y * W + x; let v = d[i]; if (!v) continue;
+    if (x < W - 1) v = Math.min(v, d[i + 1] + 1);
+    if (y < H - 1) { v = Math.min(v, d[i + W] + 1); if (x < W - 1) v = Math.min(v, d[i + W + 1] + 1.414); if (x > 0) v = Math.min(v, d[i + W - 1] + 1.414); }
+    d[i] = v;
+  }
+  const out = new Uint8Array(N * 4);
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = ((H - 1 - y) * W + x) * 4; out[o] = Math.min(255, d[y * W + x]); out[o + 3] = 255; }
+  const tex = new THREE.DataTexture(out, W, H, THREE.RGBAFormat);
+  tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+  const u = rim.material.uniforms; if (u.tDist.value) u.tDist.value.dispose();
+  u.tDist.value = tex; distW = W;
+}
+function updateRim(dt) {
+  const n = cfg.nav, u = rim.material.uniforms, kB = 1 - Math.exp(-dt / Math.max(0.02, n.dur / 3000));
+  const t = introT0 < 0 ? -1 : (performance.now() - introT0) / 1000;
+  cfg.portals.forEach((P, i) => {
+    const w = worlds.get(P.id), x = t - (0.5 + i * 0.7);
+    const intro = n.intro && t >= 0 && x > 0 && x < 2.4 ? 0.7 * Math.pow(Math.sin(Math.PI * x / 2.4), 2) : 0;
+    const target = Math.max(isActive(P.id) ? 1 : n.rimRest, intro);
+    w.rim += (target - w.rim) * (intro > w.rim ? 0.25 : kB);
+    const m = n.rimWidth * 5 * P.w, r = i ? u.rB.value : u.rA.value;
+    r.set(P.u - P.w / 2 - m, 1 - (P.v + P.h / 2) - m, P.u + P.w / 2 + m, 1 - (P.v - P.h / 2) + m);
+    if (i) u.iB.value = w.rim; else u.iA.value = w.rim;
+  });
+  const wAvg = cfg.portals.reduce((s, P) => s + P.w, 0) / cfg.portals.length;
+  u.wPx.value = n.rimWidth * wAvg * distW; u.strength.value = n.rimStrength; u.tWall.value = wallRec.tex;
+  rim.renderOrder = wallRec.mesh.renderOrder + 2; rim.visible = !!u.tDist.value;
+}
+
+/* ---------- Titel als Bronzebuchstaben im Bogenband ---------- */
+// Die Schrift wird nicht über das Bild gelegt, sondern in die Wand gerechnet: ein Höhenfeld aus den Buchstaben,
+// beleuchtet von oben links wie die Lotusblume, mit weichem Schatten darunter. Weil es Teil der Wandebene ist,
+// bewegt es sich exakt mit dem Bild und kann nicht zittern. Beim Aktivieren füllen sich die Buchstaben mit warmem Licht.
+const REL_F = 'uniform sampler2D tWall; uniform sampler2D tA; uniform sampler2D tB; uniform vec4 rA; uniform vec4 rB; uniform vec2 pxA; uniform vec2 pxB;' +
+  'uniform float iA; uniform float iB; uniform vec3 gold; uniform vec3 bronze; uniform float relief; uniform float shadow; uniform float shine; uniform float glyphGlow; uniform vec2 sOff; varying vec2 vUv;' +
+  'vec3 shade(sampler2D t, vec4 r, vec2 px, float lit, vec3 base){' +
+  ' vec2 q = (vUv - r.xy) / (r.zw - r.xy); vec4 c = texture2D(t, q); float m = c.g;' +
+  ' float hx = texture2D(t, q + vec2(px.x, 0.0)).r - texture2D(t, q - vec2(px.x, 0.0)).r;' +
+  ' float hy = texture2D(t, q + vec2(0.0, px.y)).r - texture2D(t, q - vec2(0.0, px.y)).r;' +
+  ' vec3 L = normalize(vec3(-0.45, 0.8, 0.55)); vec3 Hh = normalize(L + vec3(0.0, 0.0, 1.0));' +
+  ' vec3 N = normalize(vec3(-hx * relief * 3.0, -hy * relief * 3.0, 1.0));' +
+  ' float diff = max(dot(N, L), 0.0) / L.z; float spec = pow(max(dot(N, Hh), 0.0), 30.0);' +
+  ' float lum = dot(base, vec3(0.2126, 0.7152, 0.0722));' +
+  // Bronze: dunkle Fläche, helle Kanten zum Licht, nimmt etwas vom warmen Putz auf, Struktur des Putzes schimmert leicht durch
+  ' vec3 metal = (bronze * (0.3 + 0.6 * diff) + vec3(0.9, 0.66, 0.38) * spec * shine + base * 0.12) * (0.75 + 0.8 * lum);' +
+  ' vec3 mlit = gold * (0.75 + 0.45 * diff) + vec3(1.0, 0.93, 0.78) * spec * 1.1;' +
+  ' metal = mix(metal, mlit, clamp(lit * glyphGlow, 0.0, 1.0));' +
+  ' float sh = clamp(texture2D(t, q + sOff * px).a, 0.0, 1.0) * shadow;' +
+  ' vec3 col = mix(base * (1.0 - sh * 0.6), metal, m);' +
+  ' return 1.0 - (1.0 - col) * (1.0 - gold * c.b * lit * glyphGlow * 0.5); }' +
+  'float inR(vec4 r){ return step(r.x, vUv.x) * step(vUv.x, r.z) * step(r.y, vUv.y) * step(vUv.y, r.w); }' +
+  'void main(){ vec4 w = texture2D(tWall, vUv); float a = inR(rA), b = inR(rB); if (a + b < 0.5 || w.a < 0.5) discard;' +
+  ' vec3 o = a > 0.5 ? shade(tA, rA, pxA, iA, w.rgb) : shade(tB, rB, pxB, iB, w.rgb);' +
+  ' gl_FragColor = vec4(o, w.a);\n#include <colorspace_fragment>\n}';
+const relief = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+  uniforms: { tWall: { value: wallRec.tex }, tA: { value: null }, tB: { value: null }, rA: { value: new THREE.Vector4(2, 2, 3, 3) }, rB: { value: new THREE.Vector4(2, 2, 3, 3) },
+              pxA: { value: new THREE.Vector2(1e-3, 1e-3) }, pxB: { value: new THREE.Vector2(1e-3, 1e-3) }, iA: { value: 0 }, iB: { value: 0 },
+              gold: { value: new THREE.Color() }, bronze: { value: new THREE.Color() }, relief: { value: 1 }, shadow: { value: 0.5 }, shine: { value: 1 }, glyphGlow: { value: 0.9 }, sOff: { value: new THREE.Vector2(-2, 3) } },
+  vertexShader: MASK_V, fragmentShader: REL_F, transparent: true, depthTest: false, depthWrite: false }));
+relief.visible = false; wallRec.mesh.add(relief);
+let reliefKey = '', reliefDue = 0, fontsOk = false;
+if (document.fonts && document.fonts.load) {
+  // erst zeichnen, wenn die Schrift da ist; kommt sie später (Stylesheet noch unterwegs), wird neu gezeichnet
+  document.fonts.load(`${cfg.nav.weight} 120px 'Cinzel'`).then(() => { fontsOk = true; reliefKey = ''; }).catch(() => { fontsOk = true; });
+  document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', () => { fontsOk = true; reliefKey = ''; });
+  setTimeout(() => { fontsOk = true; }, 2500);
+} else fontsOk = true;
+function boxBlur(src, W, H, rad, passes = 3) {      // weiches Höhenfeld, browserunabhängig (ohne Canvas-Filter)
+  let a = src, b = new Float32Array(W * H); const k = Math.max(1, Math.round(rad));
+  for (let p = 0; p < passes; p++) {
+    for (let y = 0; y < H; y++) { let acc = 0; const o = y * W;
+      for (let x = -k; x <= k; x++) acc += a[o + Math.min(W - 1, Math.max(0, x))];
+      for (let x = 0; x < W; x++) { b[o + x] = acc / (2 * k + 1); acc += a[o + Math.min(W - 1, x + k + 1)] - a[o + Math.max(0, x - k)]; } }
+    for (let x = 0; x < W; x++) { let acc = 0;
+      for (let y = -k; y <= k; y++) acc += b[Math.min(H - 1, Math.max(0, y)) * W + x];
+      for (let y = 0; y < H; y++) { a[y * W + x] = acc / (2 * k + 1); acc += b[Math.min(H - 1, y + k + 1) * W + x] - b[Math.max(0, y - k) * W + x]; } }
+  }
+  return a;
+}
+function buildRelief() {
+  const n = cfg.nav, u = relief.material.uniforms; if (!wallImage) return;
+  const Wn = wallImage.naturalWidth || wallImage.width, Hn = wallImage.naturalHeight || wallImage.height;
+  cfg.portals.forEach((P, i) => {
+    const A = P.arc || { dx: 0, dy: 0, r: 0.6 }, aw = P.w * Wn, cx = P.u * Wn + A.dx * aw, cy = (P.v - P.h / 2) * Hn + aw / 2 + A.dy * aw;
+    const R = (A.r + n.arcGap) * aw, ext = R + 0.12 * aw;
+    const x0 = cx - ext, x1 = cx + ext, y0 = cy - ext, y1 = cy + 0.08 * aw;
+    const TW = 1536, TH = Math.round(TW * (y1 - y0) / (x1 - x0)), s = TW / (x1 - x0);
+    const c = document.createElement('canvas'); c.width = TW; c.height = TH;
+    const g = c.getContext('2d'); if (!g) return;
+    const fs = n.titleSize * aw * s, text = P.name.toUpperCase();
+    g.font = `${n.weight} ${fs}px Cinzel, 'Trajan Pro', Georgia, serif`; g.fillStyle = '#fff'; g.textBaseline = 'alphabetic'; g.textAlign = 'center';
+    const capH = (g.measureText('H').actualBoundingBoxAscent || fs * 0.7), trk = n.track * fs;
+    const adv = [...text].map(ch => g.measureText(ch).width + trk), total = adv.reduce((a, b) => a + b, 0) - trk;
+    const Rc = R * s, base = Rc - capH / 2, ccx = (cx - x0) * s, ccy = (cy - y0) * s;
+    let pos = -total / 2;
+    [...text].forEach((ch, k) => {        // jeden Buchstaben auf dem Kreis platzieren, Fuß zur Öffnung hin
+      const mid = pos + (adv[k] - trk) / 2, ang = mid / Rc;
+      g.save(); g.translate(ccx + Math.sin(ang) * base, ccy - Math.cos(ang) * base); g.rotate(ang); g.fillText(ch, 0, 0); g.restore();
+      pos += adv[k];
+    });
+    const img = g.getImageData(0, 0, TW, TH).data, N = TW * TH, m = new Float32Array(N);
+    for (let j = 0; j < N; j++) m[j] = img[j * 4 + 3] / 255;
+    const stroke = fs * 0.13;      // ungefähre Strichstärke der Schrift
+    const hgt = boxBlur(m.slice(), TW, TH, stroke * 0.3, 2), halo = boxBlur(m.slice(), TW, TH, stroke * 1.6, 3), sh = boxBlur(m.slice(), TW, TH, stroke * 0.6, 3);
+    const out = new Uint8Array(N * 4);
+    for (let y = 0; y < TH; y++) for (let x = 0; x < TW; x++) {
+      const j = y * TW + x, o = ((TH - 1 - y) * TW + x) * 4;
+      out[o] = Math.min(255, hgt[j] * 255); out[o + 1] = m[j] * 255; out[o + 2] = Math.min(255, halo[j] * 400); out[o + 3] = Math.min(255, sh[j] * 255);
+    }
+    const tex = new THREE.DataTexture(out, TW, TH, THREE.RGBAFormat); tex.magFilter = tex.minFilter = THREE.LinearFilter; tex.needsUpdate = true;
+    const tk = i ? 'tB' : 'tA'; if (u[tk].value) u[tk].value.dispose(); u[tk].value = tex;
+    (i ? u.rB : u.rA).value.set(x0 / Wn, 1 - y1 / Hn, x1 / Wn, 1 - y0 / Hn);
+    (i ? u.pxB : u.pxA).value.set(1 / TW, 1 / TH);
+    const so = Math.max(1.5, stroke * n.lift); u.sOff.value.set(-0.55 * so, 1.0 * so);   // Buchstaben stehen etwas von der Wand ab
+  });
+  relief.visible = true;
+}
+function updateRelief() {
+  const n = cfg.nav, u = relief.material.uniforms;
+  const key = fontsOk && wallImage ? [wallImage.src, n.arcGap, n.titleSize, n.track, n.weight, n.lift, ...cfg.portals.map(P => [P.name, P.u, P.v, P.w, P.h, P.arc && P.arc.dx, P.arc && P.arc.dy, P.arc && P.arc.r].join())].join('|') : '';
+  const now = performance.now();
+  if (key && key !== reliefKey) { if (!reliefDue) reliefDue = now + 120; if (now >= reliefDue) { reliefKey = key; reliefDue = 0; try { buildRelief(); } catch (e) { console.warn('Relief', e); } } }
+  cfg.portals.forEach((P, i) => { if (i) u.iB.value = worlds.get(P.id).rim; else u.iA.value = worlds.get(P.id).rim; });
+  u.relief.value = n.relief; u.shadow.value = n.shadow; u.shine.value = n.shine; u.glyphGlow.value = n.glyphGlow;
+  { const [r, g, b] = hexRgb(n.bronze); u.bronze.value.setRGB(r / 255, g / 255, b / 255, THREE.SRGBColorSpace); } u.tWall.value = wallRec.tex;
+  relief.renderOrder = wallRec.mesh.renderOrder + 1;
+}
+
+/* ---------- Lotusblume atmet: warmes Licht fängt sich in ihren Kanten, langsam wie ein ruhiger Atemzug ---------- */
+// Die Lichtmaske (assets/lotus-licht.png) ist aus dem Wandbild gewonnen: R = die hellen Kanten der Blume, G = weicher Lichthof.
+// Wird das Wandbild ausgetauscht, passt die Maske nicht mehr: dann im Entwicklungsmodus ausschalten.
+const LOT_F = 'uniform sampler2D tM; uniform vec4 r; uniform vec3 gold; uniform float k; uniform float halo; varying vec2 vUv;' +
+  'void main(){ if (vUv.x < r.x || vUv.x > r.z || vUv.y < r.y || vUv.y > r.w) discard;' +
+  ' vec4 m = texture2D(tM, (vUv - r.xy) / (r.zw - r.xy)); gl_FragColor = vec4(gold * (m.r * 0.9 + m.g * halo) * k, 1.0); }';
+const lotus = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+  uniforms: { tM: { value: null }, r: { value: new THREE.Vector4() }, gold: { value: new THREE.Color() }, k: { value: 0 }, halo: { value: 0.35 } },
+  vertexShader: MASK_V, fragmentShader: LOT_F, transparent: true, depthTest: false, depthWrite: false,
+  blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcColorFactor }));
+lotus.visible = false; wallRec.mesh.add(lotus);
+new THREE.TextureLoader().load('assets/lotus-licht.png', t => { t.colorSpace = THREE.NoColorSpace; t.flipY = true; t.needsUpdate = true; lotus.material.uniforms.tM.value = t; }, undefined, () => {});
+function updateLotus() {
+  const L = cfg.lotus, u = lotus.material.uniforms;
+  lotus.visible = !!(L.on && u.tM.value);
+  if (!lotus.visible) return;
+  const [x0, y0, x1, y1] = L.rect; u.r.value.set(x0, 1 - y1, x1, 1 - y0);
+  const T = Math.max(3, L.period), t = performance.now() / 1000;
+  // ein- und ausatmen: weich, ohne Kanten; bei reduzierter Bewegung ruhiges, gleichbleibendes Licht
+  const breath = reduced ? 0.5 : 0.5 - 0.5 * Math.cos(2 * Math.PI * t / T);
+  u.k.value = L.strength * (L.rest + (1 - L.rest) * breath * breath * (3 - 2 * breath));
+  u.halo.value = L.halo;
+  const [r, g, b] = hexRgb(cfg.nav.gold); u.gold.value.setRGB(r / 255, g / 255, b / 255, THREE.LinearSRGBColorSpace);
+  lotus.renderOrder = wallRec.mesh.renderOrder + 2;
+}
+
+/* ---------- Safari-Welt: Wegweiser mit eingebrannter Schrift, Aushang und Blätter ---------- */
+// Die vier Bretter des Wegweisers, ausgemessen im Weltbild (Pixel bei 1672 × 941).
+// q: Ecken der Schriftfläche (oben links, oben rechts, unten links); poly: ganzes Brett mit Pfeilspitze, für Maus und Finger.
+const SIGN_W = 1672, SIGN_H = 941;
+const BOARDS = [
+  { key: 'route',    label: 'Die Route',  q: [[192, 221], [416, 205], [192, 296]], poly: [[185, 222], [420, 203], [485, 242], [420, 288], [185, 297]] },
+  { key: 'eltern',   label: 'Für Eltern', q: [[152, 310], [373, 321], [152, 392]], poly: [[88, 350], [150, 309], [376, 320], [376, 397], [150, 393]] },
+  { key: 'nicol',    label: 'Nicol',      q: [[192, 420], [423, 408], [192, 495]], poly: [[187, 421], [425, 407], [485, 451], [425, 492], [187, 496]] },
+  { key: 'anmelden', label: 'Anmelden',   q: [[152, 518], [367, 512], [152, 598]], poly: [[90, 562], [150, 518], [369, 512], [369, 584], [150, 600]] }
+];
+BOARDS.forEach((B, i) => { B.label = SITE.CONTENT.safari.wegweiser[i] || B.label; });
+const SIGN_R = [60, 180, 510, 630];     // Bereich des Wegweisers für die Glutmaske
+const sign = { img: null, ok: false, fonts: false, built: '', lit: [0, 0, 0, 0], hover: -1, focus: -1 };
+const SG_F = 'uniform sampler2D tG; uniform vec4 r; uniform vec4 lit; uniform vec3 gold; varying vec2 vUv;' +
+  'void main(){ if (vUv.x < r.x || vUv.x > r.z || vUv.y < r.y || vUv.y > r.w) discard;' +
+  ' vec4 m = texture2D(tG, (vUv - r.xy) / (r.zw - r.xy)); gl_FragColor = vec4(gold * dot(m, lit), 1.0); }';
+const sfW = worlds.get('safari');
+const glowMesh = new THREE.Mesh(geo, new THREE.ShaderMaterial({
+  uniforms: { tG: { value: null }, r: { value: new THREE.Vector4(SIGN_R[0] / SIGN_W, 1 - SIGN_R[3] / SIGN_H, SIGN_R[2] / SIGN_W, 1 - SIGN_R[1] / SIGN_H) },
+              lit: { value: new THREE.Vector4() }, gold: { value: new THREE.Color(1.0, 0.62, 0.25) } },
+  vertexShader: MASK_V, fragmentShader: SG_F, transparent: true, depthTest: false, depthWrite: false,
+  blending: THREE.CustomBlending, blendEquation: THREE.AddEquation, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcColorFactor }));
+glowMesh.visible = false;
+if (sfW && sfW.master) sfW.master.mesh.add(glowMesh);
+if (document.fonts && document.fonts.load) {
+  document.fonts.load("700 40px 'Kalam'").then(() => { sign.fonts = true; }).catch(() => { sign.fonts = true; });
+  setTimeout(() => { sign.fonts = true; }, 3000);
+} else sign.fonts = true;
+
+function burnSign() {           // Schrift wie mit dem Brandkolben ins Holz: dunkel, leicht ausgefranst, Maserung bleibt sichtbar
+  const img = sign.img, W = img.naturalWidth || img.width, H = img.naturalHeight || img.height, k = W / SIGN_W;
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); if (!g) return;
+  g.drawImage(img, 0, 0, W, H);
+  const rx = Math.round(SIGN_R[0] * k), ry = Math.round(SIGN_R[1] * k), rw = Math.round((SIGN_R[2] - SIGN_R[0]) * k), rh = Math.round((SIGN_R[3] - SIGN_R[1]) * k);
+  const base = g.getImageData(rx, ry, rw, rh), px = base.data, N = rw * rh;
+  const mc = document.createElement('canvas'); mc.width = rw; mc.height = rh; const m = mc.getContext('2d');
+  const glow = new Uint8Array(N * 4);
+  BOARDS.forEach((B, bi) => {
+    const [tl, tr, bl] = B.q.map(([x, y]) => [x * k - rx, y * k - ry]);
+    const bw = Math.hypot(tr[0] - tl[0], tr[1] - tl[1]), bh = Math.hypot(bl[0] - tl[0], bl[1] - tl[1]);
+    m.setTransform(1, 0, 0, 1, 0, 0); m.clearRect(0, 0, rw, rh);
+    m.setTransform((tr[0] - tl[0]) / bw, (tr[1] - tl[1]) / bw, (bl[0] - tl[0]) / bh, (bl[1] - tl[1]) / bh, tl[0], tl[1]);
+    let fs = bh * 0.46; m.font = `700 ${fs}px Kalam, 'Comic Sans MS', sans-serif`;
+    const tw = m.measureText(B.label).width; if (tw > bw * 0.84) { fs *= bw * 0.84 / tw; m.font = `700 ${fs}px Kalam, 'Comic Sans MS', sans-serif`; }
+    m.textAlign = 'center'; m.textBaseline = 'middle'; m.fillStyle = '#fff'; m.fillText(B.label, bw / 2, bh * 0.54);
+    const a = m.getImageData(0, 0, rw, rh).data, sharp = new Float32Array(N);
+    for (let j = 0; j < N; j++) sharp[j] = a[j * 4 + 3] / 255;
+    const bleed = boxBlur(sharp.slice(), rw, rh, fs * 0.06, 2), wide = boxBlur(sharp.slice(), rw, rh, fs * 0.32, 3);
+    for (let j = 0; j < N; j++) {
+      const o = j * 4, s0 = sharp[j], b0 = bleed[j];
+      if (b0 > 0.002) {
+        const lum = (px[o] + px[o + 1] + px[o + 2]) / 765, dk = 1 - 0.3 * b0, t = 0.86 * s0;
+        const br = 44 * (0.65 + 0.7 * lum), bg = 23 * (0.65 + 0.7 * lum), bb = 9 * (0.65 + 0.7 * lum);
+        px[o] = px[o] * dk * (1 - t) + br * t; px[o + 1] = px[o + 1] * dk * (1 - t) + bg * t; px[o + 2] = px[o + 2] * dk * (1 - t) + bb * t;
+      }
+      const yy = Math.floor(j / rw), xx = j - yy * rw, go = ((rh - 1 - yy) * rw + xx) * 4 + bi;
+      glow[go] = Math.min(255, (s0 * 0.95 + Math.min(1, wide[j] * 2.2) * 0.6) * 255);
+    }
+  });
+  g.putImageData(base, rx, ry);
+  const t = new THREE.DataTexture(glow, rw, rh, THREE.RGBAFormat); t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  const u = glowMesh.material.uniforms; if (u.tG.value) u.tG.value.dispose(); u.tG.value = t;
+  sign.ok = true; glowMesh.visible = true;
+  setTex(sfW.master, c, true);
+}
+const vS = new THREE.Vector3();
+function boardScreen(B) {          // Brett-Umriss in Bildschirmpixeln
+  const mesh = sfW.master.mesh; mesh.updateMatrixWorld();
+  return B.poly.map(([x, y]) => { vS.set(x / SIGN_W - 0.5, 0.5 - y / SIGN_H, 0).applyMatrix4(mesh.matrixWorld).project(cam); return [(vS.x + 1) / 2 * innerWidth, (1 - vS.y) / 2 * innerHeight]; });
+}
+function inPoly(x, y, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; }
+function boardAt(x, y) {
+  if (!sign.img || state.mode !== 'arrived' || state.portal !== 'safari' || SITE.aboutOpen() || SITE.isFlat()) return -1;
+  return BOARDS.findIndex(B => inPoly(x, y, boardScreen(B)));
+}
+// Bei der Ankunft wendet sich der Blick ein Stück nach links (Objektivverschiebung, keine seitliche Bewegung durch die Wand), damit der ganze Wegweiser im Bild steht.
+// Berechnet je Fenstergröße: so weit wie nötig, aber nie so weit, dass der Bildrand der Welt sichtbar wird.
+let sfPan = 0, sfPanKey = '';
+const pT = new THREE.Vector3(), sT = new THREE.Vector2();
+function computeSignPan() {
+  if (!sfW || !sfW.master || sfW.master.empty) return 0;
+  poseAt(1, 'safari', state.S, pT, sT); cam.position.copy(pT); cam.rotation.set(0, 0, 0); cam.updateMatrixWorld(); applyProjection(sT.x, sT.y);
+  const mesh = sfW.master.mesh; mesh.updateMatrixWorld();
+  const px = (u, v) => { vS.set(u - 0.5, 0.5 - v, 0).applyMatrix4(mesh.matrixWorld).project(cam); return (vS.x + 1) / 2 * innerWidth; };
+  const left0 = px(0, 0.5), tip0 = Math.min(px(88 / SIGN_W, 350 / SIGN_H), px(90 / SIGN_W, 562 / SIGN_H));
+  const want = innerWidth * 0.03 - tip0, avail = -left0 - innerWidth * 0.03;
+  return Math.max(0, Math.min(want, avail));      // Pixel, um die das Bild nach rechts rückt
+}
+function updateSign(dt) {
+  if (!sfW || !sfW.master) return;
+  if (sign.img && sign.fonts && !sign.ok && sign.built !== 'x') { sign.built = 'x'; try { burnSign(); } catch (e) { console.warn('Wegweiser', e); } }
+  const mm = sfW.master.mesh.material, gm = glowMesh.material;
+  gm.stencilWrite = mm.stencilWrite; gm.stencilRef = mm.stencilRef; gm.stencilFunc = mm.stencilFunc;
+  gm.stencilFail = gm.stencilZFail = gm.stencilZPass = THREE.KeepStencilOp;
+  glowMesh.renderOrder = sfW.master.mesh.renderOrder + 1;
+  const here = state.mode === 'arrived' && state.portal === 'safari', open = SITE.cardKey() ? BOARDS.findIndex(B => B.key === SITE.cardKey()) : -1;
+  const kk = 1 - Math.exp(-dt * (reduced ? 60 : 7));
+  BOARDS.forEach((B, i) => {
+    let target = !here ? 0 : (i === sign.hover || i === sign.focus) ? 1 : i === open ? 0.45 : 0;
+    if (here && signIntro && !reduced) { const x = (performance.now() - signIntro) / 1000 - 0.6 - i * 0.22; if (x > 0 && x < 1.1) target = Math.max(target, 0.8 * Math.sin(Math.PI * x / 1.1)); }
+    sign.lit[i] += (target - sign.lit[i]) * kk;
+  });
+  glowMesh.material.uniforms.lit.value.set(...sign.lit);
+}
+
+let signIntro = 0;
+
+/* ---------- Anmeldung bei der Oberfläche ---------- */
+SITE.setEngine({
+  enter: id => enter(id), back: () => back(), mode: () => state.mode, portal: () => state.portal,
+  signRight: () => { let r = 0; if (sign.img) for (const B of BOARDS) for (const [x] of boardScreen(B)) r = Math.max(r, x); return r; },
+  boardFocus: i => { sign.focus = i; }
+});
+
+/* ---------- Bilder laden und austauschen ---------- */
+const toastEl = $('toast');
+function toast(t) { toastEl.textContent = t; toastEl.style.opacity = 1; clearTimeout(toast.t); toast.t = setTimeout(() => toastEl.style.opacity = 0, 3200); }
+function setTex(rec, src, burned) {
+  if (sfW && rec === sfW.master && !burned && src !== EMPTY) {     // neues Weltbild: Wegweiser neu beschriften, wenn das Format passt
+    const ar = (src.naturalWidth || src.width) / (src.naturalHeight || src.height);
+    sign.img = Math.abs(ar / (SIGN_W / SIGN_H) - 1) < 0.01 ? src : null; sign.ok = false; sign.built = ''; glowMesh.visible = false;
+  }
+  rec.tex.dispose(); rec.tex = texFrom(src);
+  rec.empty = src === EMPTY;
+  if (!rec.empty) rec.aspect = (src.naturalWidth || src.width) / (src.naturalHeight || src.height);
+  rec.mesh.material.map = rec.tex; rec.mesh.material.needsUpdate = true;
+  if (rec === wallRec && !rec.empty) { wallImage = src; buildRim(); }
+}
+const loadImg = url => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => no(new Error(url)); i.src = url; });
+function detectHoles(img) {
+  const W = Math.min(600, img.naturalWidth), H = Math.max(1, Math.round(W * img.naturalHeight / img.naturalWidth));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
+  const d = g.getImageData(0, 0, W, H).data, lab = new Int32Array(W * H), comps = [], st = [];
+  let id = 0;
+  for (let i = 0; i < W * H; i++) {
+    if (lab[i] || d[i * 4 + 3] >= 128) continue;
+    id++; lab[i] = id; st.push(i); let n = 0, x0 = W, x1 = 0, y0 = H, y1 = 0;
+    while (st.length) {
+      const j = st.pop(), x = j % W, y = (j / W) | 0; n++;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y;
+      const nb = [x > 0 ? j - 1 : -1, x < W - 1 ? j + 1 : -1, j - W, j + W];
+      for (const k of nb) if (k >= 0 && k < W * H && !lab[k] && d[k * 4 + 3] < 128) { lab[k] = id; st.push(k); }
+    }
+    comps.push({ n, x0, x1, y0, y1 });
+  }
+  return comps.sort((a, b) => b.n - a.n).slice(0, 2).filter(o => o.n > W * H * 0.005).sort((a, b) => a.x0 - b.x0)
+    .map(o => ({ u: (o.x0 + o.x1 + 1) / 2 / W, v: (o.y0 + o.y1 + 1) / 2 / H, w: (o.x1 - o.x0 + 1) / W, h: (o.y1 - o.y0 + 1) / H }));
+}
+function applyHoles() {
+  if (!wallImage) return;
+  const holes = detectHoles(wallImage);
+  if (holes.length !== 2) { toast(`Im Wandbild wurden ${holes.length} Öffnungen gefunden, erwartet sind zwei`); return; }
+  holes.forEach((h, i) => Object.assign(cfg.portals[i], h));
+  buildGUI(); layout(); save(); toast('Bogenbereiche an die Öffnungen im Wandbild angepasst');
+}
+function loadFile(file, id) {
+  const url = URL.createObjectURL(file);
+  loadImg(url).then(img => { setTex(layers.get(id), img); layers.get(id).L.visible = true; if (id === 'raum-wand') applyHoles(); buildGUI(); layout(); toast(`${file.name} ersetzt ${id}`); })
+    .catch(() => toast(`${file.name} konnte nicht gelesen werden`));
+}
+const matchId = name => { const s = name.toLowerCase().replace(/\.[^.]+$/, ''); return [...layers.keys()].sort((a, b) => b.length - a.length).find(k => s.startsWith(k)) || null; };
+let fileTarget = null;
+function handleFiles(files) {
+  const miss = [];
+  for (const f of files) { const id = fileTarget || matchId(f.name); if (id) loadFile(f, id); else miss.push(f.name); }
+  if (miss.length) toast('Keiner Ebene zugeordnet: ' + miss.join(', ') + '. Der Dateiname muss mit der Ebenen-ID beginnen.');
+  fileTarget = null;
+}
+const fileIn = $('file');
+fileIn.addEventListener('change', () => { handleFiles([...fileIn.files]); fileIn.value = ''; });
+function pickFile(id) { fileTarget = id; fileIn.multiple = !id; fileIn.click(); }
+addEventListener('dragover', e => { if (dev.on) e.preventDefault(); });
+addEventListener('drop', e => { if (!dev.on) return; e.preventDefault(); fileTarget = null; handleFiles([...e.dataTransfer.files].filter(f => f.type.startsWith('image/'))); });
+function restore(id) {
+  const r = layers.get(id);
+  if (!r.L.src) { setTex(r, EMPTY); layout(); return toast(`${id} ist wieder leer`); }
+  loadImg(r.L.src).then(img => { setTex(r, img); if (id === 'raum-wand') applyHoles(); layout(); toast(`${id}: Originalbild geladen`); });
+}
+
+/* ---------- Konfiguration kopieren, einfügen, zurücksetzen ---------- */
+let dlgCb = null;
+function dialog(title, text, value, onOk) {
+  $('dlgTitle').textContent = title; $('dlgText').textContent = text; $('dlgArea').value = value;
+  $('dlgArea').readOnly = !onOk; $('dlgOk').style.display = onOk ? '' : 'none'; dlgCb = onOk;
+  $('dlg').classList.add('on'); $('dlgArea').focus(); if (!onOk) $('dlgArea').select();
+}
+$('dlgCancel').addEventListener('click', () => $('dlg').classList.remove('on'));
+$('dlgOk').addEventListener('click', () => { if (dlgCb && dlgCb($('dlgArea').value) !== false) $('dlg').classList.remove('on'); });
+function adopt(next) {
+  cfg = next;
+  for (const L of cfg.room) layers.get(L.id).L = L;
+  for (const P of cfg.portals) { worlds.get(P.id).P = P; for (const L of P.layers) layers.get(L.id).L = L; }
+  makeEase(); buildGUI(); layout(); navText(); navStyle(); save();
+}
+async function copyCfg() {
+  const json = JSON.stringify(cfg, null, 2);
+  try { await navigator.clipboard.writeText(json); toast('Konfiguration kopiert'); }
+  catch (e) { dialog('Konfiguration', 'Kopieren war nicht erlaubt. Bitte den Text markieren und selbst kopieren.', json, null); }
+}
+function importCfg() {
+  dialog('Konfiguration einfügen', 'Eine zuvor kopierte Konfiguration hier einfügen. Die Ebenen-IDs müssen gleich bleiben.', '', txt => {
+    let n; try { n = JSON.parse(txt); } catch (e) { toast('Kein gültiges JSON'); return false; }
+    if (!valid(n)) { toast('Die Konfiguration passt nicht zu diesen Ebenen'); return false; }
+    adopt(n); toast('Konfiguration übernommen');
+  });
+}
+
+/* ---------- Entwicklungsmodus ---------- */
+let gui = null;
+const MODES = { idle: 'Ruhe', fly: 'Flug', arrived: 'Angekommen', back: 'Rückflug', scrub: 'Schieberegler' };
+function changed() { layout(); save(); }
+function layerFolder(parent, L) {
+  const r = layers.get(L.id), f = parent.addFolder(`${L.name} · ${L.id}${r.empty ? ' (leer)' : ''}`);
+  f.add(L, 'visible').name('sichtbar').onChange(changed);
+  if (L.master) {
+    f.add(L, 'x', -0.5, 0.5, 0.001).name('Feinversatz x').onChange(changed);
+    f.add(L, 'y', -0.5, 0.5, 0.001).name('Feinversatz y').onChange(changed);
+  } else {
+    if ('depth' in L) f.add(L, 'depth', 0.2, 30, 0.01).name('Tiefe ab Startkamera').onChange(changed);
+    else f.add(L, 'dist', 0.2, 40, 0.01).name('Abstand ab Endkamera').onChange(changed);
+    f.add(L, 'x', -0.5, 0.5, 0.001).name('Versatz x').onChange(changed);
+    f.add(L, 'y', -0.5, 0.5, 0.001).name('Versatz y').onChange(changed);
+  }
+  f.add(L, 'scale', 0.5, 2, 0.001).name('Skalierung').onChange(changed);
+  f.add(L, 'opacity', 0, 1, 0.01).name('Deckkraft').onChange(changed);
+  f.add({ f: () => pickFile(L.id) }, 'f').name(r.empty ? 'Bild laden …' : 'Bild ersetzen …');
+  f.add({ f: () => restore(L.id) }, 'f').name(L.src ? 'Originalbild' : 'Ebene leeren');
+  f.close();
+}
+function buildGUI() {
+  if (gui) gui.destroy();
+  gui = new GUI({ title: 'Entwicklungsmodus', width: Math.min(350, innerWidth - 24) });
+  const fa = gui.addFolder('Ablauf');
+  fa.add(dev, 'portal', Object.fromEntries(cfg.portals.map(P => [P.name, P.id]))).name('Durchgang').onChange(v => { if (state.mode === 'scrub') state.portal = v; });
+  fa.add(state, 'p', 0, 1, 0.001).name('Fortschritt').listen().onChange(() => {
+    if (state.mode === 'idle') state.S.copy(cam.position);
+    state.mode = 'scrub'; state.portal = dev.portal; $('arrive').classList.remove('on');
+  });
+  fa.add({ f: () => { state.mode = 'idle'; state.p = 0; enter(dev.portal); } }, 'f').name('Von vorn hineinfliegen');
+  fa.add({ f: () => { if (!state.portal) { state.portal = dev.portal; state.p = 1; state.S.set(0, 0, 0); } if (state.mode === 'scrub') state.mode = 'arrived'; back(); } }, 'f').name('Zurückfliegen');
+  fa.add({ f: () => { $('arrive').classList.remove('on'); toIdle(); } }, 'f').name('Zum Start');
+  const fc = gui.addFolder('Kamera'); const c = cfg.camera;
+  fc.add(c, 'fov', 20, 75, 0.5).name('Bildwinkel (Grad)').onChange(changed);
+  fc.add(c, 'overscan', 1, 1.3, 0.005).name('Überstand Wandbild').onChange(changed);
+  fc.add(c, 'pan', 0, 1, 0.01).name('Umschauen mit Maus').onChange(changed);
+  fc.add(c, 'auto').name('Automatische Sicherung').onChange(changed);
+  fc.add(c, 'idle', 0, 0.12, 0.005).name('Atmen senkrecht').onChange(save);
+  fc.add(c, 'duration', 0.8, 8, 0.05).name('Dauer Hinflug (s)').onChange(save);
+  fc.add(c, 'backFactor', 0.3, 1.5, 0.05).name('Rückflug Faktor').onChange(save);
+  fc.add(c, 'recenter', 0.05, 1, 0.01).name('Auf Sichtlinie bis').onChange(changed);
+  fc.add(c, 'lead', 0, 0.8, 0.01).name('Blick früher ausgerichtet').onChange(changed);
+  fc.add(c, 'yaw', 0, 8, 0.1).name('Drehung unterwegs (Grad)').onChange(save);
+  const fe = fc.addFolder('Bewegungskurve (cubic-bezier)');
+  for (const k of ['p1x', 'p1y', 'p2x', 'p2y']) fe.add(c, k, k.endsWith('x') ? 0 : -0.5, k.endsWith('x') ? 1 : 1.5, 0.01).onChange(() => { makeEase(); changed(); });
+  fe.close(); fc.close();
+  const fr = gui.addFolder('Raum-Ebenen');
+  for (const L of cfg.room) layerFolder(fr, L);
+  fr.close();
+  for (const P of cfg.portals) {
+    const fp = gui.addFolder(`Durchgang · ${P.name}`);
+    fp.add(P, 'u', 0, 1, 0.0005).name('Bogen Mitte x').onChange(changed);
+    fp.add(P, 'v', 0, 1, 0.0005).name('Bogen Mitte y').onChange(changed);
+    fp.add(P, 'w', 0.02, 0.8, 0.0005).name('Bogen Breite').onChange(changed);
+    fp.add(P, 'h', 0.02, 1, 0.0005).name('Bogen Höhe').onChange(changed);
+    fp.add(P, 'pass', 0.02, 3, 0.01).name('Endpunkt hinter Wand').onChange(changed);
+    fp.add(P, 'depth', 0, 80, 0.1).name('Tiefe der Welt (0 = auto)').onChange(changed);
+    for (const L of P.layers) layerFolder(fp, L);
+    fp.close();
+  }
+  const fl = gui.addFolder('Lotusblume'); const Lc = cfg.lotus;
+  fl.add(Lc, 'on').name('atmet').onChange(save);
+  fl.add(Lc, 'strength', 0, 2, 0.01).name('Licht Stärke').onChange(save);
+  fl.add(Lc, 'halo', 0, 1.5, 0.01).name('Lichthof').onChange(save);
+  fl.add(Lc, 'rest', 0, 1, 0.01).name('Licht beim Ausatmen').onChange(save);
+  fl.add(Lc, 'period', 4, 20, 0.5).name('Atemzug (Sekunden)').onChange(save);
+  fl.close();
+  const fn = gui.addFolder('Portal-Navigation'); const n = cfg.nav;
+  const ns = () => { navStyle(); save(); };
+  fn.add(n, 'arcGap', -0.05, 0.05, 0.001).name('Schrift Lage im Band (beide)').onChange(save);
+  fn.add(n, 'titleSize', 0.03, 0.15, 0.001).name('Schrift Größe').onChange(save);
+  fn.add(n, 'weight', [600, 700, 800]).name('Schrift Stärke').onChange(() => { reliefKey = ''; if (document.fonts) document.fonts.load(`${n.weight} 120px 'Cinzel'`).then(() => { reliefKey = ''; }); save(); });
+  fn.add(n, 'track', 0, 0.4, 0.005).name('Laufweite (em)').onChange(save);
+  fn.addColor(n, 'bronze').name('Bronze Farbe').onChange(save);
+  fn.add(n, 'shine', 0, 3, 0.01).name('Bronze Glanz der Kanten').onChange(save);
+  fn.add(n, 'relief', 0, 2, 0.01).name('Bronze Wölbung').onChange(save);
+  fn.add(n, 'lift', 0, 2, 0.01).name('Abstand zur Wand (Schatten)').onChange(save);
+  fn.add(n, 'shadow', 0, 1, 0.01).name('Schatten Stärke').onChange(save);
+  fn.add(n, 'glyphGlow', 0, 1.5, 0.01).name('Licht in der Schrift').onChange(save);
+  fn.add(n, 'rimWidth', 0.01, 0.25, 0.002).name('Lichtkante Breite').onChange(save);
+  fn.add(n, 'rimStrength', 0, 2.5, 0.01).name('Lichtkante Stärke').onChange(save);
+  fn.add(n, 'rimRest', 0, 0.6, 0.01).name('Lichtkante in Ruhe').onChange(save);
+  fn.add(n, 'intro').name('Einmal aufleuchten nach Laden').onChange(save);
+  fn.add({ f: () => { introT0 = performance.now(); } }, 'f').name('Aufleuchten abspielen');
+  fn.addColor(n, 'gold').name('Farbe Gold').onChange(ns);
+  fn.add(n, 'glow', 0, 1, 0.01).name('Leuchten Stärke').onChange(ns);
+  fn.add(n, 'soft', 0, 60, 1).name('Leuchten Weichheit (px)').onChange(ns);
+  fn.add(n, 'brighten', 0, 0.3, 0.005).name('Welt aufhellen').onChange(save);
+  fn.add(n, 'dur', 100, 2000, 10).name('Aktivierung (ms)').onChange(ns);
+  fn.add(n, 'fade', 100, 2000, 10).name('Ausblenden beim Eintritt (ms)').onChange(ns);
+  fn.add(dev, 'forceSafari').name('Safari dauerhaft aktiv');
+  fn.add(dev, 'forceYoga').name('Yoga dauerhaft aktiv');
+  for (const P of cfg.portals) {
+    fn.add(P, 'name').name(`Titel ${P.id}`).onChange(() => { navText(); save(); });
+    if (!P.arc) P.arc = { dx: 0, dy: 0, r: 0.6 };
+    fn.add(P.arc, 'dx', -0.1, 0.1, 0.0005).name(`Bogen ${P.id}: links/rechts`).onChange(save);
+    fn.add(P.arc, 'dy', -0.1, 0.1, 0.0005).name(`Bogen ${P.id}: hoch/runter`).onChange(save);
+    fn.add(P.arc, 'r', 0.5, 0.75, 0.0005).name(`Bogen ${P.id}: Radius`).onChange(save);
+  }
+  fn.close();
+  const fq = gui.addFolder('Prüfung (aktuelles Fenster)');
+  fq.add(dev, 'auditSafari').name('Ränder Safari').listen().disable();
+  fq.add(dev, 'auditYoga').name('Ränder Yoga').listen().disable();
+  fq.add(dev, 'safety').name('Sicherung').listen().disable();
+  fq.add(dev, 'zoomSafari').name('Safari').listen().disable();
+  fq.add(dev, 'zoomYoga').name('Yoga').listen().disable();
+  fq.add({ f: applyHoles }, 'f').name('Öffnungen im Wandbild erkennen');
+  const fh = gui.addFolder('Hilfen');
+  fh.add(dev, 'rects').name('Bogenbereiche zeigen').onChange(layout);
+  fh.add(dev, 'map').name('Draufsicht zeigen').onChange(v => $('map').classList.toggle('show', v));
+  fh.add(dev, 'ref').name('Referenzbild einblenden').onChange(v => $('ref').classList.toggle('show', v));
+  fh.add(dev, 'refOpacity', 0, 1, 0.01).name('Deckkraft Referenz').onChange(v => $('ref').style.opacity = v);
+  fh.close();
+  const fk = gui.addFolder('Bilder und Konfiguration');
+  fk.add({ f: () => pickFile(null) }, 'f').name('Mehrere Bilder laden …');
+  fk.add({ f: copyCfg }, 'f').name('Konfiguration kopieren');
+  fk.add({ f: importCfg }, 'f').name('Konfiguration einfügen …');
+  fk.add({ f: () => { adopt(clone(DEFAULT)); toast('Auf Standard zurückgesetzt'); } }, 'f').name('Auf Standard zurücksetzen');
+  fk.close();
+  gui.show(dev.on);
+}
+function toggleDev(on = !dev.on) {
+  dev.on = on; document.body.classList.toggle('dev', on); $('devBtn').setAttribute('aria-pressed', on);
+  if (gui) gui.show(on); layout();
+  if (on) toast('Bilder per Ziehen und Ablegen tauschen: der Dateiname beginnt mit der Ebenen-ID');
+}
+$('devBtn').addEventListener('click', () => toggleDev());
+addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('textarea,input,select')) { if (e.key === 'Escape') e.target.blur(); return; }
+  if (e.key === 'd' || e.key === 'D') toggleDev();
+  if (e.key === 'Escape') { if ($('dlg').classList.contains('on')) $('dlg').classList.remove('on'); else if (!SITE.escape()) back(); }
+});
+$('ref').style.opacity = dev.refOpacity;
+
+/* ---------- Draufsicht ---------- */
+const mc = $('map'), mg = mc.getContext('2d'), tmp2 = new THREE.Vector3(), sh2 = new THREE.Vector2();
+const MCOL = { room: '#d8cbb8', safari: '#9fcf74', yoga: '#f2c99a' };
+function drawMap() {
+  const W = mc.width, H = mc.height, wall = wallRec.mesh, Dw = -wall.position.z; mg.clearRect(0, 0, W, H);
+  const zFar = -Math.max(Dw * 1.5, ...[...worlds.values()].map(v => v.D * 1.05)), xr = Math.max(1, wall.scale.x / 2);
+  const L = 28, R = W - 20, T = 48, B = H - 44, X = z => L + (-z) / (-zFar) * (R - L), Y = x => (T + B) / 2 + x / xr * (B - T) / 2;
+  mg.font = '24px system-ui,sans-serif'; mg.fillStyle = 'rgba(243,236,226,.85)';
+  mg.fillText(`Draufsicht, Tiefe nach rechts · ${MODES[state.mode]} ${state.p.toFixed(3)}`, L, 32);
+  mg.lineWidth = 4;
+  for (const r of layers.values()) {
+    if (!r.mesh.visible) continue;
+    const z = Math.max(zFar, r.mesh.position.z), x = r.mesh.position.x, h = r.mesh.scale.x / 2;
+    mg.strokeStyle = MCOL[r.group]; mg.globalAlpha = r.group === 'room' || r.group === (state.portal || dev.portal) ? 1 : 0.4;
+    mg.beginPath(); mg.moveTo(X(z), Y(Math.max(-xr, x - h))); mg.lineTo(X(z), Y(Math.min(xr, x + h))); mg.stroke();
+  }
+  mg.globalAlpha = 1;
+  const id = state.portal || dev.portal, w = worlds.get(id), S = state.portal ? state.S : cam.position;
+  mg.setLineDash([8, 8]); mg.strokeStyle = 'rgba(243,236,226,.7)'; mg.lineWidth = 2; mg.beginPath(); mg.moveTo(X(S.z), Y(S.x));
+  for (let i = 1; i <= 40; i++) { poseAt(i / 40, id, S, tmp2, sh2); mg.lineTo(X(tmp2.z), Y(tmp2.x)); }
+  mg.stroke(); mg.setLineDash([]);
+  mg.fillStyle = '#fff'; mg.beginPath(); mg.arc(X(cam.position.z), Y(cam.position.x), 8, 0, 7); mg.fill();
+  mg.font = '22px system-ui,sans-serif'; let lx = L;
+  for (const [k, t] of [['room', 'Raum'], ['safari', 'Safari'], ['yoga', 'Yoga']]) { mg.fillStyle = MCOL[k]; mg.fillRect(lx, H - 30, 18, 18); mg.fillStyle = 'rgba(243,236,226,.85)'; mg.fillText(t, lx + 26, H - 14); lx += 130; }
+}
+
+/* ---------- Referenzbild über die Wand legen (nur Entwicklungsmodus) ---------- */
+const c0 = new THREE.Vector3(), c1 = new THREE.Vector3(), refEl = $('ref');
+function placeRef() {
+  const m = wallRec.mesh; m.updateMatrixWorld();
+  c0.set(-0.5, 0.5, 0).applyMatrix4(m.matrixWorld).project(cam); c1.set(0.5, -0.5, 0).applyMatrix4(m.matrixWorld).project(cam);
+  const x0 = (c0.x + 1) / 2 * innerWidth, y0 = (1 - c0.y) / 2 * innerHeight, x1 = (c1.x + 1) / 2 * innerWidth, y1 = (1 - c1.y) / 2 * innerHeight;
+  refEl.style.left = x0 + 'px'; refEl.style.top = y0 + 'px'; refEl.style.width = (x1 - x0) + 'px'; refEl.style.height = (y1 - y0) + 'px';
+}
+
+/* ---------- Schleife ---------- */
+const tmp = new THREE.Vector3(), sh = new THREE.Vector2();
+let last = performance.now(), wIdle = 1;
+function updateWorlds(dt) {
+  const kB = 1 - Math.exp(-dt / Math.max(0.02, cfg.nav.dur / 3000));
+  const crossed = !!state.portal && cam.position.z < wallRec.mesh.position.z + 0.05;
+  for (const [id, w] of worlds) {
+    const active = id === state.portal;
+    w.group.visible = !crossed || active;
+    const fadeB = state.portal === id ? Math.max(0, 1 - state.p * 3) : 1;   // nach dem Eintritt kehrt das Licht der Welt zum Original zurück
+    w.bright += ((isActive(id) ? 1 + cfg.nav.brighten * fadeB : 1) - w.bright) * kB;
+    for (const L of w.P.layers) { const m = layers.get(L.id).mesh.material; m.stencilWrite = !(crossed && active); m.color.setScalar(w.bright); }
+  }
+}
+function tick(now) {
+  const dt = Math.min(0.05, (now - last) / 1000), c = cfg.camera; last = now;
+  if (state.mode === 'fly') { state.p = Math.min(1, state.p + dt / c.duration); if (state.p >= 1) arrived(); }
+  else if (state.mode === 'back') { state.p = Math.max(0, state.p - dt / (c.duration * c.backFactor)); if (state.p <= 0) toIdle(); }
+  let yaw = 0;
+  if (state.portal === 'safari') { const k = innerWidth + 'x' + innerHeight + (sfW.master.empty ? 'e' : ''); if (k !== sfPanKey) { sfPanKey = k; sfPan = computeSignPan(); } }
+  if (state.portal) {
+    yaw = poseAt(state.p, state.portal, state.S, tmp, sh);
+    if (state.portal === 'safari') { const q = Math.min(1, Math.max(0, (state.p - 0.7) / 0.3)); sh.x -= sfPan * 2 * tanHalf() * cam.aspect / innerWidth * q * q * (3 - 2 * q); }
+  } else { look.value += (look.target - look.value) * 0.05; tmp.set(look.value * panMax() * eff.pan, 0, 0); sh.set(0, 0); }
+  mouse.sx += (mouse.x - mouse.sx) * 0.05; mouse.sy += (mouse.y - mouse.sy) * 0.05;
+  wIdle += ((state.mode === 'idle' || state.mode === 'arrived' ? 1 : 0) - wIdle) * 0.06;
+  const ax = state.mode === 'arrived' ? mouse.sx * c.idle : 0;
+  cam.position.set(tmp.x + ax * wIdle, tmp.y - mouse.sy * c.idle * 0.6 * wIdle, tmp.z);
+  cam.rotation.set(0, yaw, 0); cam.updateMatrixWorld();
+  applyProjection(sh.x, sh.y);
+  updateWorlds(dt); updateRim(dt); updateRelief(); updateLotus(); updateSign(dt); SITE.frame();
+  renderer.render(scene, cam);
+  updateNav();
+  if (dev.on && dev.ref) placeRef();
+  if (dev.on && dev.map) drawMap();
+  requestAnimationFrame(tick);
+}
+function resize() { renderer.setSize(innerWidth, innerHeight, false); cam.aspect = innerWidth / innerHeight; layout(); if (gui) gui.domElement.style.width = Math.min(350, innerWidth - 24) + 'px'; }
+let rzT = 0;
+addEventListener('resize', () => { clearTimeout(rzT); rzT = setTimeout(resize, 120); });
+
+/* ---------- Start: Bilder laden, dann zeichnen ---------- */
+const all = [...layers.values()].filter(r => r.L.src);
+let done = 0;
+$('msg').textContent = `Bilder werden geladen (0 von ${all.length})`;
+Promise.allSettled(all.map(r => loadImg(r.L.src).then(img => { setTex(r, img); $('msg').textContent = `Bilder werden geladen (${++done} von ${all.length})`; })))
+  .then(res => {
+    const bad = res.filter(x => x.status === 'rejected');
+    if (bad.length) toast(`${bad.length} Bild(er) konnten nicht geladen werden`);
+    makeEase(); resize(); navText(); navStyle(); buildGUI();
+    const start = location.hash.slice(1);
+    if (worlds.has(start)) { state.portal = start; dev.portal = start; arrived(); }
+    else if (start === 'ueber-mich') SITE.openAbout();
+    $('msg').classList.add('done'); window.__portalOK = true; introT0 = performance.now();
+    window.__portal = { cfg: () => cfg, audit, state, layout, nav: () => cfg.portals.map(P => { const el = navEls[P.id]; return [P.id, el.paths[0].getAttribute('d'), +worlds.get(P.id).rim.toFixed(3), el.texts[0].style.fontSize, el.label.classList.contains('on'), el.tps[0].textContent]; }), hoverDom: v => { hoverDom = v; }, info: () => cfg.portals.map(P => { const w = worlds.get(P.id); return [P.id, +w.D.toFixed(2), +w.vis.toFixed(3)]; }), eff, setP: (id, p) => { state.portal = id; state.mode = 'scrub'; state.p = p; }, boards: () => BOARDS.map(B => boardScreen(B).map(p => p.map(Math.round))), edges: () => { const m = sfW.master.mesh; return [[0, 0.5], [1, 0.5], [0.5, 0], [0.5, 1]].map(([u, v]) => { vS.set(u - 0.5, 0.5 - v, 0).applyMatrix4(m.matrixWorld).project(cam); return [Math.round((vS.x + 1) / 2 * innerWidth), Math.round((1 - vS.y) / 2 * innerHeight)]; }); }, pan: () => sfPan, sign, openSheet: SITE.openCard, openAbout: SITE.openAbout, goWorld: SITE.goWorld };
+    requestAnimationFrame(tick);
+  });
+}
+</script>
+<script>setTimeout(function(){if(!window.__portalOK&&!(window.SITE&&window.SITE.nogl)){var m=document.getElementById('msg');m.style.pointerEvents='auto';m.innerHTML='Die 3D-Ansicht lädt nicht.<a href="?flach" style="color:#efe3cf">Einfache Ansicht öffnen</a>';}},15000)</script>
+</body>
+</html>
