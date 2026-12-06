@@ -234,14 +234,12 @@ body.flatmode #sf.on .flat{opacity:1;visibility:visible;pointer-events:auto;tran
 @media (min-width:701px){body.flatmode .flatWrap{left:clamp(16px,6vw,120px);transform:none}}
 
 /* ---------- Handy hochkant: Eingangsbild ---------- */
-#mEntry{position:fixed;inset:0;z-index:3;overflow:hidden;background:#1d1712;display:none;opacity:1;transition:opacity .55s ease .75s}
+#mEntry{position:fixed;inset:0;z-index:3;overflow:hidden;background:#1d1712;display:none}
 body.portrait #mEntry.show{display:block}
-#mWrap{position:absolute;transform:scale(1);transition:transform 1.25s cubic-bezier(.55,0,.35,1)}
+#mWrap{position:absolute;will-change:transform,opacity}
+#mWorld{position:absolute;inset:0;pointer-events:none}
+#mWorld img{position:absolute;opacity:0;will-change:transform,opacity}
 #mWrap img{width:100%;height:100%;display:block}
-#mEntry.zoom{opacity:0}
-#mEntry.ret{transition:opacity .45s ease 0s}
-#mEntry.zoom #mWrap{transform:scale(3.6)}
-#mEntry.instant,#mEntry.instant #mWrap{transition:none!important}
 .mLotus{position:absolute;left:50%;top:44.9%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
   background:radial-gradient(circle,rgba(255,214,150,.55),rgba(255,190,110,.18) 45%,rgba(255,180,90,0) 70%);animation:lotusBreath 9s ease-in-out infinite}
 @keyframes lotusBreath{0%,100%{opacity:.2;transform:translate(-50%,-50%) scale(.92)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.06)}}
@@ -249,11 +247,14 @@ body.portrait #mEntry.show{display:block}
 .mArch.lit,.mArch:focus-visible{outline:none;background:rgba(255,226,170,.16);box-shadow:inset 0 0 0 2px rgba(255,226,170,.75),0 0 46px rgba(255,190,110,.85)}
 @keyframes archHint{0%,100%{box-shadow:none}50%{box-shadow:inset 0 0 0 2px rgba(255,226,170,.6),0 0 36px rgba(255,190,110,.7)}}
 body.portrait #stillGates{display:none!important}
-@media (prefers-reduced-motion:reduce){.mLotus{animation:none;opacity:.6}.mArch{animation:none}#mEntry,#mWrap{transition:none!important}}
+@media (prefers-reduced-motion:reduce){.mLotus{animation:none;opacity:.6}.mArch{animation:none}}
+/* die Wegweiser-Nahaufnahme kommt näher, statt nur aufzutauchen */
+@media(max-width:700px){body.flatmode #sf .flatWrap{transition:transform 1.3s cubic-bezier(.2,.6,.3,1)}body.flatmode #sf:not(.on) .flatWrap{transform:translateX(-50%) scale(.88)}}
 
 /* ---------- Torknöpfe: Handy hochkant ---------- */
 #gateBtns{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;display:none;gap:10px;opacity:0;transition:opacity .6s}
 body.portrait.entrance:not(.away) #gateBtns{display:flex;opacity:1}
+body.travel #gateBtns{opacity:0!important;pointer-events:none;transition:opacity .35s ease .3s}
 #gateBtns{z-index:4}
 #gateBtns button{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:68px;padding:12px 14px;border-radius:18px;cursor:pointer;overflow:hidden;
   /* dasselbe Glas wie die obere Leiste */
@@ -328,7 +329,7 @@ body.nogl #gl,body.nogl #portals,body.nogl #devBtn,body.nogl #map,body.nogl #ref
 <section id="arrive" aria-live="polite"><small>Angekommen</small><h1 id="aTitle"></h1><p id="aText"></p><button id="backBtn">Zurück zum Eingang</button></section>
 <div id="still" aria-hidden="true"><img data-w="eingang" class="on" src="assets/referenz-eingangsraum.jpg" alt=""><img data-w="safari" src="assets/safari-welt.jpg" alt="" loading="lazy"><img data-w="yoga" src="assets/yoga-welt.jpg" alt="" loading="lazy"></div>
 <div id="stillGates"></div>
-<div id="mEntry" aria-label="Eingangsraum"><div id="mWrap"><img src="assets/eingang-handy.jpg" alt="Eingangsraum mit zwei Torbögen und einer Lotusblume an der Wand"><span class="mLotus" aria-hidden="true"></span><button class="mArch" data-gate="safari" style="left:16.7%;top:38.1%;width:22.1%;height:26.2%" aria-label="Yoga-Safari für Kinder betreten"></button><button class="mArch" data-gate="yoga" style="left:60.6%;top:37.7%;width:22.8%;height:26.9%" aria-label="Yoga für Erwachsene betreten"></button></div></div>
+<div id="mEntry" aria-label="Eingangsraum"><div id="mWrap"><img src="assets/eingang-handy.jpg" alt="Eingangsraum mit zwei Torbögen und einer Lotusblume an der Wand"><span class="mLotus" aria-hidden="true"></span><button class="mArch" data-gate="safari" style="left:16.7%;top:38.1%;width:22.1%;height:26.2%" aria-label="Yoga-Safari für Kinder betreten"></button><button class="mArch" data-gate="yoga" style="left:60.6%;top:37.7%;width:22.8%;height:26.9%" aria-label="Yoga für Erwachsene betreten"></button></div><div id="mWorld" aria-hidden="true"><img data-w="safari" src="assets/safari-welt.jpg" alt=""><img data-w="yoga" src="assets/yoga-welt.jpg" alt=""></div></div>
 <nav id="gateBtns" aria-label="Welten"><button data-gate="safari"><i aria-hidden="true">←</i><span class="bz">Yoga-Safari<br>für Kinder</span></button><button data-gate="yoga"><span class="bz">Yoga für<br>Erwachsene</span><i aria-hidden="true">→</i></button></nav>
 <section id="sf" class="world ui" aria-label="Yoga-Safari" aria-hidden="true">
   <div class="flat"><div class="flatWrap" id="flatWrap"><img src="assets/wegweiser-nah.jpg" alt="Wegweiser im Dschungel" loading="lazy"><button class="board" data-card="route" data-board="0" style="left:54.5%;top:17.7%;width:47%;height:10%;--r:-3.6deg"></button><button class="board" data-card="eltern" data-board="1" style="left:41.6%;top:31.2%;width:49%;height:12%;--r:2.0deg"></button><button class="board" data-card="nicol" data-board="2" style="left:54.2%;top:44.6%;width:48%;height:11%;--r:-1.8deg"></button><button class="board" data-card="anmelden" data-board="3" style="left:41.3%;top:58.4%;width:43%;height:11%;--r:-3.9deg"></button></div></div>
@@ -678,7 +679,7 @@ function goEntry(e) {
 }
 function arrived(id) {
   world = id; lastWorld = id;
-  if (!mBusy) mEl.classList.remove('show');
+  if (isPortrait() && !mBusy) mobileShowWorld(id);
   $('sf').classList.toggle('on', id === 'safari'); $('yo').classList.toggle('on', id === 'yoga');
   $('sf').setAttribute('aria-hidden', id === 'safari' ? 'false' : 'true'); $('yo').setAttribute('aria-hidden', id === 'yoga' ? 'false' : 'true');
   document.body.classList.remove('entrance'); syncFlat(); syncEntry();
@@ -717,25 +718,65 @@ const mEl = $('mEntry'), mWrap = $('mWrap');
 function placeMobile() {
   const k = Math.max(innerWidth / 941, innerHeight / 1672), w = 941 * k, h = 1672 * k;
   Object.assign(mWrap.style, { width: w + 'px', height: h + 'px', left: (innerWidth - w) / 2 + 'px', top: (innerHeight - h) / 2 + 'px' });
+  // Weltbilder in voller Größe (nicht nur der sichtbare Ausschnitt), damit der Blick zur Seite wandern kann
+  const kw = Math.max(innerWidth / 1672, innerHeight / 941), ww = 1672 * kw, wh = 941 * kw;
+  mEl.querySelectorAll('#mWorld img').forEach(im => Object.assign(im.style, { width: ww + 'px', height: wh + 'px', left: (innerWidth - ww) / 2 + 'px', top: (innerHeight - wh) / 2 + 'px' }));
 }
-function mobileGo(id) {          // Bogen leuchtet auf, das Bild zoomt hindurch, dahinter wartet schon die Welt
+// Die Reise auf dem Handy: durch den Bogen hindurch, ohne anzuhalten weiter in die Welt hinein.
+// Der Zoom ins Eingangsbild geht fließend in eine Vorwärtsbewegung im Weltbild über (wie ein Schnitt in der Bewegung im Film).
+// In der Safari wendet sich der Blick danach nach links und geht auf den Wegweiser zu, der dann in Nahaufnahme erscheint.
+const SIGN_AT = [0.173, 0.51];        // Wegweiser im Safari-Weltbild (Anteile von 1672 × 941)
+const anim = (el, frames, o) => el.animate(frames, Object.assign({ fill: 'forwards' }, o));
+const worldImg = id => mEl.querySelector(`#mWorld img[data-w="${id}"]`);
+function stopAnims() { [mWrap, ...mEl.querySelectorAll('#mWorld img')].forEach(el => el.getAnimations().forEach(x => x.cancel())); }
+function signShift(s) {                // Verschiebung, die den Wegweiser bei Vergrößerung s in die Bildmitte holt
+  const k = Math.max(innerWidth / 1672, innerHeight / 941), dw = 1672 * k, dh = 941 * k;
+  const dx = SIGN_AT[0] * dw - (dw - innerWidth) / 2 - innerWidth / 2, dy = SIGN_AT[1] * dh - (dh - innerHeight) / 2 - innerHeight / 2;
+  return [-s * dx, -s * dy * 0.6];
+}
+function mobileGo(id) {
   if (mBusy || !engine || engine.mode() !== 'idle') return;
   mBusy = true; closeMenu(); closeCard(); closeAbout();
   const a = mEl.querySelector(`.mArch[data-gate="${id}"]`), gb = $('gateBtns').querySelector(`[data-gate="${id}"]`);
   if (a) a.classList.add('lit'); if (gb) gb.classList.add('lit');      // Bogen und Knopf leuchten gemeinsam
-  const [ax, ay] = MARCH[id];
+  const done = () => { if (a) a.classList.remove('lit'); if (gb) gb.classList.remove('lit'); document.body.classList.remove('travel'); mBusy = false; };
+  stopAnims(); mEl.classList.add('show'); document.body.classList.add('travel');      // Knöpfe treten zurück, sobald die Reise beginnt
+  const w = worldImg(id), [ax, ay] = MARCH[id];
+  if (prefersReduced) {                // ruhige Fassung: nur überblenden
+    anim(mWrap, [{ opacity: 1 }, { opacity: 0 }], { duration: 500 }); anim(w, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 });
+    setTimeout(() => { engine.enter(id); done(); }, 520); return;
+  }
   mWrap.style.transformOrigin = `${ax * 100}% ${ay * 100}%`;
-  const t = prefersReduced ? 0 : 1;
-  setTimeout(() => { mEl.classList.add('zoom'); }, 320 * t);
-  setTimeout(() => { engine.enter(id); }, 620 * t);
-  setTimeout(() => { mEl.classList.remove('show', 'zoom'); if (a) a.classList.remove('lit'); if (gb) gb.classList.remove('lit'); mBusy = false; }, 1700 * t + 20);
+  anim(mWrap, [{ transform: 'scale(1)' }, { transform: 'scale(4.2)' }], { duration: 1150, delay: 260, easing: 'cubic-bezier(.55,0,.85,.35)' });
+  anim(mWrap, [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 1000, easing: 'linear' });
+  // Weltbild: kommt im Bogen auf und bewegt sich weiter nach vorn, wird dabei langsamer (Ankommen)
+  anim(w, [{ opacity: 0, transform: 'scale(1)' }, { opacity: 1, transform: 'scale(1.07)', offset: 0.35 }, { opacity: 1, transform: 'scale(1.14)' }],
+    { duration: 1350, delay: 900, easing: 'cubic-bezier(.25,.6,.35,1)' });
+  if (id === 'safari') {
+    const s = 1.75, [tx, ty] = signShift(s);
+    anim(w, [{ transform: 'scale(1.14)' }, { transform: `translate(${tx}px, ${ty}px) scale(${s})` }], { duration: 1000, delay: 1750, easing: 'cubic-bezier(.45,0,.25,1)' });
+    setTimeout(() => engine.enter(id), 2150);
+    setTimeout(done, 3100);
+  } else {
+    setTimeout(() => engine.enter(id), 1750);
+    setTimeout(done, 2400);
+  }
 }
-function mobileReturn(id) {      // zurück: das Bild kommt aus dem Bogen wieder heraus
-  const [ax, ay] = MARCH[id] || [0.5, 0.5];
+function mobileShowWorld(id) {          // direkt in einer Welt gelandet (Link mit #safari usw.)
+  stopAnims(); mEl.classList.add('show');
+  anim(mWrap, [{ opacity: 0 }, { opacity: 0 }], { duration: 1 });
+  const w = worldImg(id); if (w) anim(w, [{ opacity: 1 }, { opacity: 1 }], { duration: 1 });
+}
+function mobileReturn(id) {              // zurück: die Welt tritt zurück, das Eingangsbild kommt aus dem Bogen heraus
+  const w = worldImg(id), [ax, ay] = MARCH[id] || [0.5, 0.5];
+  const from = w ? getComputedStyle(w).transform : 'none';
+  stopAnims(); mEl.classList.add('show');
+  if (prefersReduced) { anim(mWrap, [{ opacity: 0 }, { opacity: 1 }], { duration: 500 }); if (w) anim(w, [{ opacity: 1 }, { opacity: 0 }], { duration: 500 }); return; }
+  if (w) anim(w, [{ opacity: 1, transform: from === 'none' ? 'scale(1.14)' : from }, { opacity: 1, transform: 'scale(1)', offset: 0.55 }, { opacity: 0, transform: 'scale(.96)' }],
+    { duration: 1300, easing: 'cubic-bezier(.4,0,.2,1)' });
   mWrap.style.transformOrigin = `${ax * 100}% ${ay * 100}%`;
-  mEl.classList.add('instant', 'zoom', 'show', 'ret'); void mEl.offsetWidth;
-  mEl.classList.remove('instant'); requestAnimationFrame(() => mEl.classList.remove('zoom'));
-  setTimeout(() => mEl.classList.remove('ret'), 1400);
+  anim(mWrap, [{ opacity: 0, transform: 'scale(4.2)' }, { opacity: 0, transform: 'scale(4.2)', offset: 0.35 }, { opacity: 1, transform: 'scale(2.6)', offset: 0.6 }, { opacity: 1, transform: 'scale(1)' }],
+    { duration: 1900, easing: 'cubic-bezier(.3,.1,.2,1)' });
 }
 document.addEventListener('click', e => {
   const b = e.target.closest('[data-gate]'); if (!b) return;
