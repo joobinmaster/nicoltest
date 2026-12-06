@@ -97,7 +97,7 @@ body.dev #ref.show{display:block}
 @keyframes breathe{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.04);opacity:1}}
 
 /* ---------- Gemeinsame Bausteine ---------- */
-:where(.ui,.foot,.bar,#stillGates) button{min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;-webkit-backdrop-filter:none;backdrop-filter:none}
+:where(.ui,.foot,.bar,#stillGates,#gateBtns,#mEntry) button{min-height:0;padding:0;border:0;border-radius:0;background:none;color:inherit;-webkit-backdrop-filter:none;backdrop-filter:none}
 .ui{font-family:'Jost',system-ui,sans-serif;color:#3a2714;color-scheme:light}
 .ui *{scrollbar-width:thin;scrollbar-color:rgba(90,59,31,.35) transparent}
 .tbd{text-decoration:underline dashed rgba(190,95,30,.75);text-decoration-thickness:1px;text-underline-offset:3px;cursor:help}
@@ -233,6 +233,47 @@ body.flatmode #sf.on .flat{opacity:1;visibility:visible;pointer-events:auto;tran
 .board:hover,.board:focus-visible,.board.lit{color:#ff9b3f;mix-blend-mode:normal;opacity:1;text-shadow:0 0 10px rgba(255,150,60,.9),0 0 24px rgba(255,120,40,.6);outline:none}
 @media (min-width:701px){body.flatmode .flatWrap{left:clamp(16px,6vw,120px);transform:none}}
 
+/* ---------- Handy hochkant: Eingangsbild ---------- */
+#mEntry{position:fixed;inset:0;z-index:3;overflow:hidden;background:#1d1712;display:none;opacity:1;transition:opacity .55s ease .75s}
+body.portrait #mEntry.show{display:block}
+#mWrap{position:absolute;transform:scale(1);transition:transform 1.25s cubic-bezier(.55,0,.35,1)}
+#mWrap img{width:100%;height:100%;display:block}
+#mEntry.zoom{opacity:0}
+#mEntry.ret{transition:opacity .45s ease 0s}
+#mEntry.zoom #mWrap{transform:scale(3.6)}
+#mEntry.instant,#mEntry.instant #mWrap{transition:none!important}
+.mLotus{position:absolute;left:50%;top:44.9%;width:24%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+  background:radial-gradient(circle,rgba(255,214,150,.55),rgba(255,190,110,.18) 45%,rgba(255,180,90,0) 70%);animation:lotusBreath 9s ease-in-out infinite}
+@keyframes lotusBreath{0%,100%{opacity:.2;transform:translate(-50%,-50%) scale(.92)}50%{opacity:.95;transform:translate(-50%,-50%) scale(1.06)}}
+.mArch{position:absolute;padding:0;border:0;background:transparent;border-radius:999px 999px 6px 6px;cursor:pointer;transition:box-shadow .45s,background .45s;animation:archHint 2.4s ease-in-out 1.6s 2}
+.mArch.lit,.mArch:focus-visible{outline:none;background:rgba(255,226,170,.16);box-shadow:inset 0 0 0 2px rgba(255,226,170,.75),0 0 46px rgba(255,190,110,.85)}
+@keyframes archHint{0%,100%{box-shadow:none}50%{box-shadow:inset 0 0 0 2px rgba(255,226,170,.6),0 0 36px rgba(255,190,110,.7)}}
+body.portrait #stillGates{display:none!important}
+@media (prefers-reduced-motion:reduce){.mLotus{animation:none;opacity:.6}.mArch{animation:none}#mEntry,#mWrap{transition:none!important}}
+
+/* ---------- Torknöpfe: Handy hochkant ---------- */
+#gateBtns{position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;display:none;gap:10px;opacity:0;transition:opacity .6s}
+body.portrait.entrance:not(.away) #gateBtns{display:flex;opacity:1}
+#gateBtns{z-index:4}
+#gateBtns button{position:relative;flex:1;display:flex;align-items:center;justify-content:center;gap:12px;min-height:68px;padding:12px 14px;border-radius:18px;cursor:pointer;overflow:hidden;
+  /* dasselbe Glas wie die obere Leiste */
+  background:linear-gradient(180deg,rgba(255,252,246,.34),rgba(255,248,238,.16));
+  -webkit-backdrop-filter:blur(14px) saturate(1.35) brightness(1.12);backdrop-filter:blur(14px) saturate(1.35) brightness(1.12);
+  border:1px solid rgba(255,250,240,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 10px 30px rgba(45,28,12,.16);transition:box-shadow .45s,background .45s}
+#gateBtns button::after{content:'';position:absolute;left:18%;right:18%;bottom:9px;height:1px;background:linear-gradient(90deg,rgba(184,134,59,0),#b8863b 18%,#e6be76 50%,#b8863b 82%,rgba(184,134,59,0));transform:scaleX(0);transition:transform .55s cubic-bezier(.22,.7,.2,1)}
+#gateBtns button.lit::after,#gateBtns button:focus-visible::after{transform:scaleX(1)}
+#gateBtns button:focus-visible{outline:none}
+/* Bronzeschrift wie an den Torbögen am Rechner */
+#gateBtns .bz,#gateBtns i{font:700 13.5px/1.35 'Cinzel','Trajan Pro',Georgia,serif;letter-spacing:.09em;text-transform:uppercase;font-style:normal;
+  background:linear-gradient(180deg,#8d6538 0%,#5a3b1f 46%,#3a2411 54%,#6e4c2b 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,244,222,.75)) drop-shadow(0 -0.5px 0 rgba(40,24,10,.25));transition:filter .45s}
+#gateBtns i{font-size:17px;letter-spacing:0}
+#gateBtns .bz{text-align:center}
+#gateBtns button.lit{box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 0 34px rgba(255,190,110,.55),0 10px 30px rgba(45,28,12,.16)}
+#gateBtns button.lit .bz,#gateBtns button.lit i{background-image:linear-gradient(180deg,#fff4d6 0%,#f1cf8a 45%,#d7a14f 60%,#f6dca2 100%);
+  filter:drop-shadow(0 0 6px rgba(255,190,110,.9)) drop-shadow(0 1px 0 rgba(90,55,20,.35))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#gateBtns button{background:rgba(251,246,237,.85)}}
+
 /* ---------- Ohne 3D: Standbilder statt Kamerafahrt ---------- */
 #still{position:fixed;inset:0;z-index:0;display:none;background:#1d1712}
 #still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s}
@@ -287,6 +328,8 @@ body.nogl #gl,body.nogl #portals,body.nogl #devBtn,body.nogl #map,body.nogl #ref
 <section id="arrive" aria-live="polite"><small>Angekommen</small><h1 id="aTitle"></h1><p id="aText"></p><button id="backBtn">Zurück zum Eingang</button></section>
 <div id="still" aria-hidden="true"><img data-w="eingang" class="on" src="assets/referenz-eingangsraum.jpg" alt=""><img data-w="safari" src="assets/safari-welt.jpg" alt="" loading="lazy"><img data-w="yoga" src="assets/yoga-welt.jpg" alt="" loading="lazy"></div>
 <div id="stillGates"></div>
+<div id="mEntry" aria-label="Eingangsraum"><div id="mWrap"><img src="assets/eingang-handy.jpg" alt="Eingangsraum mit zwei Torbögen und einer Lotusblume an der Wand"><span class="mLotus" aria-hidden="true"></span><button class="mArch" data-gate="safari" style="left:16.7%;top:38.1%;width:22.1%;height:26.2%" aria-label="Yoga-Safari für Kinder betreten"></button><button class="mArch" data-gate="yoga" style="left:60.6%;top:37.7%;width:22.8%;height:26.9%" aria-label="Yoga für Erwachsene betreten"></button></div></div>
+<nav id="gateBtns" aria-label="Welten"><button data-gate="safari"><i aria-hidden="true">←</i><span class="bz">Yoga-Safari<br>für Kinder</span></button><button data-gate="yoga"><span class="bz">Yoga für<br>Erwachsene</span><i aria-hidden="true">→</i></button></nav>
 <section id="sf" class="world ui" aria-label="Yoga-Safari" aria-hidden="true">
   <div class="flat"><div class="flatWrap" id="flatWrap"><img src="assets/wegweiser-nah.jpg" alt="Wegweiser im Dschungel" loading="lazy"><button class="board" data-card="route" data-board="0" style="left:54.5%;top:17.7%;width:47%;height:10%;--r:-3.6deg"></button><button class="board" data-card="eltern" data-board="1" style="left:41.6%;top:31.2%;width:49%;height:12%;--r:2.0deg"></button><button class="board" data-card="nicol" data-board="2" style="left:54.2%;top:44.6%;width:48%;height:11%;--r:-1.8deg"></button><button class="board" data-card="anmelden" data-board="3" style="left:41.3%;top:58.4%;width:43%;height:11%;--r:-3.9deg"></button></div></div>
   <article class="notice paper" id="sfNotice"></article>
@@ -456,7 +499,9 @@ if (nogl) document.body.classList.add('nogl');
 if (/[?&]dev\b/.test(location.search)) document.body.classList.add('devbtn');
 
 let engine = null, world = null, cardKey = null, cardCtx = null, lastFocus = null, aboutFocus = null, pending = null;
-const isFlat = () => nogl || (innerWidth <= 700 && innerHeight > innerWidth);
+const isPortrait = () => innerWidth <= 700 && innerHeight > innerWidth;
+const isFlat = () => nogl || isPortrait();
+let lastWorld = null, mBusy = false;
 
 /* ---------- Welten: Aushänge rendern ---------- */
 function renderSafari() {
@@ -623,7 +668,7 @@ function goWorld(id) {
   if (!engine) return;
   const m = engine.mode();
   if (m === 'arrived' && engine.portal() === id) return;
-  if (m === 'idle') return engine.enter(id);
+  if (m === 'idle') return isPortrait() ? mobileGo(id) : engine.enter(id);
   pending = id; engine.back();
 }
 function goEntry(e) {
@@ -632,25 +677,29 @@ function goEntry(e) {
   if (engine && (engine.mode() === 'arrived' || engine.mode() === 'fly')) engine.back();
 }
 function arrived(id) {
-  world = id;
+  world = id; lastWorld = id;
+  if (!mBusy) mEl.classList.remove('show');
   $('sf').classList.toggle('on', id === 'safari'); $('yo').classList.toggle('on', id === 'yoga');
   $('sf').setAttribute('aria-hidden', id === 'safari' ? 'false' : 'true'); $('yo').setAttribute('aria-hidden', id === 'yoga' ? 'false' : 'true');
   document.body.classList.remove('entrance'); syncFlat(); syncEntry();
 }
 function left() {
   world = null; closeCard();
+  if (isPortrait()) mobileReturn(lastWorld);
   $('sf').classList.remove('on'); $('yo').classList.remove('on');
   syncEntry();
 }
 function idle() {
   document.body.classList.add('entrance'); syncEntry();
-  if (pending) { const id = pending; pending = null; setTimeout(() => engine && engine.enter(id), 120); }
+  mEl.classList.add('show');
+  if (pending) { const id = pending; pending = null; setTimeout(() => engine && (isPortrait() ? mobileGo(id) : engine.enter(id)), isPortrait() ? 700 : 120); }
 }
 function syncEntry() {
   const away = (engine && engine.mode() !== 'idle') || aboutOpen();
+  if (document.body.classList.contains('away') !== away) document.body.classList.toggle('away', away);
   if ($('navEntry').hidden === away) $('navEntry').hidden = !away;
 }
-function syncFlat() { document.body.classList.toggle('flatmode', isFlat()); }
+function syncFlat() { document.body.classList.toggle('flatmode', isFlat()); document.body.classList.toggle('portraitGL', isPortrait() && !nogl); document.body.classList.toggle('portrait', isPortrait()); placeMobile(); }
 
 /* ---------- Klicks in der ganzen Oberfläche ---------- */
 document.addEventListener('click', e => {
@@ -660,7 +709,39 @@ document.addEventListener('click', e => {
   const g = t.closest('[data-go]'); if (g) { e.preventDefault(); goWorld(g.dataset.go); return; }
   if (t.closest('[data-back]')) { e.preventDefault(); goEntry(); return; }
 });
-$('navHome').addEventListener('click', goEntry); $('navEntry').addEventListener('click', goEntry);
+$('navHome').addEventListener('click', goEntry);
+/* ---------- Handy hochkant: eigenes Eingangsbild statt Kamerafahrt ---------- */
+// Torbögen und Lotusblume im Bild (Anteile von 941 × 1672 Pixeln): Mitte x, Mitte y
+const MARCH = { safari: [0.277, 0.512], yoga: [0.721, 0.511] };
+const mEl = $('mEntry'), mWrap = $('mWrap');
+function placeMobile() {
+  const k = Math.max(innerWidth / 941, innerHeight / 1672), w = 941 * k, h = 1672 * k;
+  Object.assign(mWrap.style, { width: w + 'px', height: h + 'px', left: (innerWidth - w) / 2 + 'px', top: (innerHeight - h) / 2 + 'px' });
+}
+function mobileGo(id) {          // Bogen leuchtet auf, das Bild zoomt hindurch, dahinter wartet schon die Welt
+  if (mBusy || !engine || engine.mode() !== 'idle') return;
+  mBusy = true; closeMenu(); closeCard(); closeAbout();
+  const a = mEl.querySelector(`.mArch[data-gate="${id}"]`), gb = $('gateBtns').querySelector(`[data-gate="${id}"]`);
+  if (a) a.classList.add('lit'); if (gb) gb.classList.add('lit');      // Bogen und Knopf leuchten gemeinsam
+  const [ax, ay] = MARCH[id];
+  mWrap.style.transformOrigin = `${ax * 100}% ${ay * 100}%`;
+  const t = prefersReduced ? 0 : 1;
+  setTimeout(() => { mEl.classList.add('zoom'); }, 320 * t);
+  setTimeout(() => { engine.enter(id); }, 620 * t);
+  setTimeout(() => { mEl.classList.remove('show', 'zoom'); if (a) a.classList.remove('lit'); if (gb) gb.classList.remove('lit'); mBusy = false; }, 1700 * t + 20);
+}
+function mobileReturn(id) {      // zurück: das Bild kommt aus dem Bogen wieder heraus
+  const [ax, ay] = MARCH[id] || [0.5, 0.5];
+  mWrap.style.transformOrigin = `${ax * 100}% ${ay * 100}%`;
+  mEl.classList.add('instant', 'zoom', 'show', 'ret'); void mEl.offsetWidth;
+  mEl.classList.remove('instant'); requestAnimationFrame(() => mEl.classList.remove('zoom'));
+  setTimeout(() => mEl.classList.remove('ret'), 1400);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-gate]'); if (!b) return;
+  e.preventDefault();
+  if (isPortrait()) mobileGo(b.dataset.gate); else goWorld(b.dataset.gate);
+}); $('navEntry').addEventListener('click', goEntry);
 // Fährt man über einen Wegweiser-Link, glüht das passende Brett
 document.addEventListener('pointerover', e => { const b = e.target.closest && e.target.closest('[data-board]'); if (b && engine && engine.boardFocus) engine.boardFocus(+b.dataset.board); });
 document.addEventListener('pointerout', e => { const b = e.target.closest && e.target.closest('[data-board]'); if (b && engine && engine.boardFocus) engine.boardFocus(-1); });
@@ -702,11 +783,11 @@ function stillEngine() {
 }
 
 /* ---------- Start ---------- */
-renderSafari(); renderYoga(); renderAbout(); syncFlat();
+renderSafari(); renderYoga(); renderAbout(); syncFlat(); mEl.classList.add('show');
 { const h0 = location.hash.slice(1); if (['termine', 'kontakt', 'impressum', 'datenschutz'].includes(h0)) setTimeout(() => openCard(h0), 300); }
 document.body.classList.add('entrance');
 window.SITE = {
-  CONTENT, nogl, isFlat, openCard, closeCard, cardKey: () => cardKey, openAbout, closeAbout, aboutOpen, arrived, left, idle, escape, goWorld,
+  CONTENT, nogl, isFlat, isPortrait, openCard, closeCard, cardKey: () => cardKey, openAbout, closeAbout, aboutOpen, arrived, left, idle, escape, goWorld,
   setEngine(api) { engine = api; syncEntry(); },
   frame() { syncEntry(); }
 };
@@ -833,6 +914,33 @@ function placeRoom(rec) {
   rec.mesh.renderOrder = Math.round(-d * 100);
   rec.mesh.visible = L.visible && !rec.empty; rec.mesh.material.opacity = L.opacity;
 }
+// Hochkant auf dem Handy: einmaliger Rundblick zu beiden Toren, und Knöpfe, die die Kamera erst zum Tor wenden
+let tour = null;
+function gateLook(id) {        // Blickwert (−1 bis 1), bei dem das Tor möglichst mittig steht
+  const P = cfg.portals.find(q => q.id === id), m = panMax() * eff.pan; if (!P || m < 1e-6) return 0;
+  wallRec.mesh.updateMatrixWorld(); vS.set(P.u - 0.5, 0, 0).applyMatrix4(wallRec.mesh.matrixWorld);
+  return Math.max(-1, Math.min(1, vS.x / m));
+}
+function startTour() {
+  if (reduced || state.mode !== 'idle' || tour) return;
+  const a = gateLook('safari'), b = gateLook('yoga');
+  tour = { t0: performance.now(), keys: [[0, look.target, null], [1.8, a, 'safari'], [3.6, a, 'safari'], [5.8, b, 'yoga'], [7.6, b, 'yoga'], [9.4, 0, null]] };
+}
+function endTour() { tour = null; if (state.mode === 'idle') state.flash = null; }
+function stepTour() {
+  if (!tour || state.mode !== 'idle') return;
+  const t = (performance.now() - tour.t0) / 1000, K = tour.keys;
+  if (t >= K[K.length - 1][0]) { look.target = 0; endTour(); return; }
+  let i = 0; while (i < K.length - 2 && t > K[i + 1][0]) i++;
+  const [t0, v0] = K[i], [t1, v1, f1] = K[i + 1], q = Math.min(1, (t - t0) / (t1 - t0)), e = q * q * (3 - 2 * q);
+  look.target = v0 + (v1 - v0) * e;
+  state.flash = q < 0.5 ? K[i][2] : f1;          // das Tor leuchtet, sobald die Kamera hinschaut
+}
+function aimEnter(id) {        // erst zum Tor schauen, das Tor leuchtet auf, dann hindurch
+  if (state.mode !== 'idle') return;
+  tour = null; look.target = gateLook(id); state.flash = id;
+  setTimeout(() => { if (state.mode === 'idle') enter(id); }, reduced ? 0 : 1150);
+}
 function panMax() { const w = wallRec.mesh; return Math.max(0, w.scale.x / 2 - (-w.position.z) * tanHalf() * cam.aspect); }
 // Automatische Sicherung: Umschauen begrenzen und Wandüberstand erhöhen, bis in diesem Fenster nirgends ein Bildrand sichtbar wird
 const eff = { os: 1.06, pan: 0.85 };
@@ -948,12 +1056,14 @@ function enter(id) {
   if (!worlds.has(id) || state.mode === 'fly' || state.mode === 'arrived' || state.mode === 'back') return;
   if (state.mode === 'idle') { state.p = 0; state.S.copy(cam.position); }
   state.portal = id; dev.portal = id; state.flash = id; hoverOff();
+  if (SITE.isPortrait()) { state.p = 1; return arrived(); }      // Handy hochkant: das Eingangsbild zoomt durch den Bogen, die Welt steht schon bereit
   if (reduced) return jump(1);
   state.mode = 'fly';
 }
 function back() {
   if (!state.portal || state.mode === 'idle') return;
   $('arrive').classList.remove('on'); SITE.left();
+  if (SITE.isPortrait()) { state.p = 0; return toIdle(); }
   if (reduced) return jump(0);
   state.mode = 'back';
 }
@@ -1027,6 +1137,7 @@ function portalAt(x, y) {
 let hoverDom = null, focusId = null;
 function hoverOff() { hover = null; canvas.style.cursor = ''; }
 canvas.addEventListener('pointerdown', e => {
+  if (tour) endTour();
   if (e.pointerType === 'mouse') return;
   look.drag = true; look.lastX = e.clientX; look.moved = 0;
 });
@@ -1421,7 +1532,8 @@ let signIntro = 0;
 SITE.setEngine({
   enter: id => enter(id), back: () => back(), mode: () => state.mode, portal: () => state.portal,
   signRight: () => { let r = 0; if (sign.img) for (const B of BOARDS) for (const [x] of boardScreen(B)) r = Math.max(r, x); return r; },
-  boardFocus: i => { sign.focus = i; }
+  boardFocus: i => { sign.focus = i; },
+  aim: id => aimEnter(id)
 });
 
 /* ---------- Bilder laden und austauschen ---------- */
@@ -1712,7 +1824,7 @@ function tick(now) {
   if (state.portal) {
     yaw = poseAt(state.p, state.portal, state.S, tmp, sh);
     if (state.portal === 'safari') { const q = Math.min(1, Math.max(0, (state.p - 0.7) / 0.3)); sh.x -= sfPan * 2 * tanHalf() * cam.aspect / innerWidth * q * q * (3 - 2 * q); }
-  } else { look.value += (look.target - look.value) * 0.05; tmp.set(look.value * panMax() * eff.pan, 0, 0); sh.set(0, 0); }
+  } else { stepTour(); look.value += (look.target - look.value) * 0.05; tmp.set(look.value * panMax() * eff.pan, 0, 0); sh.set(0, 0); }
   mouse.sx += (mouse.x - mouse.sx) * 0.05; mouse.sy += (mouse.y - mouse.sy) * 0.05;
   wIdle += ((state.mode === 'idle' || state.mode === 'arrived' ? 1 : 0) - wIdle) * 0.06;
   const ax = state.mode === 'arrived' ? mouse.sx * c.idle : 0;
