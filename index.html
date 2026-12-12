@@ -351,12 +351,6 @@ body.nogl #gl,body.nogl #portals,body.nogl #devBtn,body.nogl #map,body.nogl #ref
 <aside class="card glass ui" id="card" role="dialog" aria-labelledby="cardTitle" aria-hidden="true"><header><h2 id="cardTitle"></h2><button class="x" id="cardX" aria-label="Schließen">×</button></header><div class="cardBody" id="cardBody"></div></aside>
 <div id="about" class="about ui" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true"><div class="aboutBox glass"><button class="x" id="aboutX" aria-label="Schließen">×</button><figure><img src="assets/nicol-portrait.jpg" alt="Nicol Gawol im Yogaraum" loading="lazy"></figure><div class="aboutText" id="aboutText"></div></div></div>
 <nav class="foot" aria-label="Rechtliches"><button data-card="impressum">Impressum</button><button data-card="datenschutz">Datenschutz</button></nav>
-<!-- Formulare für Netlify: werden beim Hochladen erkannt und bleiben unsichtbar -->
-<form name="safari-anmeldung" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="kind"><input name="alter"><input name="name"><input name="email"><input name="telefon"><textarea name="hinweise"></textarea><input name="bedingungen"><input name="datenschutz"><input name="bot-field"></form>
-<form name="yoga-anfrage" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="anliegen"><input name="name"><input name="email"><input name="telefon"><input name="kurs"><textarea name="nachricht"></textarea><input name="datenschutz"><input name="bot-field"></form>
-<form name="kontakt" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="name"><input name="email"><textarea name="nachricht"></textarea><input name="datenschutz"><input name="bot-field"></form>
-
-
 <canvas id="map" class="show" width="560" height="340"></canvas>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="box"><strong id="dlgTitle"></strong><p id="dlgText" style="margin:6px 0 10px;color:var(--dim)"></p><textarea id="dlgArea" spellcheck="false" aria-label="Konfiguration"></textarea><div class="row"><button id="dlgCancel">Schließen</button><button id="dlgOk">Übernehmen</button></div></div></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -378,7 +372,8 @@ const CONTENT = {
     impressumAdresse: 'Grünstraße 7, 58095 Hagen',
     instagram: '',                    // z. B. '@nicol.yoga', leer = wird nicht angezeigt
     instagramUrl: '',
-    formulareAktiv: true              // auf true stellen, sobald die Seite bei Netlify liegt
+    formulareAktiv: true,             // true: Formulare senden wirklich (Forminit); false: nur Vorschau
+    formularZiel: 'https://forminit.com/f/px24sb3233f'
   },
 
   ueber: {
@@ -506,14 +501,14 @@ const CONTENT = {
     <p>Ich verarbeite personenbezogene Daten nur, soweit es für den Betrieb dieser Website, für deine Anfrage oder für die Durchführung eines Kurses nötig ist.</p>
 
     <h3>2. Hosting und Server-Protokolle</h3>
-    <p>Diese Website wird bei Netlify gehostet (Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, USA). Beim Aufruf der Seite verarbeitet Netlify technisch notwendige Daten: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, die Website, von der du kommst, sowie Angaben zu Browser und Betriebssystem. Diese Daten dienen der sicheren und stabilen Auslieferung der Seite und werden nicht mit anderen Daten zusammengeführt.</p>
-    <p>Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Mit Netlify besteht ein Vertrag zur Auftragsverarbeitung. Netlify ist unter dem EU-US Data Privacy Framework zertifiziert; die Übermittlung in die USA stützt sich auf den Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO) und ergänzend auf Standardvertragsklauseln.</p>
+    <p>Diese Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seite verarbeitet GitHub technisch notwendige Daten: deine IP-Adresse, Datum und Uhrzeit, die aufgerufene Seite, die Website, von der du kommst, sowie Angaben zu Browser und Betriebssystem. Diese Daten dienen der sicheren und stabilen Auslieferung der Seite und werden nicht mit anderen Daten zusammengeführt.</p>
+    <p>Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Für Übermittlungen in die USA stützt sich GitHub auf das EU-US Data Privacy Framework (Angemessenheitsbeschluss nach Art. 45 DSGVO) und ergänzend auf Standardvertragsklauseln der EU-Kommission. Näheres findest du in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">docs.github.com</a>.</p>
 
     <h3>3. Anmeldung, Anfrage und Kontaktformular</h3>
     <p>Wenn du dein Kind zur Yoga-Safari anmeldest, einen Kurs buchst, eine Probestunde anfragst oder mir eine Nachricht schreibst, verarbeite ich die Angaben aus dem Formular: deinen Namen, deine E-Mail-Adresse, freiwillig deine Telefonnummer und deine Nachricht, bei der Safari zusätzlich Vorname und Alter deines Kindes.</p>
     <p>Ich nutze diese Daten, um deine Anmeldung oder Anfrage zu bearbeiten, dir zu antworten, den Kurs durchzuführen und die Rechnung zu stellen. Rechtsgrundlage ist die Durchführung des Vertrags oder vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO), bei allgemeinen Nachrichten mein berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO).</p>
     <p>Im Feld „Was sollte Nicol über dein Kind wissen?“ kannst du freiwillig Hinweise geben, zum Beispiel zu Allergien oder Besonderheiten. Gesundheitsbezogene Angaben verarbeite ich nur mit deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du mit dem Absenden des Formulars erteilst. Du kannst sie jederzeit mit Wirkung für die Zukunft per E-Mail widerrufen.</p>
-    <p>Die Formulare werden technisch über Netlify übermittelt; die Angaben werden dort gespeichert und mir per E-Mail zugestellt. Ich lösche Anfragen, die zu keinem Kurs führen, spätestens sechs Monate nach der letzten Nachricht. Daten zu gebuchten Kursen lösche ich nach dem Ende des Kurses, soweit keine gesetzlichen Aufbewahrungspflichten bestehen; Rechnungen und steuerlich relevante Unterlagen bewahre ich nach den gesetzlichen Fristen auf.</p>
+    <p>Die Formulare werden technisch über den Dienst Forminit übermittelt (Forminit, 86-90 Paul Street, London EC2A 4NE, Vereinigtes Königreich). Forminit speichert die Angaben auf Servern in der EU (Irland) und stellt sie mir per E-Mail zu. Mit Forminit besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Für das Vereinigte Königreich gilt ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Ich lösche Anfragen, die zu keinem Kurs führen, spätestens sechs Monate nach der letzten Nachricht. Daten zu gebuchten Kursen lösche ich nach dem Ende des Kurses, soweit keine gesetzlichen Aufbewahrungspflichten bestehen; Rechnungen und steuerlich relevante Unterlagen bewahre ich nach den gesetzlichen Fristen auf.</p>
 
     <h3>4. Kontakt per E-Mail oder Telefon</h3>
     <p>Wenn du mich per E-Mail oder Telefon kontaktierst, verarbeite ich deine Angaben, um dein Anliegen zu beantworten (Art. 6 Abs. 1 lit. b oder lit. f DSGVO). Für die Bearbeitung zählen dieselben Löschfristen wie bei den Formularen.</p>
@@ -688,17 +683,25 @@ addEventListener('resize', () => { if (cardKey) setTimeout(placeCard, 160); sync
 scrim.addEventListener('click', closeCard);
 $('cardX').addEventListener('click', closeCard);
 
-/* ---------- Formulare: Netlify-fertig, bis zur Freischaltung nur Vorschau ---------- */
+/* ---------- Formulare: Versand über Forminit, ohne Freischaltung nur Vorschau ---------- */
+const FORM_LABEL = { 'safari-anmeldung': 'Safari-Anmeldung', 'yoga-anfrage': 'Yoga-Anfrage', 'kontakt': 'Kontakt' };
 document.addEventListener('submit', async e => {
   const f = e.target.closest('form[data-form]'); if (!f) return;
   e.preventDefault();
   if (!f.checkValidity()) { f.reportValidity(); return; }
-  const name = f.dataset.form, data = new URLSearchParams(new FormData(f)); data.set('form-name', name);
+  const name = f.dataset.form, src = new FormData(f), fd = new FormData();
+  fd.append('fi-sender-email', String(src.get('email') || '').trim());
+  fd.append('fi-text-formular', FORM_LABEL[name] || name);
+  for (const k of ['name', 'telefon', 'kind', 'alter', 'kurs', 'anliegen', 'nachricht', 'hinweise']) if (src.has(k)) fd.append('fi-text-' + k, String(src.get(k)).trim());
+  for (const k of ['bedingungen', 'datenschutz']) if (f.elements[k]) fd.append('fi-text-' + k, src.has(k) ? 'ja' : 'nein');
+  const trap = String(src.get('bot-field') || ''); fd.append('_gotcha', trap);
   const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Wird gesendet …';
-  let ok = false;
-  if (S.formulareAktiv) {
-    try { const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: data.toString() }); ok = r.ok; } catch (err) { ok = false; }
+  let ok = false, busy = false;
+  if (trap) ok = true;                    // Spam-Falle ausgefüllt: so tun, als sei alles gut, nichts senden
+  else if (S.formulareAktiv) {
+    try { const r = await fetch(S.formularZiel, { method: 'POST', body: fd, headers: { Accept: 'application/json' } }); ok = r.ok; busy = r.status === 429; } catch (err) { ok = false; }
   }
+  if (busy) { btn.textContent = 'Bitte kurz warten …'; setTimeout(() => { btn.disabled = false; btn.textContent = 'Noch einmal senden'; }, 6000); return; }      // Forminit: höchstens eine Einsendung alle 5 Sekunden
   const who = name === 'safari-anmeldung' ? `Danke, die Safari wartet auf ${esc(f.elements.kind.value.trim())}!` : 'Danke für deine Nachricht!';
   f.outerHTML = S.formulareAktiv && !ok
     ? `<div class="thanks"><h3 style="margin-top:0">Das hat leider nicht geklappt.</h3><p>Bitte schreib direkt an <a href="mailto:${S.email}">${S.email}</a> oder versuche es später noch einmal.</p></div>`
