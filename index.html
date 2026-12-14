@@ -85,7 +85,7 @@ body.dev #ref.show{display:block}
 #dlg textarea{width:100%;height:52vh;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;background:#16130f;color:var(--ink);border:1px solid #3a342d;border-radius:8px;padding:10px}
 #dlg .row{justify-content:flex-end;margin-top:12px}
 #fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3;transition:opacity .3s}
-.lil-gui.root{top:80px!important;right:12px!important;max-height:calc(100vh - 92px);overflow-y:auto}
+.lil-gui.root{top:80px!important;right:12px!important;max-height:calc(100vh - 92px);max-height:calc(100dvh - 92px);overflow-y:auto}
 @media(max-width:600px){#map{width:200px;height:122px}.menu{gap:14px}.menu a{font-size:13px}.brand img{height:40px}.brand span{display:none}.lil-gui.root{left:12px!important;width:auto!important}}
 
 /* ---------- Schriften: liegen auf dem eigenen Server, nichts wird von Google geladen ---------- */
@@ -99,6 +99,7 @@ body.dev #ref.show{display:block}
 #msg{position:fixed;inset:0;z-index:9;display:grid;place-items:center;align-content:center;gap:14px;background:#1d1712;color:#efe3cf;font:400 14px/1.4 'Jost',sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:opacity .9s,visibility 0s .9s;pointer-events:none}
 #msg::before{content:'';width:84px;height:77px;background:url(assets/logo.png) center/contain no-repeat;animation:breathe 4.5s ease-in-out infinite}
 #msg.done{opacity:0;visibility:hidden}
+.plannote{font-size:15px;line-height:1.5;margin:14px 0 16px}
 #msg .ph{position:absolute;inset:-8%;z-index:-1;background:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAbADADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDnNIlSLX4jMMMZFUYP3c8k56YA5p1raXFxHemRmYTSYJ/vAdDRoWlG41vasDSwpKOWBwwJHXPOK63Zcu8lklgsyttfeEBO4j1z+lebezsdaTtdnlt5ps1tdNAm8+wHNaFv4cla6bzd3lAAqOmSRXW3UkdhewC+sne6ckAIg/D2rdt7a1/tBXeFZlYY8veByR0zT9rJtRKVGFnI4DUtGaHTwY92VPJP1ya1dacf2PpCowZRaqMj/eaukvoLUxGO1hRFGfMTOduAMY54GSe3Nc34nZIbOxVYmwiAEg4A5akpyejKcIp8yNnw48ccEttcXSW0IQlDKTnduB+pHHSrMdzCbnegiv2SPaqhyMds4PWsS6iWK2VkLAsMn5jVvSI1jnBUYLLyc8mqpw52OcuVDLsQ3LKktlcAr2ExAHOeMCtPTri68zZbWhf5cAHJ49Mkisy/lcXLqDgZq14fkf8AteL5j0NV7JcyQvaPlbNC4s7RLOS5ksktbhiUcpKTkE5rlvGapHb28VsH+eNXO6UkZO4cD/P611OvMxWRSzFd/QniuO8XgKlnjP8AqR392q5QSbRCldJn/9k=) center/cover;filter:blur(22px) brightness(.62) saturate(1.05)}
 @media (max-width:700px) and (orientation:portrait){#msg .ph{background-image:url(data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAAwABsDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDG022ls7MB8ojJueVuFKngAfjWvBp0e1ALYYz1YjJHH+NZV0lxPqNr5VzKrtbMeuVCAYUAfXNc0tpqBupLVZmL88gnnAJI/GvHdPm62PRVSUNkdlqGgJeZjjIYFgvyPuTdwcZ7HFUdUs00/U57OPKpA2wD0xWYNOv9J0xLtLiRH+VhGhIG4n29q179X+1sbly8zBWdm5JJANCjy9bjjJyfvLUn0BRfWiyXDi1eOLyYXK5yc5x+J/AZFathY27pLc7cykEM+3Gcd8Uy30yJNJ02Fo5LkBRkxH7xOerelRSFbXXYVhe4jt9rfuN4OWz1ZgMGomtLo0p3jKzLep6JcJE8V1LD5MuAoXqhI+UfXODWPqyb9SlKAlcKAT3woFdFffarW6SI2cvksoaSVQwVT13EEewHU1y+qanbHUZed/CjIIx90VUk07Di1o5HU2VrM+mQ2oZre8Vnb5+ijA4J5xWX5+ppK0TySMF4JjkC/lWZHJNfTgR/u/8Apq0jHp3Gef0q5LfeVM4ik3bgAWZRk1qoXV2Q52ehrKmoWcX72bbHJFzHvL7h6c8D8K4LWb6CXVrhxaKoLdE6dB7V3Os3SvZWzAA7l5ORjP0riNckZtZuD5ePmHA+grSUEtDLmctT/9k=)}}
 #msg .t{opacity:.55;font-size:12px}
@@ -134,7 +135,7 @@ body.dev #ref.show{display:block}
 .world.on{opacity:1;visibility:visible;transition:opacity .9s}
 .world.on .notice{pointer-events:auto;transition:opacity .4s}
 #sf.carded .notice{opacity:0;pointer-events:none}
-.notice{position:absolute;z-index:1;top:calc(50% + 34px);transform:translateY(-50%);width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 190px);overflow:auto;border-radius:10px;padding:20px 24px 16px}
+.notice{position:absolute;z-index:1;top:calc(50% + 34px);transform:translateY(-50%);width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);overflow:auto;border-radius:10px;padding:20px 24px 16px}
 #sf .notice{right:clamp(16px,4vw,64px)}
 #yo .notice{left:clamp(16px,4vw,64px);border-radius:20px;padding:26px 28px 20px}
 .sfLogo{width:100%;height:auto;display:block;margin:-4px 0 8px}
@@ -166,12 +167,12 @@ body.flatmode .sfHint{display:none}
 /* ---------- Glaskarte (für alle Inhalte) ---------- */
 #scrim{position:fixed;inset:0;z-index:4;background:rgba(25,16,8,.22);opacity:0;visibility:hidden;transition:opacity .4s,visibility 0s .4s}
 #scrim.on{opacity:1;visibility:visible;transition:opacity .4s}
-.card{position:fixed;z-index:4;top:calc(50% + 34px);left:var(--cl,50%);width:var(--cw,560px);max-height:calc(100vh - 116px);display:flex;flex-direction:column;border-radius:20px;
+.card{position:fixed;z-index:4;top:calc(50% + 34px);left:var(--cl,50%);width:var(--cw,560px);max-height:calc(100vh - 116px);max-height:calc(100dvh - 116px);display:flex;flex-direction:column;border-radius:20px;
   opacity:0;transform:translateY(calc(-50% + 16px)) scale(.985);visibility:hidden;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1),visibility 0s .6s}
 .card.open{opacity:1;transform:translateY(-50%);visibility:visible;transition:opacity .45s,transform .6s cubic-bezier(.2,.7,.2,1)}
 .card header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:18px 22px 6px 28px}
 .card h2{font:600 32px/1.1 'Cormorant Garamond',Georgia,serif;margin:0;color:#2f2114}
-.cardBody{overflow:auto;padding:4px 28px 34px;font:400 16px/1.6 'Jost',sans-serif}
+.cardBody{overflow:auto;min-height:0;overscroll-behavior:contain;padding:4px 28px calc(34px + env(safe-area-inset-bottom));font:400 16px/1.6 'Jost',sans-serif}
 .cardBody h3{font:600 22px/1.2 'Cormorant Garamond',Georgia,serif;margin:22px 0 6px;color:#2f2114}
 .cardBody p{margin:0 0 10px}
 .cardBody a{color:#2f6b2a}
@@ -319,8 +320,8 @@ body.nogl #gl,body.nogl #portals,body.nogl #devBtn,body.nogl #map,body.nogl #ref
   #sf .notice .back{margin-top:2px;padding:6px}
   #yo .notice{max-height:62vh}
   #yo h2{font-size:34px}
-  .card{left:12px!important;width:calc(100vw - 24px)!important;top:62px;max-height:calc(100vh - 74px);transform:translateY(16px)}.card.open{transform:none}
-  .card header{padding:14px 12px 4px 18px}.cardBody{padding:4px 18px 30px}.card h2{font-size:28px}
+  .card{left:12px!important;width:calc(100vw - 24px)!important;top:62px;max-height:calc(100vh - 74px);max-height:calc(100dvh - 74px);transform:translateY(16px)}.card.open{transform:none}
+  .card header{padding:14px 12px 4px 18px}.cardBody{padding:4px 18px calc(40px + env(safe-area-inset-bottom))}.card h2{font-size:28px}
   .route{grid-template-columns:1fr}
   .form .row2{grid-template-columns:1fr}
   .aboutBox{grid-template-columns:1fr}.aboutBox figure{min-height:0;height:44vh}.aboutBox figure img{border-radius:20px 20px 0 0}.aboutText{padding:24px 22px 28px}.aboutText h2{font-size:40px}
@@ -464,21 +465,20 @@ const CONTENT = {
     kicker: 'Yoga für Erwachsene',
     titel: 'Yoga mit Nicol',
     lead: 'Bewegung, Entspannung und ein bewusster Moment für dich selbst.',
-    hinweis: 'Beispielangebot: Nicol legt ihre Kurse noch fest.',
+    hinweis: 'Diese Stunden befinden sich gerade in Planung. Sobald die Termine stehen, findest du sie hier. Ich freue mich schon darauf, dich auf der Matte zu begrüßen.',
     ort: 'Bahnhofstraße 30, 58095 Hagen',
     kurse: [
       { id: 'vinyasa', name: 'Vinyasa Yoga', kurz: 'fließend und kraftvoll',
         text: 'Atem und Bewegung werden eins. In fließenden Abfolgen baust du Kraft und Beweglichkeit auf und kommst dabei ganz im Moment an.',
-        fuer: 'Für alle, die sich gern bewegen und ein wenig ins Schwitzen kommen möchten.',
-        zeit: '[[Dienstag, 19:00 Uhr]]', dauer: '[[75 Minuten]]', preis: '[[15 € Einzelstunde, 130 € Zehnerkarte]]' },
-      { id: 'yin', name: 'Yin Yoga', kurz: 'still und tief',
-        text: 'Du bleibst mehrere Minuten in ruhigen Haltungen, meist im Sitzen oder Liegen. Das löst tiefe Spannungen und schenkt dem Geist Ruhe.',
-        fuer: 'Für alle, die zur Ruhe kommen und loslassen möchten.',
-        zeit: '[[Donnerstag, 19:30 Uhr]]', dauer: '[[75 Minuten]]', preis: '[[15 € Einzelstunde, 130 € Zehnerkarte]]' }
+        fuer: 'Ob du gerade erst mit Yoga beginnst oder schon länger praktizierst: Diese Stunde ist für unterschiedliche Erfahrungslevel geeignet.',
+        zeit: 'folgt bald', dauer: '75 Minuten', preis: '15 € Einzelstunde, 130 € Zehnerkarte' },
+      { id: 'yin', name: 'Yin & Restorative Yoga', kurz: 'still, sanft und tief',
+        text: 'Yin & Restorative Yoga verbindet zwei ruhige Yogastile am Boden. Im Yin Yoga ermöglichen sanfte, länger gehaltene Positionen tiefere Dehnung, während dein Körper im Restorative Yoga durch Polster, Decken und weitere Hilfsmittel vollständig getragen wird.',
+        fuer: 'Eine Stunde, die Raum für tiefe Ruhe und Erholung schafft, unabhängig davon, ob du gerade erst mit Yoga beginnst oder schon länger praktizierst.',
+        zeit: 'folgt bald', dauer: '75 Minuten', preis: '15 € Einzelstunde, 130 € Zehnerkarte', knopf: 'Yin & Restorative vormerken' }
     ],
-    probestunde: '[[Deine erste Stunde ist ein Kennenlernen: Komm vorbei und probiere aus, was zu dir passt.]]',
-    buchenText: 'Melde dich für einen Kurs an. Nicol meldet sich per E-Mail bei dir, bestätigt deinen Platz und klärt alles Weitere, auch die Bezahlung.',
-    mitbringen: 'Bequeme Kleidung und etwas zu trinken. [[Matten und Hilfsmittel sind vor Ort.]]'
+    buchenText: 'Trage dich unverbindlich ein. Sobald die Termine feststehen, melde ich mich per E-Mail bei dir.',
+    mitbringen: 'Bequeme Kleidung und etwas zu trinken. Matten und Hilfsmittel sind vor Ort.'
   },
 
   kontakt: {
@@ -504,7 +504,7 @@ const CONTENT = {
     <p>Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Für Übermittlungen in die USA stützt sich GitHub auf das EU-US Data Privacy Framework (Angemessenheitsbeschluss nach Art. 45 DSGVO) und ergänzend auf Standardvertragsklauseln der EU-Kommission. Näheres findest du in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">docs.github.com</a>.</p>
 
     <h3>3. Anmeldung, Anfrage und Kontaktformular</h3>
-    <p>Wenn du dein Kind zur Yoga-Safari anmeldest, einen Kurs buchst, eine Probestunde anfragst oder mir eine Nachricht schreibst, verarbeite ich die Angaben aus dem Formular: deinen Namen, deine E-Mail-Adresse und deine Nachricht, bei Anfragen freiwillig deine Telefonnummer. Bei der Anmeldung zur Yoga-Safari sind zusätzlich Vorname und Alter deines Kindes sowie deine Telefonnummer nötig, damit ich dich bei Rückfragen und während des Kurses erreichen kann.</p>
+    <p>Wenn du dein Kind zur Yoga-Safari anmeldest, dich für einen Kurs vormerkst oder mir eine Nachricht schreibst, verarbeite ich die Angaben aus dem Formular: deinen Namen, deine E-Mail-Adresse und deine Nachricht, bei Anfragen freiwillig deine Telefonnummer. Bei der Anmeldung zur Yoga-Safari sind zusätzlich Vorname und Alter deines Kindes sowie deine Telefonnummer nötig, damit ich dich bei Rückfragen und während des Kurses erreichen kann.</p>
     <p>Ich nutze diese Daten, um deine Anmeldung oder Anfrage zu bearbeiten, dir zu antworten, den Kurs durchzuführen und die Rechnung zu stellen. Rechtsgrundlage ist die Durchführung des Vertrags oder vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO), bei allgemeinen Nachrichten mein berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO).</p>
     <p>Im Feld „Was sollte Nicol über dein Kind wissen?“ kannst du freiwillig Hinweise geben, zum Beispiel zu Allergien oder Besonderheiten. Gesundheitsbezogene Angaben verarbeite ich nur mit deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du mit dem Absenden des Formulars erteilst. Du kannst sie jederzeit mit Wirkung für die Zukunft per E-Mail widerrufen.</p>
     <p>Die Formulare werden technisch über den Dienst Forminit übermittelt (Forminit, 86-90 Paul Street, London EC2A 4NE, Vereinigtes Königreich). Forminit speichert die Angaben auf Servern in der EU (Irland) und stellt sie mir per E-Mail zu. Mit Forminit besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Für das Vereinigte Königreich gilt ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Ich lösche Anfragen, die zu keinem Kurs führen, spätestens sechs Monate nach der letzten Nachricht. Daten zu gebuchten Kursen lösche ich nach dem Ende des Kurses, soweit keine gesetzlichen Aufbewahrungspflichten bestehen; Rechnungen und steuerlich relevante Unterlagen bewahre ich nach den gesetzlichen Fristen auf.</p>
@@ -569,10 +569,9 @@ function renderYoga() {
     <p class="kicker">${YO.kicker}</p>
     <h2>${YO.titel}</h2>
     <p class="lead">${md(YO.lead)}</p>
-    <p class="draft">${YO.hinweis}</p>
     <ul class="courses">${YO.kurse.map(k => `<li><button data-card="kurs-${k.id}"><span><b>${k.name}</b><small>${md(k.kurz)}</small></span><i aria-hidden="true">→</i></button></li>`).join('')}</ul>
-    <button class="cta calm" data-card="yoga-buchen">Kurs buchen</button>
-    <div class="row-links"><button class="lnk" data-card="yoga-anfrage">Probestunde anfragen</button></div>
+    <p class="plannote">${md(YO.hinweis)}</p>
+    <button class="cta calm" data-card="yoga-buchen">Kurs vormerken</button>
     <div class="row-links"><button class="lnk" data-card="termine">Termine &amp; Preise</button><button class="lnk" data-back>Zurück zum Eingang</button></div>`;
 }
 
@@ -604,16 +603,15 @@ const CARDS = {
       <label>Was sollte Nicol über dein Kind wissen?<textarea name="hinweise" placeholder="optional, zum Beispiel Allergien oder Besonderheiten"></textarea></label>
       <label class="check"><input type="checkbox" name="bedingungen" required><span>Ich melde mein Kind verbindlich für alle 8 Termine an und habe die <button type="button" class="lnk" data-card="bedingungen" style="padding:0;font-size:inherit">Teilnahmebedingungen</button> gelesen.</span></label>`,
       'Anmeldung absenden', `<p class="note">${md(SF.anmeldungWeiter)}</p>`) },
-  'yoga-anfrage': { title: 'Probestunde anfragen', html: o => yogaForm('Probestunde', o) },
-  'yoga-buchen': { title: 'Kurs buchen', html: o => yogaForm('Kurs buchen', o) },
+  'yoga-buchen': { title: 'Unverbindlich vormerken', html: o => yogaForm('Unverbindlich vormerken', o) },
   bedingungen: { title: 'Teilnahmebedingungen', html: () => `<p>Für die Yoga-Safari gilt:</p><ul>${SF.bedingungen.map(b => `<li>${md(b)}</li>`).join('')}</ul>
     <p style="margin-top:16px"><button class="lnk" data-card="anmelden">Zurück zur Anmeldung</button></p>` },
   termine: { title: 'Termine & Preise', html: () => `<h3 style="margin-top:6px">Yoga-Safari für Kinder</h3>
     <div class="plan"><div><b>Start am ${md(F('Start'))}</b><span>${md(F('Kurstag'))}</span><span>${md(F('Alter'))} · ${md(F('Umfang'))} · ${md(F('Gruppe'))}</span><span>${SF.preis} ${md(SF.preisText)}, ${md(SF.preisDanach)}</span></div></div>
     <p><button class="cta" data-card="anmelden">Safari-Platz sichern</button></p>
-    <h3>Yoga für Erwachsene</h3><p class="draft">${YO.hinweis}</p>
+    <h3>Yoga für Erwachsene</h3><p>${md(YO.hinweis)}</p>
     <div class="plan">${YO.kurse.map(k => `<div><b>${k.name}</b><span>${md(k.zeit)} · ${md(k.dauer)}</span><span>${md(k.preis)}</span></div>`).join('')}</div>
-    <p><button class="cta calm" data-card="yoga-buchen">Kurs buchen</button></p><p style="text-align:center"><button class="lnk" data-card="yoga-anfrage">Probestunde anfragen</button></p>
+    <p><button class="cta calm" data-card="yoga-buchen">Kurs vormerken</button></p>
     <p style="font-size:14px;color:#7a5a2e">Ort für alle Kurse: ${S.adresse}</p>` },
   kontakt: { title: 'Kontakt', html: () => `<p>${md(CONTENT.kontakt.intro)}</p>
     <ul class="contact"><li><span>Name</span>${S.inhaberin}</li><li><span>Adresse</span>${S.adresse}</li><li><span>E-Mail</span><a href="mailto:${S.email}">${S.email}</a></li>${S.telefonImKontakt ? `<li><span>Telefon</span><a href="tel:${S.telefon.replace(/\s/g, '')}">${S.telefon}</a></li>` : ''}${S.instagram ? `<li><span>Instagram</span>${S.instagramUrl ? `<a href="${S.instagramUrl}" target="_blank" rel="noopener">${S.instagram}</a>` : S.instagram}</li>` : ''}</ul>` +
@@ -625,23 +623,20 @@ const CARDS = {
   impressum: { title: 'Impressum', html: () => `<div class="legal">${md(CONTENT.impressum)}</div>` },
   datenschutz: { title: 'Datenschutz', html: () => `<div class="legal">${md(CONTENT.datenschutz)}</div>` }
 };
-for (const k of YO.kurse) CARDS['kurs-' + k.id] = { title: k.name, html: () => `<p class="draft">${YO.hinweis}</p>
-  <p style="font:500 21px/1.45 'Cormorant Garamond',Georgia,serif">${md(k.text)}</p><p>${md(k.fuer)}</p>
+for (const k of YO.kurse) CARDS['kurs-' + k.id] = { title: k.name, html: () => `<p style="font:500 21px/1.45 'Cormorant Garamond',Georgia,serif">${md(k.text)}</p><p>${md(k.fuer)}</p>
   ${facts([['Wann', k.zeit], ['Dauer', k.dauer], ['Preis', k.preis], ['Ort', YO.ort]])}
   <h3>Was du mitbringst</h3><p>${md(YO.mitbringen)}</p>
-  <p style="margin-top:18px"><button class="cta calm" data-card="yoga-buchen" data-kurs="${k.name}">${k.name} buchen</button></p>
-  <p style="text-align:center;margin:4px 0 0"><button class="lnk" data-card="yoga-anfrage" data-kurs="${k.name}">Probestunde anfragen</button></p>` };
+  <p style="margin-top:18px"><button class="cta calm" data-card="yoga-buchen" data-kurs="${k.name}">${k.knopf || k.name + ' vormerken'}</button></p>` };
 
-function yogaForm(anliegen, o = {}) {      // ein Formular für Buchung und Probestunde, Kurs und Anliegen vorausgewählt
+function yogaForm(anliegen, o = {}) {      // Vormerkung oder Frage, Kurs vorausgewählt
   const sel = (v, w) => v === w ? ' selected' : '';
-  return `<p>${md(anliegen === 'Probestunde' ? YO.probestunde : YO.buchenText)}</p>` + formHtml('yoga-anfrage', `
-      <div class="row2"><label>Worum geht es?<select name="anliegen" required><option${sel(anliegen, 'Kurs buchen')}>Kurs buchen</option><option${sel(anliegen, 'Probestunde')}>Probestunde</option></select></label>
+  return `<p>${md(YO.buchenText)}</p>` + formHtml('yoga-anfrage', `
+      <div class="row2"><label>Worum geht es?<select name="anliegen" required><option${sel(anliegen, 'Unverbindlich vormerken')}>Unverbindlich vormerken</option><option${sel(anliegen, 'Frage zu den Kursen')}>Frage zu den Kursen</option></select></label>
       <label>Kurs<select name="kurs" required><option value="">bitte wählen</option>${YO.kurse.map(k => `<option${sel(o.kurs, k.name)}>${k.name}</option>`).join('')}<option>Ich weiß es noch nicht</option></select></label></div>
       <label>Dein Name<input name="name" required autocomplete="name"></label>
       <div class="row2"><label>E-Mail<input name="email" type="email" required autocomplete="email" pattern="[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}" title="Bitte eine vollständige E-Mail-Adresse eingeben, zum Beispiel name@gmx.de"></label>
       <label>Telefon<input name="telefon" type="tel" autocomplete="tel" placeholder="optional"></label></div>
-      <label>Nachricht<textarea name="nachricht" placeholder="optional"></textarea></label>`, anliegen === 'Probestunde' ? 'Anfrage senden' : 'Buchung anfragen',
-      `<p class="note">${md(YO.buchenText)}</p>`);
+      <label>Nachricht<textarea name="nachricht" placeholder="optional"></textarea></label>`, 'Vormerkung absenden');
 }
 const cardEl = $('card'), scrim = $('scrim');
 const SAFARI_KEYS = ['route', 'eltern', 'nicol', 'anmelden'];
@@ -735,10 +730,12 @@ document.addEventListener('submit', async e => {
   }
   if (busy) { btn.textContent = 'Bitte kurz warten …'; setTimeout(() => { btn.disabled = false; btn.textContent = 'Noch einmal senden'; }, 6000); return; }      // Forminit: höchstens eine Einsendung alle 5 Sekunden
   const mailTo = String(src.get('email') || '').trim();
-  const who = name === 'safari-anmeldung' ? `Danke, die Safari wartet auf ${esc(f.elements.kind.value.trim())}!` : 'Danke für deine Nachricht!';
+  const vorm = name === 'yoga-anfrage' && src.get('anliegen') === 'Unverbindlich vormerken';
+  const who = name === 'safari-anmeldung' ? `Danke, die Safari wartet auf ${esc(f.elements.kind.value.trim())}!` : vorm ? 'Danke, du bist vorgemerkt!' : 'Danke für deine Nachricht!';
+  const when = vorm ? 'Nicol meldet sich bei dir, sobald die Termine feststehen' : 'Nicol meldet sich in den nächsten Tagen bei dir';
   f.outerHTML = S.formulareAktiv && !ok
     ? `<div class="thanks"><h3 style="margin-top:0">Das hat leider nicht geklappt.</h3><p>Bitte schreib direkt an <a href="mailto:${S.email}">${S.email}</a> oder versuche es später noch einmal.</p></div>`
-    : `<div class="thanks"><h3 style="margin-top:0">${who}</h3><p>Nicol meldet sich in den nächsten Tagen bei dir${mailTo ? `, und zwar an <b>${esc(mailTo)}</b>. Stimmt die Adresse nicht? Dann schreib kurz an <a href="mailto:${S.email}">${S.email}</a>` : ''}.</p>${S.formulareAktiv ? '' : '<p class="draft" style="margin:0">Vorschau: Der Versand ist noch nicht freigeschaltet, es wurde nichts übertragen.</p>'}</div>`;
+    : `<div class="thanks"><h3 style="margin-top:0">${who}</h3><p>${when}${mailTo ? `, und zwar an <b>${esc(mailTo)}</b>. Stimmt die Adresse nicht? Dann schreib kurz an <a href="mailto:${S.email}">${S.email}</a>` : ''}.</p>${S.formulareAktiv ? '' : '<p class="draft" style="margin:0">Vorschau: Der Versand ist noch nicht freigeschaltet, es wurde nichts übertragen.</p>'}</div>`;
 });
 
 /* ---------- Über mich ---------- */
