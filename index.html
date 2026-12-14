@@ -137,7 +137,7 @@ body.dev #ref.show{display:block}
 #sf.carded .notice{opacity:0;pointer-events:none}
 .notice{position:absolute;z-index:1;top:calc(50% + 34px);transform:translateY(-50%);width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);overflow:auto;border-radius:10px;padding:20px 24px 16px}
 #sf .notice{right:clamp(16px,4vw,64px)}
-#yo .notice{left:clamp(16px,4vw,64px);border-radius:20px;padding:26px 28px 20px}
+#yo .notice{left:clamp(16px,4vw,64px);border-radius:20px;padding:26px 28px 20px;max-height:calc(100% - 100px)}
 .sfLogo{width:100%;height:auto;display:block;margin:-4px 0 8px}
 .price{margin:2px 0 14px;font-size:14px;line-height:1.35}
 .price strong{font:600 32px/1 'Cormorant Garamond',Georgia,serif;color:#2f6b2a;margin-right:6px;vertical-align:-3px}
@@ -313,12 +313,13 @@ body.nogl #gl,body.nogl #portals,body.nogl #devBtn,body.nogl #map,body.nogl #ref
   .menu.open{display:flex}
   .menu a{font-size:16px;padding:12px 0}
   .notice{top:auto!important;bottom:12px;transform:none;left:12px!important;right:12px!important;width:auto;max-height:55vh;padding:16px 18px 12px}
+  #yo .notice{max-height:calc(100% - 80px);bottom:calc(12px + env(safe-area-inset-bottom));padding:18px 20px 12px}#yo .notice .plannote{font-size:14px;margin:10px 0 12px}
   #sf .notice .facts,#sf .notice .lead,#sf .notice .kicker{display:none}
   #sf .notice .sfLogo{width:56%;margin:0 auto 2px}
   #sf .notice .price{text-align:center;margin-bottom:10px}#sf .notice .price strong{font-size:28px}
   body.flatmode #sf .navlist{display:none}
   #sf .notice .back{margin-top:2px;padding:6px}
-  #yo .notice{max-height:62vh}
+  #yo .notice{max-height:calc(100% - 80px)}
   #yo h2{font-size:34px}
   .card{left:12px!important;width:calc(100vw - 24px)!important;top:62px;max-height:calc(100vh - 74px);max-height:calc(100dvh - 74px);transform:translateY(16px)}.card.open{transform:none}
   .card header{padding:14px 12px 4px 18px}.cardBody{padding:4px 18px calc(40px + env(safe-area-inset-bottom))}.card h2{font-size:28px}
@@ -546,6 +547,21 @@ if (nogl) document.body.classList.add('nogl');
 if (/[?&]dev\b/.test(location.search)) document.body.classList.add('devbtn');
 
 let engine = null, world = null, cardKey = null, cardCtx = null, lastFocus = null, aboutFocus = null, pending = null;
+/* Zurück-Taste von Handy und Browser: jede geöffnete Ebene (Welt, Karte, Über mich) bekommt einen Verlaufseintrag.
+   Zurück schließt immer nur die oberste Ebene. Einträge, deren Ebene schon per X geschlossen wurde, werden übersprungen. */
+const navUndo = []; let navBusy = false, cardOpts = {};
+function navPush(step) { if (navBusy) return; navUndo.push(step); try { history.pushState({ nav: navUndo.length }, '', location.href); } catch (e) {} }
+function navApply(k) {
+  if (k.t === 'card') { if (!cardKey) return false; k.prev ? openCard(k.prev, k.opts) : closeCard(); return true; }
+  if (k.t === 'about') { if (!aboutOpen()) return false; closeAbout(); if (k.prev) openCard(k.prev, k.opts); return true; }
+  if (k.t === 'world') { if (!world || !engine || engine.mode() !== 'arrived') return false; goEntry(); return true; }
+  return false;
+}
+addEventListener('popstate', () => {
+  const k = navUndo.pop(); if (!k) return;
+  navBusy = true; let done = false; try { done = navApply(k); } finally { navBusy = false; }
+  if (!done && navUndo.length) history.back();          // Ebene war schon zu: gleich einen Schritt weiter
+});
 const isPortrait = () => innerWidth <= 700 && innerHeight > innerWidth;
 const isFlat = () => nogl || isPortrait();
 let lastWorld = null, mBusy = false;
@@ -655,6 +671,7 @@ function placeCard() {
 }
 function openCard(key, opts = {}) {
   const C = CARDS[key]; if (!C) return;
+  navPush(cardKey ? { t: 'card', prev: cardKey, opts: cardOpts } : { t: 'card' }); cardOpts = opts;
   if (!cardKey) lastFocus = document.activeElement;
   cardKey = key; $('cardTitle').textContent = C.title; $('cardBody').innerHTML = C.html(opts); $('cardBody').scrollTop = 0;
   placeCard(); cardEl.classList.add('open'); cardEl.setAttribute('aria-hidden', 'false');
@@ -749,6 +766,7 @@ function renderAbout() {
 const aboutOpen = () => aboutEl.classList.contains('open');
 function openAbout() {
   if (aboutOpen()) return;
+  navPush({ t: 'about', prev: cardKey, opts: cardOpts });
   closeCard(); aboutFocus = document.activeElement; aboutEl.classList.add('open'); aboutEl.setAttribute('aria-hidden', 'false');
   setTimeout(() => $('aboutX').focus({ preventScroll: true }), 60);
 }
@@ -775,6 +793,7 @@ function goEntry(e) {
   if (engine && (engine.mode() === 'arrived' || engine.mode() === 'fly')) engine.back();
 }
 function arrived(id) {
+  if (world !== id) navPush({ t: 'world' });
   world = id; lastWorld = id;
   if (isPortrait() && !mBusy) mobileShowWorld(id);
   $('sf').classList.toggle('on', id === 'safari'); $('yo').classList.toggle('on', id === 'yoga');
