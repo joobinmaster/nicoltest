@@ -469,7 +469,7 @@ const CONTENT = {
     ],
     anmeldungWeiter: 'So geht es weiter: Nicol meldet sich per E-Mail bei dir, bestätigt den Platz und schickt dir die Zahlungsinformationen. Mit der Zahlung ist der Platz fest.',
     zweiteGruppe: {
-      tag: 'Mittwoch', zeit: '16:30 bis 17:30 Uhr', stichtag: '31. Januar 2027', mindestens: '5',
+      tag: 'Mittwoch', zeit: '16:30 bis 17:30 Uhr', start: 'Mittwoch, 17. Februar 2027', stichtag: '31. Januar 2027', mindestens: '5',
       link: 'Montags klappt es nicht? Für die Mittwochsgruppe anmelden',
       text: 'Montags passt es nicht? Dann melde dein Kind jetzt für die Mittwochsgruppe an. Sobald genug Anmeldungen zusammenkommen, bestätige ich den zweiten Termin und ihr bekommt alle Bescheid.',
       verbindlich: 'Wichtig: Auch diese Anmeldung ist verbindlich. Kommt die Mittwochsgruppe bis zum {stichtag} zustande (ab {mindestens} Kindern), ist dein Kind fest dabei und erst dann wird die Kursgebühr fällig. Kommt sie nicht zustande, endet die Anmeldung und es entstehen keine Kosten.'
@@ -633,8 +633,8 @@ const CARDS = {
     <p style="margin-top:18px"><button class="lnk" data-about>Mehr über Nicol</button></p>` },
   anmelden: { title: 'Safari-Platz sichern', html: (o = {}) => `<p>Noch ${md(SF.plaetzeFrei)} von ${SF.plaetzeGesamt} Plätzen frei. ${md(SF.preisText)}: ${SF.preis}, ${md(SF.preisDanach)}.</p><p class="vat">${S.preisHinweis}</p>` +
     formHtml('safari-anmeldung', `
-      <label>Gruppe<select name="gruppe" required data-gruppe-wahl><option${o.gruppe === 'mittwoch' ? '' : ' selected'} value="Montag">${md(F('Kurstag'))}, Start am ${md(F('Start'))}</option><option${o.gruppe === 'mittwoch' ? ' selected' : ''} value="Mittwoch (weitere Gruppe)">${Z.tag}s, ${Z.zeit.replace(/\[\[|\]\]/g, '')} (weitere Gruppe)</option></select></label>
-      <div class="zgInfo"${o.gruppe === 'mittwoch' ? '' : ' hidden'}><p>${md(Z.text)}</p><p><b>${md(zgVerbindlich())}</b></p></div>
+      <label>Gruppe<select name="gruppe" required data-gruppe-wahl><option${o.gruppe === 'mittwoch' ? '' : ' selected'} value="Montag">${md(F('Kurstag'))}, Start am ${md(F('Start'))}</option><option${o.gruppe === 'mittwoch' ? ' selected' : ''} value="Mittwoch (weitere Gruppe)">${Z.tag}s, ${Z.zeit}, Start am ${Z.start} (weitere Gruppe)</option></select></label>
+      <div class="zgInfo"${o.gruppe === 'mittwoch' ? '' : ' hidden'}><p>${md(Z.text)}</p><p>Mittwochs, ${Z.zeit}, Start am ${Z.start}, sofern die Gruppe zustande kommt.</p><p><b>${md(zgVerbindlich())}</b></p></div>
       <div class="row2"><label>Vorname deines Kindes<input name="kind" required autocomplete="off"></label>
       <label>Alter<select name="alter" required><option value="">bitte wählen</option>${[6, 7, 8, 9, 10].map(a => `<option>${a}</option>`).join('')}</select></label></div>
       <label>Dein Name<input name="name" required autocomplete="name"></label>
