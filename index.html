@@ -136,7 +136,9 @@ body.dev #ref.show{display:block}
 .world.on .notice{pointer-events:auto;transition:opacity .4s}
 #sf.carded .notice{opacity:0;pointer-events:none}
 .notice{position:absolute;z-index:1;top:calc(50% + 34px);transform:translateY(-50%);width:min(370px,calc(100vw - 32px));max-height:calc(100vh - 190px);max-height:calc(100dvh - 190px);overflow:auto;border-radius:10px;padding:20px 24px 16px}
-#sf .notice{right:clamp(16px,4vw,64px)}
+#sf .notice{right:clamp(16px,4vw,64px);max-height:calc(100% - 90px)}
+@media (min-width:701px) and (max-height:860px){#sf .sfLogo{width:72%;margin:-4px auto 4px}#sf .notice .facts li{padding-top:3px;padding-bottom:3px}#sf .sfHint{margin-top:8px;font-size:17px}#sf .navlist{margin-top:6px}#sf .sfAlt{margin-top:4px}}
+@media (min-width:701px) and (max-height:760px){#sf .notice .lead{display:none}#sf .sfHint{display:none}}
 #yo .notice{left:clamp(16px,4vw,64px);border-radius:20px;padding:26px 28px 20px;max-height:calc(100% - 100px)}
 .sfLogo{width:100%;height:auto;display:block;margin:-4px 0 8px}
 .price{margin:2px 0 14px;font-size:14px;line-height:1.35}
@@ -234,6 +236,11 @@ body.flatmode .sfHint{display:none}
 .foot{position:fixed;left:12px;bottom:10px;z-index:5;display:flex;gap:2px;font:400 12px/1 'Jost',sans-serif;border-radius:999px;padding:2px 6px;background:rgba(255,250,242,.38);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .foot button{font:inherit;color:#3a2714;background:none;border:0;padding:7px 8px;cursor:pointer;letter-spacing:.04em}
 .foot button:hover,.foot button:focus-visible{text-decoration:underline;outline:none}
+.foot .wdr{font-weight:600;color:#7a3f12}.menu .wdr{font-weight:600;color:#7a3f12!important}
+.sfAlt{display:block;margin:8px auto 0;font-size:14px;text-align:center}
+.zgInfo{background:rgba(47,107,42,.08);border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.5}.zgInfo p{margin:4px 0}
+.legal .small,.legal p.small{font-size:13px;color:#7a5a2e}
+.vat{display:block;font-size:12px;color:#7a6a58;margin:4px 0 0;letter-spacing:.01em}
 
 /* ---------- Menü auf dem Handy ---------- */
 .menuBtn{display:none;font:400 14px/1 'Jost',sans-serif;letter-spacing:.08em;color:var(--navInk);background:none;border:1px solid rgba(47,33,20,.25);border-radius:999px;padding:10px 16px;cursor:pointer}
@@ -338,7 +345,7 @@ body.nogl #gl,body.nogl #portals,body.nogl #devBtn,body.nogl #map,body.nogl #ref
 <img id="ref" alt="" src="assets/referenz-eingangsraum.jpg">
 <div id="msg"><i class="ph"></i><span class="t">Einen Moment</span></div>
 <div id="fade"></div>
-<header class="bar"><a class="brand" href="#" id="navHome" aria-label="nicol. Yoga, zum Eingang"><img src="assets/logo.png" alt=""><span>nicol.</span></a><button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button><nav class="menu" id="menu" aria-label="Hauptnavigation"><a href="#" id="navEntry" class="entry" hidden>Eingang</a><a href="#ueber-mich" data-about>Über mich</a><a href="#termine" data-card="termine">Termine &amp; Preise</a><a href="#kontakt" data-card="kontakt">Kontakt</a><a href="#impressum" class="mOnly" data-card="impressum">Impressum</a><a href="#datenschutz" class="mOnly" data-card="datenschutz">Datenschutz</a></nav></header>
+<header class="bar"><a class="brand" href="#" id="navHome" aria-label="nicol. Yoga, zum Eingang"><img src="assets/logo.png" alt=""><span>nicol.</span></a><button class="menuBtn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menü</button><nav class="menu" id="menu" aria-label="Hauptnavigation"><a href="#" id="navEntry" class="entry" hidden>Eingang</a><a href="#ueber-mich" data-about>Über mich</a><a href="#termine" data-card="termine">Termine &amp; Preise</a><a href="#kontakt" data-card="kontakt">Kontakt</a><a href="#impressum" class="mOnly" data-card="impressum">Impressum</a><a href="#datenschutz" class="mOnly" data-card="datenschutz">Datenschutz</a><a href="#agb" class="mOnly" data-card="agb">AGB</a><a href="#widerruf" class="mOnly" data-card="widerruf">Widerrufsbelehrung</a><a href="#widerrufen" class="mOnly wdr" data-card="widerrufen">Vertrag widerrufen</a></nav></header>
 <nav id="portals" aria-label="Welten"></nav>
 <button id="devBtn" aria-pressed="false">Entwicklung (D)</button>
 <div id="toast" role="status"></div>
@@ -355,7 +362,7 @@ body.nogl #gl,body.nogl #portals,body.nogl #devBtn,body.nogl #map,body.nogl #ref
 <div id="scrim"></div>
 <aside class="card glass ui" id="card" role="dialog" aria-labelledby="cardTitle" aria-hidden="true"><header><h2 id="cardTitle"></h2><button class="x" id="cardX" aria-label="Schließen">×</button></header><div class="cardBody" id="cardBody"></div></aside>
 <div id="about" class="about ui" role="dialog" aria-modal="true" aria-labelledby="aboutTitle" aria-hidden="true"><div class="aboutBox glass"><button class="x" id="aboutX" aria-label="Schließen">×</button><figure><img src="assets/nicol-portrait.jpg" alt="Nicol Gawol im Yogaraum" loading="lazy"></figure><div class="aboutText" id="aboutText"></div></div></div>
-<nav class="foot" aria-label="Rechtliches"><button data-card="impressum">Impressum</button><button data-card="datenschutz">Datenschutz</button></nav>
+<nav class="foot" aria-label="Rechtliches"><button data-card="impressum">Impressum</button><button data-card="datenschutz">Datenschutz</button><button data-card="agb">AGB</button><button data-card="widerruf">Widerrufsbelehrung</button><button data-card="widerrufen" class="wdr">Vertrag widerrufen</button></nav>
 <canvas id="map" class="show" width="560" height="340"></canvas>
 <div id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle"><div class="box"><strong id="dlgTitle"></strong><p id="dlgText" style="margin:6px 0 10px;color:var(--dim)"></p><textarea id="dlgArea" spellcheck="false" aria-label="Konfiguration"></textarea><div class="row"><button id="dlgCancel">Schließen</button><button id="dlgOk">Übernehmen</button></div></div></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -377,7 +384,8 @@ const CONTENT = {
     impressumAdresse: 'Grünstraße 7, 58095 Hagen',
     instagram: '',                    // z. B. '@nicol.yoga', leer = wird nicht angezeigt
     instagramUrl: '',
-    formulareAktiv: true,             // true: Formulare senden wirklich (Forminit); false: nur Vorschau
+    preisHinweis: 'Endpreise, keine Umsatzsteuer gemäß § 19 UStG',
+    formulareAktiv: true,            // true: Formulare senden wirklich (Forminit); false: nur Vorschau
     formularZiel: 'https://forminit.com/f/px24sb3233f'
   },
 
@@ -416,7 +424,7 @@ const CONTENT = {
     plaetzeFrei: '10',               // bei jeder Anmeldung von Hand anpassen
     plaetzeGesamt: '10',
     wegweiser: ['Die Route', 'Für Eltern', 'Nicol', 'Anmelden'],      // Schrift auf den vier Brettern, von oben nach unten
-    routeEntwurf: 'Entwurf: Die Texte zu den Stationen stimmen wir mit Nicol ab.',
+    routeEntwurf: '',
     routeIntro: 'Acht Wochen, acht Stationen. In jeder Stunde begegnet dein Kind einem Tier, lernt seine Haltung kennen und nimmt eine kleine Stärke mit nach Hause.',
     stationen: [
       ['01', 'Ankommen', '01-tor', 'Durch das Dschungeltor treten wir ein. Wir kommen an, spüren den Boden und unseren Atem.'],
@@ -459,7 +467,13 @@ const CONTENT = {
       'Sollte dein Kind einmal nicht teilnehmen können, gib bitte kurz Bescheid. Da der Platz für den gesamten Kurszeitraum fest reserviert ist, können einzelne Stunden nicht nachgeholt oder erstattet werden. Bei längerer Krankheit finden wir nach persönlicher Absprache eine individuelle Lösung.',
       'Stunden, die wegen der Ferien oder durch Nicol ausfallen, werden am Ende des Kurses nachgeholt, sodass alle 8 Stunden stattfinden.'
     ],
-    anmeldungWeiter: 'So geht es weiter: Nicol meldet sich per E-Mail bei dir, bestätigt den Platz und schickt die Rechnung. Mit der Zahlung ist der Platz fest.'
+    anmeldungWeiter: 'So geht es weiter: Nicol meldet sich per E-Mail bei dir, bestätigt den Platz und schickt dir die Zahlungsinformationen. Mit der Zahlung ist der Platz fest.',
+    zweiteGruppe: {
+      tag: 'Mittwoch', zeit: '16 bis 17 Uhr', stichtag: '31. Januar 2027', mindestens: '5',
+      link: 'Montags klappt es nicht? Für die Mittwochsgruppe anmelden',
+      text: 'Montags passt es nicht? Dann melde dein Kind jetzt für die Mittwochsgruppe an. Sobald genug Anmeldungen zusammenkommen, bestätige ich den zweiten Termin und ihr bekommt alle Bescheid.',
+      verbindlich: 'Wichtig: Auch diese Anmeldung ist verbindlich. Kommt die Mittwochsgruppe bis zum {stichtag} zustande (ab {mindestens} Kindern), ist dein Kind fest dabei und erst dann wird die Kursgebühr fällig. Kommt sie nicht zustande, endet die Anmeldung und es entstehen keine Kosten.'
+    }
   },
 
   yoga: {
@@ -486,6 +500,8 @@ const CONTENT = {
     intro: 'Schreib mir, ruf an oder komm vorbei. Ich freue mich, von dir zu hören.'
   },
 
+  agb: "<p class=\"small\">Nicol Gawol – Yoga, Grünstraße 7, 58095 Hagen · E-Mail: info@nicol.yoga</p><p class=\"small\">Stand: Dezember 2026</p><h3>§ 1 Geltungsbereich</h3><p>(1) Diese Bedingungen gelten für die Yoga-Safari für Kinder und für die Yogakurse für Erwachsene von Nicol Gawol (nachfolgend „Kursleitung“). Für Kurse für Erwachsene gelten sie, sobald diese buchbar sind. Eine unverbindliche Vormerkung für einen Kurs begründet keinen Vertrag.</p><p>(2) Die Kurse finden, sofern in der Ausschreibung nicht anders angegeben, in der Bahnhofstraße 30, 58095 Hagen statt.</p><p>(3) Abweichende Bedingungen der Teilnehmenden gelten nicht, auch wenn die Kursleitung ihnen nicht ausdrücklich widerspricht.</p><h3>§ 2 Anmeldung und Vertragsschluss</h3><p>(1) Die Anmeldung erfolgt über das Anmeldeformular auf der Website, per E-Mail oder schriftlich vor Ort. Mit dem Absenden der Anmeldung geben die Teilnehmenden bzw. die Erziehungsberechtigten ein verbindliches Angebot ab.</p><p>(2) Der Vertrag kommt zustande, sobald die Kursleitung die Anmeldung per E-Mail bestätigt. Die Teilnehmerzahl ist begrenzt.</p><p>(3) Bei Kinderkursen melden die Eltern bzw. Erziehungsberechtigten ihr Kind an. Sie sind Vertragspartner und zahlen die Kursgebühr.</p><p>(4) Für die Yoga-Safari kann neben dem regulären Kurstermin eine weitere Gruppe an einem anderen Wochentag angeboten werden. Die Anmeldung für eine solche weitere Gruppe ist ebenfalls verbindlich, steht aber unter der Bedingung, dass die Gruppe zustande kommt. Die Kursleitung teilt bis zu dem bei der Anmeldung genannten Stichtag mit, ob die Gruppe stattfindet. Erst dann wird die Kursgebühr fällig. Kommt die Gruppe nicht zustande, endet die Anmeldung, ohne dass Kosten entstehen. Ein Anspruch auf einen Platz in einer anderen Gruppe besteht in diesem Fall nicht.</p><h3>§ 3 Kursgebühr und Zahlung</h3><p>(1) Die Kursgebühr ergibt sich aus der jeweiligen Kursausschreibung. Alle angegebenen Preise sind Endpreise; gemäß § 19 UStG wird keine Umsatzsteuer erhoben und ausgewiesen. Bei Frühbucherpreisen gilt der Preis für Anmeldungen bis zum angegebenen Stichtag.</p><p>(2) Die Kursgebühr ist innerhalb von 7 Tagen nach Erhalt der Anmeldebestätigung bzw. Rechnung zu zahlen, per Überweisung auf das darin genannte Konto oder über einen darin genannten Zahlungslink.</p><p>(3) Der Kursplatz ist erst mit Zahlungseingang fest reserviert. Geht die Zahlung trotz Zahlungserinnerung mit angemessener Fristsetzung nicht ein, kann die Kursleitung vom Vertrag zurücktreten und den Platz anderweitig vergeben.</p><h3>§ 4 Rücktritt und Stornierung durch Teilnehmende</h3><p>(1) Eine Stornierung der Anmeldung ist bis 14 Tage vor Kursbeginn kostenfrei möglich. Sie muss per E-Mail erfolgen. Entscheidend ist, wann die E-Mail bei der Kursleitung ankommt.</p><p>(2) Bei Stornierung später als 14 Tage vor Kursbeginn, bei Abbruch des Kurses sowie bei Nichterscheinen ist die volle Kursgebühr zu zahlen. Kann der Platz an eine Person von der Warteliste vergeben werden, entfällt die Kursgebühr. Den Teilnehmenden bleibt der Nachweis gestattet, dass der Kursleitung kein oder ein wesentlich geringerer Schaden entstanden ist.</p><p>(3) Die Teilnehmenden können jederzeit eine Ersatzperson benennen, die an ihrer Stelle am Kurs teilnimmt. In diesem Fall entfallen die Kosten nach Absatz 2, sofern die Ersatzperson die Teilnahmevoraussetzungen erfüllt (z. B. Altersgruppe bei Kinderkursen) und mit der Kursleitung abgestimmt ist.</p><p>(4) Das gesetzliche Recht zur Kündigung aus wichtigem Grund bleibt unberührt.</p><h3>§ 5 Versäumte Stunden</h3><p>(1) Nimmt eine teilnehmende Person an einzelnen Kursstunden nicht teil, zum Beispiel wegen Krankheit oder Verhinderung, besteht kein Anspruch auf Rückerstattung der anteiligen Kursgebühr.</p><p>(2) Nach vorheriger Absprache und je nach Verfügbarkeit freier Plätze können versäumte Stunden in einem Parallelkurs oder einer vergleichbaren Stunde nachgeholt werden. Ein Anspruch darauf besteht nicht.</p><h3>§ 6 Absage, Änderung und Mindestteilnehmerzahl</h3><p>(1) Für jeden Kurs gilt eine Mindestteilnehmerzahl von 5 Personen. Wird sie nicht erreicht, kann die Kursleitung den Kurs bis 7 Tage vor Kursbeginn absagen. Bereits gezahlte Gebühren werden in diesem Fall in voller Höhe erstattet.</p><p>(2) Die Kursleitung kann einzelne Kursstunden aus wichtigem Grund, etwa wegen Krankheit der Kursleitung, höherer Gewalt oder Nichtverfügbarkeit der Räume, absagen oder verlegen. Die Teilnehmenden bzw. Erziehungsberechtigten werden so früh wie möglich informiert.</p><p>(3) Ausgefallene Stunden werden nach Möglichkeit an einem Ersatztermin nachgeholt, durch eine Vertretung durchgeführt oder an das Kursende angehängt. Kann kein Ersatz angeboten werden, wird die Kursgebühr anteilig für die ausgefallenen Stunden erstattet.</p><p>(4) Weitergehende Ansprüche der Teilnehmenden, etwa auf Ersatz von Fahrtkosten, bestehen vorbehaltlich § 10 nicht.</p><h3>§ 7 Widerrufsrecht</h3><p>(1) Verbraucherinnen und Verbrauchern steht ein gesetzliches Widerrufsrecht zu. Die Einzelheiten ergeben sich aus der Widerrufsbelehrung, die auf der Website abrufbar ist und mit der Anmeldebestätigung übermittelt wird.</p><p>(2) Verlangen die Teilnehmenden bzw. die Erziehungsberechtigten ausdrücklich, dass der Kurs vor Ablauf der Widerrufsfrist beginnt, ist im Fall eines Widerrufs ein angemessener Betrag für die bis dahin erbrachten Kursstunden zu zahlen. Das Recht zur Stornierung nach § 4 bleibt unberührt.</p><h3>§ 8 Gesundheit und Eigenverantwortung</h3><p>(1) Die Teilnahme an den Yogastunden erfolgt auf eigene Verantwortung. Yoga ersetzt keine ärztliche oder therapeutische Behandlung.</p><p>(2) Die Teilnahme setzt voraus, dass aus gesundheitlicher Sicht nichts gegen Yoga spricht. Bestehende Einschränkungen, Verletzungen, Schwangerschaft oder besondere Bedürfnisse teilen die Teilnehmenden (bei Kindern die Erziehungsberechtigten) der Kursleitung vor Beginn der Stunde vertraulich mit. Im Zweifel ist vorab ärztlicher Rat einzuholen.</p><p>(3) Die Teilnehmenden sollen die Übungen im Rahmen ihrer eigenen Grenzen ausführen und bei Schmerzen oder Unwohlsein die Übung abbrechen und die Kursleitung informieren.</p><p>(4) Die Angaben zur Gesundheit werden nur zum Zweck der sicheren Kursdurchführung verwendet und vertraulich behandelt.</p><h3>§ 9 Besondere Regeln für Kinderkurse</h3><p>(1) Die Kursleitung beaufsichtigt die Kinder nur während der Kurszeit und in den Kursräumen. Die Aufsichtspflicht beginnt mit der persönlichen Übergabe zu Kursbeginn und endet mit der Übergabe an eine abholberechtigte Person zum Kursende. Vor und nach der Kurszeit sowie auf dem Weg von und zum Kurs bleiben die Erziehungsberechtigten verantwortlich.</p><p>(2) Die Erziehungsberechtigten teilen der Kursleitung bei der Anmeldung mit, wer das Kind abholen darf, und sind während der Kurszeit telefonisch erreichbar. Soll ein Kind allein nach Hause gehen, ist dies vorab schriftlich zu bestätigen.</p><p>(3) Kinder mit ansteckenden Krankheiten, Fieber oder akuten Infektionen dürfen nicht am Kurs teilnehmen. Dies ist der Kursleitung umgehend mitzuteilen.</p><p>(4) Kinder, die den Kurs wiederholt erheblich stören oder sich oder andere gefährden, können nach vorheriger Rücksprache mit den Erziehungsberechtigten von der weiteren Teilnahme ausgeschlossen werden. Die bereits gezahlte Kursgebühr wird in diesem Fall für die verbleibenden Kursstunden anteilig erstattet.</p><h3>§ 10 Haftung</h3><p>(1) Die Kursleitung haftet unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Schäden aus der Verletzung des Lebens, des Körpers oder der Gesundheit, die auf einer fahrlässigen oder vorsätzlichen Pflichtverletzung der Kursleitung beruhen.</p><p>(2) Bei leicht fahrlässiger Verletzung einer wesentlichen Vertragspflicht, also einer Pflicht, deren Erfüllung die ordnungsgemäße Durchführung des Vertrags erst ermöglicht und auf die die Teilnehmenden regelmäßig vertrauen dürfen, ist die Haftung auf den vorhersehbaren, vertragstypischen Schaden begrenzt. Im Übrigen ist die Haftung bei leichter Fahrlässigkeit ausgeschlossen.</p><p>(3) Für mitgebrachte Kleidung, Wertgegenstände und Garderobe wird keine Haftung übernommen, soweit nicht Absatz 1 gilt.</p><p>(4) Die vorstehenden Regelungen gelten auch zugunsten der gesetzlichen Vertreter und Erfüllungsgehilfen der Kursleitung.</p><h3>§ 11 Foto- und Videoaufnahmen</h3><p>Foto- und Videoaufnahmen von Teilnehmenden, insbesondere von Kindern, erfolgen nur mit vorheriger, gesonderter und freiwilliger schriftlicher Einwilligung (bei Kindern der Erziehungsberechtigten). Die Einwilligung kann jederzeit mit Wirkung für die Zukunft widerrufen werden. Eine Nichterteilung hat keine Nachteile für die Teilnahme.</p><h3>§ 12 Datenschutz</h3><p>Personenbezogene Daten der Teilnehmenden (und bei Kindern der Erziehungsberechtigten) werden ausschließlich zur Anmeldung, Kursdurchführung und Abrechnung verarbeitet. Einzelheiten ergeben sich aus der Datenschutzerklärung auf der Website.</p><h3>§ 13 Schlussbestimmungen</h3><p>(1) Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Gegenüber Verbrauchern gilt diese Rechtswahl nur, soweit dadurch nicht zwingende Verbraucherschutzvorschriften des Staates entzogen werden, in dem sie ihren gewöhnlichen Aufenthalt haben.</p><p>(2) Ist die teilnehmende Person Kaufmann, juristische Person des öffentlichen Rechts oder öffentlich-rechtliches Sondervermögen, ist Gerichtsstand Hagen.</p><p>(3) Die Kursleitung ist nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p><p>(4) Sollten einzelne Bestimmungen dieser Bedingungen ganz oder teilweise unwirksam sein oder werden, bleibt die Wirksamkeit der übrigen Bestimmungen unberührt. An die Stelle der unwirksamen Regelung tritt die gesetzliche Regelung.</p>",
+  widerruf: "<h3>Widerrufsrecht</h3><p>Sie haben das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen.</p><p>Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag des Vertragsabschlusses.</p><p>Um Ihr Widerrufsrecht auszuüben, müssen Sie mich (Nicol Gawol, Grünstraße 7, 58095 Hagen, Telefon +49 151 56023849, E-Mail info@nicol.yoga) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über Ihren Entschluss, diesen Vertrag zu widerrufen, informieren. Sie können dafür das beigefügte Muster-Widerrufsformular verwenden, das jedoch nicht vorgeschrieben ist.</p><p>Sie können Ihr Widerrufsrecht auch online unter nicol.yoga über die Schaltfläche „Vertrag widerrufen“ ausüben. In diesem Fall übermittle ich Ihnen unverzüglich auf einem dauerhaften Datenträger (z. B. per E-Mail) eine Eingangsbestätigung mit dem Inhalt Ihrer Widerrufserklärung sowie Datum und Uhrzeit ihres Eingangs.</p><p>Zur Wahrung der Widerrufsfrist reicht es aus, dass Sie die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absenden.</p><h3>Folgen des Widerrufs</h3><p>Wenn Sie diesen Vertrag widerrufen, habe ich Ihnen alle Zahlungen, die ich von Ihnen erhalten habe, unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über Ihren Widerruf dieses Vertrags bei mir eingegangen ist. Für diese Rückzahlung verwende ich dasselbe Zahlungsmittel, das Sie bei der ursprünglichen Transaktion eingesetzt haben, es sei denn, mit Ihnen wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden Ihnen wegen dieser Rückzahlung Entgelte berechnet.</p><p>Haben Sie verlangt, dass die Dienstleistungen während der Widerrufsfrist beginnen sollen, so haben Sie mir einen angemessenen Betrag zu zahlen, der dem Anteil der bis zu dem Zeitpunkt, zu dem Sie mich von der Ausübung des Widerrufsrechts hinsichtlich dieses Vertrags unterrichten, bereits erbrachten Dienstleistungen im Vergleich zum Gesamtumfang der im Vertrag vorgesehenen Dienstleistungen entspricht.</p><h3>Muster-Widerrufsformular</h3><p>(Wenn Sie den Vertrag widerrufen wollen, dann füllen Sie bitte dieses Formular aus und senden Sie es zurück.)</p><ul><li>An Nicol Gawol, Grünstraße 7, 58095 Hagen, E-Mail: info@nicol.yoga</li><li>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über die Erbringung der folgenden Dienstleistung (*)</li><li>Bestellt am (*)</li><li>Name des/der Verbraucher(s)</li><li>Anschrift des/der Verbraucher(s)</li><li>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)</li><li>Datum</li></ul><p class=\"small\">(*) Unzutreffendes streichen.</p>",
   impressum: `<h3>Angaben gemäß § 5 DDG</h3>
     <p>Nicol Gawol<br>Grünstraße 7<br>58095 Hagen</p>
     <h3>Kontakt</h3>
@@ -505,7 +521,7 @@ const CONTENT = {
     <p>Rechtsgrundlage ist mein berechtigtes Interesse an einer sicheren und funktionierenden Website (Art. 6 Abs. 1 lit. f DSGVO). Für Übermittlungen in die USA stützt sich GitHub auf das EU-US Data Privacy Framework (Angemessenheitsbeschluss nach Art. 45 DSGVO) und ergänzend auf Standardvertragsklauseln der EU-Kommission. Näheres findest du in der Datenschutzerklärung von GitHub: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">docs.github.com</a>.</p>
 
     <h3>3. Anmeldung, Anfrage und Kontaktformular</h3>
-    <p>Wenn du dein Kind zur Yoga-Safari anmeldest, dich für einen Kurs vormerkst oder mir eine Nachricht schreibst, verarbeite ich die Angaben aus dem Formular: deinen Namen, deine E-Mail-Adresse und deine Nachricht, bei Anfragen freiwillig deine Telefonnummer. Bei der Anmeldung zur Yoga-Safari sind zusätzlich Vorname und Alter deines Kindes sowie deine Telefonnummer nötig, damit ich dich bei Rückfragen und während des Kurses erreichen kann.</p>
+    <p>Wenn du dein Kind zur Yoga-Safari anmeldest, dich für einen Kurs vormerkst, mir eine Nachricht schreibst oder einen Vertrag widerrufst, verarbeite ich die Angaben aus dem Formular: deinen Namen, deine E-Mail-Adresse und deine Nachricht, bei Anfragen freiwillig deine Telefonnummer. Bei der Anmeldung zur Yoga-Safari sind zusätzlich Vorname und Alter deines Kindes sowie deine Telefonnummer nötig, damit ich dich bei Rückfragen und während des Kurses erreichen kann.</p>
     <p>Ich nutze diese Daten, um deine Anmeldung oder Anfrage zu bearbeiten, dir zu antworten, den Kurs durchzuführen und die Rechnung zu stellen. Rechtsgrundlage ist die Durchführung des Vertrags oder vorvertraglicher Maßnahmen (Art. 6 Abs. 1 lit. b DSGVO), bei allgemeinen Nachrichten mein berechtigtes Interesse an der Beantwortung (Art. 6 Abs. 1 lit. f DSGVO).</p>
     <p>Im Feld „Was sollte Nicol über dein Kind wissen?“ kannst du freiwillig Hinweise geben, zum Beispiel zu Allergien oder Besonderheiten. Gesundheitsbezogene Angaben verarbeite ich nur mit deiner ausdrücklichen Einwilligung (Art. 9 Abs. 2 lit. a DSGVO), die du mit dem Absenden des Formulars erteilst. Du kannst sie jederzeit mit Wirkung für die Zukunft per E-Mail widerrufen.</p>
     <p>Die Formulare werden technisch über den Dienst Forminit übermittelt (Forminit, 86-90 Paul Street, London EC2A 4NE, Vereinigtes Königreich). Forminit speichert die Angaben auf Servern in der EU (Irland) und stellt sie mir per E-Mail zu. Mit Forminit besteht ein Vertrag zur Auftragsverarbeitung (Art. 28 DSGVO). Für das Vereinigte Königreich gilt ein Angemessenheitsbeschluss der EU-Kommission (Art. 45 DSGVO). Ich lösche Anfragen, die zu keinem Kurs führen, spätestens sechs Monate nach der letzten Nachricht. Daten zu gebuchten Kursen lösche ich nach dem Ende des Kurses, soweit keine gesetzlichen Aufbewahrungspflichten bestehen; Rechnungen und steuerlich relevante Unterlagen bewahre ich nach den gesetzlichen Fristen auf.</p>
@@ -575,8 +591,9 @@ function renderSafari() {
     <p class="kicker">${SF.kicker}</p>
     <p class="lead">${md(SF.lead)}</p>
     ${facts(SF.fakten)}
-    <p class="price"><strong>${SF.preis}</strong> ${md(SF.preisText)}<span>${md(SF.preisDanach)}</span></p>
+    <p class="price"><strong>${SF.preis}</strong> ${md(SF.preisText)}<span>${md(SF.preisDanach)}</span><small class="vat">${S.preisHinweis}</small></p>
     <button class="cta" data-card="anmelden">Safari-Platz sichern</button>
+    <button class="lnk sfAlt" data-card="anmelden" data-gruppe="mittwoch">${SF.zweiteGruppe.link}</button>
     <p class="sfHint" aria-hidden="true"><span>←</span> Folge dem Wegweiser</p>
     <nav class="navlist" aria-label="Wegweiser">${SF.wegweiser.map((t, i) => `<button data-card="${['route', 'eltern', 'nicol', 'anmelden'][i]}" data-board="${i}">${t}</button>`).join('')}</nav>
     <button class="back" data-back>Zurück zum Eingang</button>`;
@@ -599,8 +616,11 @@ const formHtml = (name, fields, submit, after = '') => `<form class="form" data-
     ${fields}
     <label class="check"><input type="checkbox" name="datenschutz" required><span>Ich habe die <button type="button" class="lnk" data-card="datenschutz" style="padding:0;font-size:inherit">Datenschutzerklärung</button> gelesen und bin einverstanden, dass meine Angaben für die Anfrage verwendet werden.</span></label>
     <button class="cta" type="submit">${submit}</button>${after}</form>`;
+const Z = SF.zweiteGruppe, zgVerbindlich = () => Z.verbindlich.replace('{stichtag}', Z.stichtag).replace('{mindestens}', Z.mindestens);
+document.addEventListener('change', e => { if (e.target.matches && e.target.matches('[data-gruppe-wahl]')) { const i = e.target.form.querySelector('.zgInfo'); if (i) i.hidden = !e.target.value.startsWith('Mittwoch'); } });
+const legalCard = body => `<div class="legal">${body}</div><p style="margin-top:16px;font-size:14px"><button class="lnk" data-card="anmelden">Zur Safari-Anmeldung</button> · <button class="lnk" data-card="widerrufen">Vertrag widerrufen</button></p>`;
 const CARDS = {
-  route: { title: 'Die Safari-Route', html: () => `<p class="draft">${SF.routeEntwurf}</p><p>${md(SF.routeIntro)}</p>
+  route: { title: 'Die Safari-Route', html: () => `${SF.routeEntwurf ? `<p class="draft">${SF.routeEntwurf}</p>` : ''}<p>${md(SF.routeIntro)}</p>
     <ol class="route">${SF.stationen.map(([n, t, f, d]) => `<li><img src="${IMG.station(f)}" alt="" loading="lazy"><div><small>STATION ${n}</small><b>${t}</b><p>${md(d)}</p></div></li>`).join('')}</ol>` },
   eltern: { title: 'Für Eltern', html: () => `<h3 style="margin-top:6px">Das Wichtigste auf einen Blick</h3>${facts(SF.eltern.fakten)}
     <h3>So läuft eine Stunde ab</h3><p>${md(SF.eltern.ablauf)}</p>
@@ -611,24 +631,39 @@ const CARDS = {
   nicol: { title: 'Deine Expeditionsleiterin', html: () => `<img class="pic" src="assets/nicol-portrait.jpg" alt="Nicol Gawol" loading="lazy">
     <p>${md(SF.nicol.text)}</p><h3>${U.ausbildungTitel}</h3><ul>${U.ausbildung.map(q => `<li>${md(q)}</li>`).join('')}</ul>
     <p style="margin-top:18px"><button class="lnk" data-about>Mehr über Nicol</button></p>` },
-  anmelden: { title: 'Safari-Platz sichern', html: () => `<p>Noch ${md(SF.plaetzeFrei)} von ${SF.plaetzeGesamt} Plätzen frei. ${md(SF.preisText)}: ${SF.preis}, ${md(SF.preisDanach)}.</p>` +
+  anmelden: { title: 'Safari-Platz sichern', html: (o = {}) => `<p>Noch ${md(SF.plaetzeFrei)} von ${SF.plaetzeGesamt} Plätzen frei. ${md(SF.preisText)}: ${SF.preis}, ${md(SF.preisDanach)}.</p><p class="vat">${S.preisHinweis}</p>` +
     formHtml('safari-anmeldung', `
+      <label>Gruppe<select name="gruppe" required data-gruppe-wahl><option${o.gruppe === 'mittwoch' ? '' : ' selected'} value="Montag">${md(F('Kurstag'))}, Start am ${md(F('Start'))}</option><option${o.gruppe === 'mittwoch' ? ' selected' : ''} value="Mittwoch (weitere Gruppe)">${Z.tag}s, ${Z.zeit.replace(/\[\[|\]\]/g, '')} (weitere Gruppe)</option></select></label>
+      <div class="zgInfo"${o.gruppe === 'mittwoch' ? '' : ' hidden'}><p>${md(Z.text)}</p><p><b>${md(zgVerbindlich())}</b></p></div>
       <div class="row2"><label>Vorname deines Kindes<input name="kind" required autocomplete="off"></label>
       <label>Alter<select name="alter" required><option value="">bitte wählen</option>${[6, 7, 8, 9, 10].map(a => `<option>${a}</option>`).join('')}</select></label></div>
       <label>Dein Name<input name="name" required autocomplete="name"></label>
       <div class="row2"><label>E-Mail<input name="email" type="email" required autocomplete="email" pattern="[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}" title="Bitte eine vollständige E-Mail-Adresse eingeben, zum Beispiel name@gmx.de"></label>
       <label>Telefon<input name="telefon" type="tel" autocomplete="tel" required minlength="6" placeholder="für Rückfragen und Notfälle"></label></div>
       <label>Was sollte Nicol über dein Kind wissen?<textarea name="hinweise" placeholder="optional, zum Beispiel Allergien oder Besonderheiten"></textarea></label>
-      <label class="check"><input type="checkbox" name="bedingungen" required><span>Ich melde mein Kind verbindlich für alle 8 Termine an und habe die <button type="button" class="lnk" data-card="bedingungen" style="padding:0;font-size:inherit">Teilnahmebedingungen</button> gelesen.</span></label>`,
+      <label class="check"><input type="checkbox" name="bedingungen" required><span>Ich melde mein Kind verbindlich für alle 8 Termine an. Die <button type="button" class="lnk" data-card="agb" style="padding:0;font-size:inherit">AGB</button> und die <button type="button" class="lnk" data-card="widerruf" style="padding:0;font-size:inherit">Widerrufsbelehrung</button> habe ich gelesen.</span></label>
+      <label class="check"><input type="checkbox" name="beginn" required><span>Ich möchte, dass der Kurs auch vor Ende der 14-tägigen Widerrufsfrist beginnen kann. Mir ist bekannt, dass ich bei einem Widerruf die bis dahin stattgefundenen Stunden anteilig bezahle.</span></label>`,
       'Anmeldung absenden', `<p class="note">${md(SF.anmeldungWeiter)}</p>`) },
   'yoga-buchen': { title: 'Unverbindlich vormerken', html: o => yogaForm('Unverbindlich vormerken', o) },
-  bedingungen: { title: 'Teilnahmebedingungen', html: () => `<p>Für die Yoga-Safari gilt:</p><ul>${SF.bedingungen.map(b => `<li>${md(b)}</li>`).join('')}</ul>
+  bedingungen: { title: 'Teilnahmebedingungen', html: () => `<p>Für die Yoga-Safari gilt kurz zusammengefasst:</p><ul>${SF.bedingungen.map(b => `<li>${md(b)}</li>`).join('')}</ul>
+    <p>Ausführlich: <button class="lnk" data-card="agb">AGB</button> · <button class="lnk" data-card="widerruf">Widerrufsbelehrung</button></p>
     <p style="margin-top:16px"><button class="lnk" data-card="anmelden">Zurück zur Anmeldung</button></p>` },
+  agb: { title: 'AGB', html: () => legalCard(CONTENT.agb) },
+  widerruf: { title: 'Widerrufsbelehrung', html: () => legalCard(CONTENT.widerruf) },
+  widerrufen: { title: 'Vertrag widerrufen', html: () => `<p>Hier kannst du einen Vertrag mit mir widerrufen, zum Beispiel eine Anmeldung zur Yoga-Safari. Bitte gib deinen Namen, den Vertrag und deine E-Mail-Adresse an. Nach dem Absenden bestätige ich dir den Eingang per E-Mail.</p>
+    <form class="form" data-form="widerruf" novalidate>
+      <p class="hp" aria-hidden="true"><label>Bitte leer lassen <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+      <label>Dein Name<input name="name" required autocomplete="name"></label>
+      <label>Welchen Vertrag möchtest du widerrufen?<input name="vertrag" required placeholder="zum Beispiel Yoga-Safari, Name des Kindes, angemeldet am …"></label>
+      <label>E-Mail für die Eingangsbestätigung<input name="email" type="email" required autocomplete="email" pattern="[^@\\s]+@[^@\\s]+\\.[A-Za-z]{2,}" title="Bitte eine vollständige E-Mail-Adresse eingeben, zum Beispiel name@gmx.de"></label>
+      <p class="note" style="margin:0">Deine Angaben verwende ich nur zur Bearbeitung des Widerrufs. Mehr dazu in der <button type="button" class="lnk" data-card="datenschutz" style="padding:0;font-size:inherit">Datenschutzerklärung</button>.</p>
+      <button class="cta" type="submit">Widerruf bestätigen</button></form>` },
   termine: { title: 'Termine & Preise', html: () => `<h3 style="margin-top:6px">Yoga-Safari für Kinder</h3>
-    <div class="plan"><div><b>Start am ${md(F('Start'))}</b><span>${md(F('Kurstag'))}</span><span>${md(F('Alter'))} · ${md(F('Umfang'))} · ${md(F('Gruppe'))}</span><span>${SF.preis} ${md(SF.preisText)}, ${md(SF.preisDanach)}</span></div></div>
+    <div class="plan"><div><b>Start am ${md(F('Start'))}</b><span>${md(F('Kurstag'))}</span><span>${md(F('Alter'))} · ${md(F('Umfang'))} · ${md(F('Gruppe'))}</span><span>${SF.preis} ${md(SF.preisText)}, ${md(SF.preisDanach)}</span><small class="vat">${S.preisHinweis}</small></div></div>
     <p><button class="cta" data-card="anmelden">Safari-Platz sichern</button></p>
+    <p style="text-align:center;margin-top:-4px"><button class="lnk" data-card="anmelden" data-gruppe="mittwoch">${Z.link}</button></p>
     <h3>Yoga für Erwachsene</h3><p>${md(YO.hinweis)}</p>
-    <div class="plan">${YO.kurse.map(k => `<div><b>${k.name}</b><span>${md(k.zeit)} · ${md(k.dauer)}</span><span>${md(k.preis)}</span></div>`).join('')}</div>
+    <div class="plan">${YO.kurse.map(k => `<div><b>${k.name}</b><span>${md(k.zeit)} · ${md(k.dauer)}</span><span>${md(k.preis)}</span></div>`).join('')}</div><p class="vat">${S.preisHinweis}</p>
     <p><button class="cta calm" data-card="yoga-buchen">Kurs vormerken</button></p>
     <p style="font-size:14px;color:#7a5a2e">Ort für alle Kurse: ${S.adresse}</p>` },
   kontakt: { title: 'Kontakt', html: () => `<p>${md(CONTENT.kontakt.intro)}</p>
@@ -642,7 +677,7 @@ const CARDS = {
   datenschutz: { title: 'Datenschutz', html: () => `<div class="legal">${md(CONTENT.datenschutz)}</div>` }
 };
 for (const k of YO.kurse) CARDS['kurs-' + k.id] = { title: k.name, html: () => `<p style="font:500 21px/1.45 'Cormorant Garamond',Georgia,serif">${md(k.text)}</p><p>${md(k.fuer)}</p>
-  ${facts([['Wann', k.zeit], ['Dauer', k.dauer], ['Preis', k.preis], ['Ort', YO.ort]])}
+  ${facts([['Wann', k.zeit], ['Dauer', k.dauer], ['Preis', k.preis], ['Ort', YO.ort]])}<p class="vat">${S.preisHinweis}</p>
   <h3>Was du mitbringst</h3><p>${md(YO.mitbringen)}</p>
   <p style="margin-top:18px"><button class="cta calm" data-card="yoga-buchen" data-kurs="${k.name}">${k.knopf || k.name + ' vormerken'}</button></p>` };
 
@@ -729,7 +764,7 @@ function mailCheck(inp, force) {
   return false;
 }
 document.addEventListener('focusout', e => { if (e.target.matches && e.target.matches('form[data-form] input[name=email]')) mailCheck(e.target); });
-const FORM_LABEL = { 'safari-anmeldung': 'Safari-Anmeldung', 'yoga-anfrage': 'Yoga-Anfrage', 'kontakt': 'Kontakt' };
+const FORM_LABEL = { 'safari-anmeldung': 'Safari-Anmeldung', 'yoga-anfrage': 'Yoga-Anfrage', 'kontakt': 'Kontakt', 'widerruf': 'WIDERRUF' };
 document.addEventListener('submit', async e => {
   const f = e.target.closest('form[data-form]'); if (!f) return;
   e.preventDefault();
@@ -738,8 +773,10 @@ document.addEventListener('submit', async e => {
   const name = f.dataset.form, src = new FormData(f), fd = new FormData();
   fd.append('fi-sender-email', String(src.get('email') || '').trim());
   fd.append('fi-text-formular', FORM_LABEL[name] || name);
-  for (const k of ['name', 'telefon', 'kind', 'alter', 'kurs', 'anliegen', 'nachricht', 'hinweise']) if (src.has(k)) fd.append('fi-text-' + k, String(src.get(k)).trim());
-  for (const k of ['bedingungen', 'datenschutz']) if (f.elements[k]) fd.append('fi-text-' + k, src.has(k) ? 'ja' : 'nein');
+  const eingang = new Date().toLocaleString('de-DE', { dateStyle: 'long', timeStyle: 'short' }) + ' Uhr';
+  if (name === 'widerruf') fd.append('fi-text-eingang', eingang);
+  for (const k of ['gruppe', 'name', 'telefon', 'kind', 'alter', 'kurs', 'anliegen', 'vertrag', 'nachricht', 'hinweise']) if (src.has(k)) fd.append('fi-text-' + k, String(src.get(k)).trim());
+  for (const k of ['bedingungen', 'beginn', 'datenschutz']) if (f.elements[k]) fd.append('fi-text-' + k, src.has(k) ? 'ja' : 'nein');
   const trap = String(src.get('bot-field') || ''); fd.append('_gotcha', trap);
   const btn = f.querySelector('[type=submit]'); btn.disabled = true; btn.textContent = 'Wird gesendet …';
   let ok = false, busy = false;
@@ -750,8 +787,13 @@ document.addEventListener('submit', async e => {
   if (busy) { btn.textContent = 'Bitte kurz warten …'; setTimeout(() => { btn.disabled = false; btn.textContent = 'Noch einmal senden'; }, 6000); return; }      // Forminit: höchstens eine Einsendung alle 5 Sekunden
   const mailTo = String(src.get('email') || '').trim();
   const vorm = name === 'yoga-anfrage' && src.get('anliegen') === 'Unverbindlich vormerken';
-  const who = name === 'safari-anmeldung' ? `Danke, die Safari wartet auf ${esc(f.elements.kind.value.trim())}!` : vorm ? 'Danke, du bist vorgemerkt!' : 'Danke für deine Nachricht!';
-  const when = vorm ? 'Nicol meldet sich bei dir, sobald die Termine feststehen' : 'Nicol meldet sich in den nächsten Tagen bei dir';
+  const mittw = name === 'safari-anmeldung' && String(src.get('gruppe') || '').startsWith('Mittwoch');
+  const who = name === 'safari-anmeldung' ? (mittw ? `Danke, ${esc(f.elements.kind.value.trim())} ist für die Mittwochsgruppe angemeldet!` : `Danke, die Safari wartet auf ${esc(f.elements.kind.value.trim())}!`) : vorm ? 'Danke, du bist vorgemerkt!' : 'Danke für deine Nachricht!';
+  const when = vorm ? 'Nicol meldet sich bei dir, sobald die Termine feststehen' : mittw ? `Nicol bestätigt dir die Anmeldung und meldet sich bis zum ${Z.stichtag.replace(/\[\[|\]\]/g, '')}, ob die Gruppe stattfindet` : 'Nicol meldet sich in den nächsten Tagen bei dir';
+  if (name === 'widerruf' && !(S.formulareAktiv && !ok)) {
+    f.outerHTML = `<div class="thanks"><h3 style="margin-top:0">Dein Widerruf ist eingegangen.</h3><p>Eingang: <b>${esc(eingang)}</b></p><ul><li>Name: ${esc(String(src.get('name')))}</li><li>Vertrag: ${esc(String(src.get('vertrag')))}</li><li>E-Mail: ${esc(mailTo)}</li></ul><p>Die Eingangsbestätigung mit diesen Angaben schicke ich dir zusätzlich per E-Mail an <b>${esc(mailTo)}</b>. Am besten machst du dir auch von dieser Seite einen Screenshot.</p>${S.formulareAktiv ? '' : '<p class="draft" style="margin:0">Vorschau: Der Versand ist noch nicht freigeschaltet.</p>'}</div>`;
+    return;
+  }
   f.outerHTML = S.formulareAktiv && !ok
     ? `<div class="thanks"><h3 style="margin-top:0">Das hat leider nicht geklappt.</h3><p>Bitte schreib direkt an <a href="mailto:${S.email}">${S.email}</a> oder versuche es später noch einmal.</p></div>`
     : `<div class="thanks"><h3 style="margin-top:0">${who}</h3><p>${when}${mailTo ? `, und zwar an <b>${esc(mailTo)}</b>. Stimmt die Adresse nicht? Dann schreib kurz an <a href="mailto:${S.email}">${S.email}</a>` : ''}.</p>${S.formulareAktiv ? '' : '<p class="draft" style="margin:0">Vorschau: Der Versand ist noch nicht freigeschaltet, es wurde nichts übertragen.</p>'}</div>`;
@@ -946,7 +988,7 @@ function stillEngine() {
 /* ---------- Start ---------- */
 renderSafari(); renderYoga(); renderAbout(); syncFlat(); mEl.classList.add('show');
 if (isPortrait()) { const im = mWrap.querySelector('img'), show = () => $('msg').classList.add('done'); im.complete ? show() : (im.addEventListener('load', show), im.addEventListener('error', show)); }
-{ const h0 = location.hash.slice(1); if (['termine', 'kontakt', 'impressum', 'datenschutz'].includes(h0)) setTimeout(() => openCard(h0), 300); }
+{ const h0 = location.hash.slice(1); if (['termine', 'kontakt', 'impressum', 'datenschutz', 'agb', 'widerruf', 'widerrufen'].includes(h0)) setTimeout(() => openCard(h0), 300); }
 document.body.classList.add('entrance');
 window.SITE = {
   CONTENT, nogl, isFlat, isPortrait, openCard, closeCard, cardKey: () => cardKey, openAbout, closeAbout, aboutOpen, arrived, left, idle, escape, goWorld,
