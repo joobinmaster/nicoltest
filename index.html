@@ -421,7 +421,7 @@ const CONTENT = {
     preis: '140 €',
     preisText: 'Frühbucherpreis bis 31.12.2026',
     preisDanach: 'danach 180 € für die ganze Safari',
-    plaetzeFrei: '6',               // bei jeder Anmeldung von Hand anpassen
+    plaetzeFrei: '6',               // Montagsgruppe: bei jeder Anmeldung von Hand anpassen
     plaetzeGesamt: '10',
     wegweiser: ['Die Route', 'Für Eltern', 'Nicol', 'Anmelden'],      // Schrift auf den vier Brettern, von oben nach unten
     routeEntwurf: '',
@@ -469,6 +469,7 @@ const CONTENT = {
     ],
     anmeldungWeiter: 'So geht es weiter: Nicol meldet sich per E-Mail bei dir, bestätigt den Platz und schickt dir die Zahlungsinformationen. Mit der Zahlung ist der Platz fest.',
     zweiteGruppe: {
+      angemeldet: 0,                  // Mittwochsgruppe: Zahl der Anmeldungen, von Hand anpassen
       tag: 'Mittwoch', zeit: '16:30 bis 17:30 Uhr', start: 'Mittwoch, 17. Februar 2027', stichtag: '31. Januar 2027', mindestens: '5',
       link: 'Montags klappt es nicht? Für die Mittwochsgruppe anmelden',
       text: 'Montags passt es nicht? Dann melde dein Kind jetzt für die Mittwochsgruppe an. Sobald genug Anmeldungen zusammenkommen, bestätige ich den zweiten Termin und ihr bekommt alle Bescheid.',
@@ -631,7 +632,7 @@ const CARDS = {
   nicol: { title: 'Deine Expeditionsleiterin', html: () => `<img class="pic" src="assets/nicol-portrait.jpg" alt="Nicol Gawol" loading="lazy">
     <p>${md(SF.nicol.text)}</p><h3>${U.ausbildungTitel}</h3><ul>${U.ausbildung.map(q => `<li>${md(q)}</li>`).join('')}</ul>
     <p style="margin-top:18px"><button class="lnk" data-about>Mehr über Nicol</button></p>` },
-  anmelden: { title: 'Safari-Platz sichern', html: (o = {}) => `<p>Noch ${md(SF.plaetzeFrei)} von ${SF.plaetzeGesamt} Plätzen frei. ${md(SF.preisText)}: ${SF.preis}, ${md(SF.preisDanach)}.</p><p class="vat">${S.preisHinweis}</p>` +
+  anmelden: { title: 'Safari-Platz sichern', html: (o = {}) => `<p><b>Montagsgruppe:</b> noch ${md(SF.plaetzeFrei)} von ${SF.plaetzeGesamt} Plätzen frei.<br><b>Mittwochsgruppe:</b> startet ab ${Z.mindestens} Kindern${Z.angemeldet > 0 ? `, ${Z.angemeldet} ${Z.angemeldet === 1 ? 'Kind ist' : 'Kinder sind'} schon angemeldet` : ''}.</p><p>${md(SF.preisText)}: ${SF.preis}, ${md(SF.preisDanach)}.</p><p class="vat">${S.preisHinweis}</p>` +
     formHtml('safari-anmeldung', `
       <label>Gruppe<select name="gruppe" required data-gruppe-wahl><option${o.gruppe === 'mittwoch' ? '' : ' selected'} value="Montag">${md(F('Kurstag'))}, Start am ${md(F('Start'))}</option><option${o.gruppe === 'mittwoch' ? ' selected' : ''} value="Mittwoch (weitere Gruppe)">${Z.tag}s, ${Z.zeit}, Start am ${Z.start} (weitere Gruppe)</option></select></label>
       <div class="zgInfo"${o.gruppe === 'mittwoch' ? '' : ' hidden'}><p>${md(Z.text)}</p><p>Mittwochs, ${Z.zeit}, Start am ${Z.start}, sofern die Gruppe zustande kommt.</p><p><b>${md(zgVerbindlich())}</b></p></div>
